@@ -120,7 +120,7 @@ transition:border-color .2s ease,background .2s ease}
 .ih.stuck{border-bottom-color:var(--line)}
 .ih-btn,#back{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:var(--r-sm);color:var(--ink);
 background:var(--surface);border:var(--hair);box-shadow:var(--sh-1);transition:transform .15s ease,background .15s ease}
-.ih-btn:active{transform:scale(.94)}
+.ih-btn:active{}
 .ih-btn.accent{color:var(--brand);border-color:var(--brandt2);background:var(--brandt)}
 .ih-mid{flex:1;min-width:0;text-align:center;padding:0 2px}
 .ih-mid b{display:block;font-family:var(--ff-d);font-size:15px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -132,14 +132,14 @@ backdrop-filter:blur(14px) saturate(1.5);border-top:var(--hair);box-shadow:0 -12
 font-family:var(--ff-b);font-size:11px;font-weight:600;color:var(--mut);text-align:center;transition:color .16s ease,background .16s ease}
 .nav button svg{width:22px;height:22px;stroke-width:1.7}
 .nav button[aria-current=page]{color:var(--brand);background:var(--brandt)}
-.nav button:active{transform:scale(.97)}
+.nav button:active{}
 .nav .ctb{color:var(--mut);font-weight:600;font-size:11px;margin:0}
 body.hasfab main{padding-bottom:150px}
 .fab{position:fixed;inset-inline-end:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:70;display:flex;align-items:center;gap:7px;
 height:48px;padding:0 16px 0 14px;border-radius:var(--r-pill);background:var(--brand);color:var(--onbrand);font-family:var(--ff-d);font-size:13.5px;font-weight:700;
 box-shadow:0 14px 28px -12px rgba(10,81,71,.7),0 2px 6px rgba(10,81,71,.25);transition:transform .16s ease,box-shadow .16s ease}
 .fab svg{width:20px;height:20px}
-.fab:active{transform:scale(.96)}
+.fab:active{}
 .fab .n{display:none;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--onbrand);color:var(--brand);
 font-family:var(--ff-n);font-size:11.5px;font-weight:700}
 .fab.run .n{display:inline-grid}
@@ -184,7 +184,7 @@ html[data-theme=dark] .hsearch input{color:var(--ink)}
 background:var(--surface);border:var(--hair);border-radius:var(--r-md);padding:11px 10px 10px;box-shadow:var(--sh-1);
 transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;min-height:96px}
 .tile::after{content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--c,var(--brand));opacity:.85}
-.tile:active{transform:scale(.975)}
+.tile:active{}
 .tile-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:var(--c,var(--brand));
 background:var(--ct,var(--brandt))}
 .tile-ic svg{width:19px;height:19px}
@@ -234,7 +234,7 @@ background:var(--surface);border:var(--hair);font-family:var(--ff-b);font-size:1
 .row{position:relative;display:block;width:100%;overflow:hidden;background:var(--surface);border:var(--hair);border-radius:var(--r-md);
 padding:11px 13px 11px 13px;box-shadow:var(--sh-1);transition:transform .13s ease,box-shadow .13s ease,border-color .13s ease}
 .row::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--c,var(--brand));opacity:.9}
-.row:active{transform:scale(.99);box-shadow:var(--sh-2)}
+.row:active{box-shadow:var(--sh-2)}
 .row-title{display:block;font-family:var(--ff-b);font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45;unicode-bidi:isolate;padding-inline-start:2px}
 .row-title .en{font-size:11.5px;font-weight:500}
 .row-meta{display:block;font-size:11.5px;color:var(--mut);margin-top:3px;font-weight:500;padding-inline-start:2px}
@@ -275,7 +275,7 @@ border-radius:var(--r-sm);padding:8px 10px;margin:9px 0 0}
 background:var(--surface);border:1px solid var(--brandt2);border-radius:var(--r-pill);padding:9px 15px;box-shadow:var(--sh-1);
 transition:transform .13s ease,background .13s ease,box-shadow .13s ease;white-space:nowrap;line-height:1.2}
 .btn svg{width:15px;height:15px}
-.btn:active{transform:scale(.97)}
+.btn:active{}
 .btn.solid{background:var(--brand);color:var(--onbrand);border-color:transparent;box-shadow:0 10px 20px -12px rgba(10,81,71,.7)}
 .btn.danger{color:var(--high);border-color:rgba(176,42,30,.35);background:var(--surface)}
 .btn:disabled{opacity:.45;box-shadow:none}
@@ -432,7 +432,7 @@ background:var(--surface);border:var(--hair);border-radius:var(--r-pill);padding
 .wm-nav{display:flex;gap:10px;margin-top:12px;flex:0 0 auto}
 .wm-nav button{flex:1;height:60px;font-family:var(--ff-d);font-size:16px;font-weight:700;border-radius:var(--r-md);border:var(--hair);
 background:var(--surface);color:var(--ink);box-shadow:var(--sh-1);transition:transform .12s ease;text-align:center}
-.wm-nav button:active{transform:scale(.98)}
+.wm-nav button:active{}
 .wm-nav button:disabled{opacity:.35;box-shadow:none}
 .wm-nav .wm-next{background:var(--brand);color:var(--onbrand);border-color:transparent;box-shadow:0 12px 24px -14px rgba(10,81,71,.8)}
 /* ================= الحاسبة ================= */
@@ -536,7 +536,7 @@ box-shadow:0 30px 60px -30px rgba(0,0,0,.8);text-align:start;color:var(--ink)}
 #lg .er{color:var(--high);background:var(--highbg);border:1px solid rgba(176,42,30,.3);border-radius:var(--r-sm);padding:9px 12px;margin-top:12px;font-size:12.5px;font-weight:600}
 #lg .go{width:100%;height:52px;margin-top:18px;border:0;border-radius:var(--r-md);background:var(--brand);color:var(--onbrand);
 font-family:var(--ff-d);font-size:16px;font-weight:700;box-shadow:0 16px 30px -16px rgba(10,81,71,.9);cursor:pointer}
-#lg .go:active{transform:scale(.99)}
+#lg .go:active{}
 #lg .w>p:last-child{margin-top:16px;font-size:11.5px;color:rgba(234,246,241,.8);display:flex;align-items:center;justify-content:center;gap:6px}
 #lg .w>p:last-child svg{width:14px;height:14px;color:#7BE4C8}
 #lg .ctb{color:#7BE4C8;display:inline-flex;align-items:center;gap:6px;justify-content:center;width:100%;margin-top:14px;font-size:13px}
@@ -1173,7 +1173,7 @@ html[lang=en] .en{display:none}
 /* ================= 1.10.0 — الجلسة (ورقة شغل حية) ================= */
 .sscard{display:flex;align-items:center;gap:11px;width:100%;text-align:start;margin:0 0 12px;padding:12px 13px;min-height:64px;
  background:var(--surface);border:var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-2);color:var(--ink);font-family:var(--ff-b)}
-.sscard:active{transform:scale(.99)}
+.sscard:active{}
 .sscard .ssic{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:var(--brandt);color:var(--brand)}
 .sscard .ssic svg{width:19px;height:19px}
 .sscard .sstx{flex:1;min-width:0;display:block}
@@ -1315,6 +1315,21 @@ html[data-theme=dark] .ssx{background:#8d1b11;border-color:#ff9b90}
  .sscard .sstx b{font-size:13px}
 }
 @media(prefers-color-scheme:dark){}
+
+/* Khotwa specialty references: accessible, touch-friendly source links */
+.src-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;line-height:1.6}
+.src-links a{display:inline-flex;align-items:center;min-height:40px;padding:7px 10px;border:1px solid var(--line2);border-radius:12px;color:var(--brand);background:var(--surface);font-size:12px;font-weight:700;text-decoration:none}
+.src-links a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+
+/* ===== Khotwa visual atlas ===== */
+.atlas-figure{margin:18px 0;padding:14px;border:1px solid var(--line,rgba(120,160,200,.25));border-radius:18px;background:var(--card,rgba(10,45,78,.45));overflow:hidden}
+.atlas-figure .rail-h{margin:0 0 12px;font-weight:800}
+.atlas-img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:12px;background:#f5f7fa}
+.atlas-curve{display:block;width:100%;height:auto;border-radius:12px;background:#f8fbff}
+.atlas-caption{margin:12px 0 6px;line-height:1.8;font-size:.95rem}
+.atlas-credit,.atlas-offline-note{margin:5px 0;color:var(--muted,#91a9c2);font-size:.78rem;line-height:1.6}
+.atlas-source{display:inline-flex;margin-top:6px;color:var(--accent,#56b4ff);font-weight:700;text-decoration:none}
 </style>
 </head><body>
 <script>
@@ -8858,7 +8873,7 @@ const NB = [
   {
     id: "coag-collect",
     sec: "coag",
-    secAr: "سيولة",
+    secAr: "سيولة ودم",
     ar: "سحب عينة السيولة — أنبوبة السيترات",
     en: "Coagulation sample — the citrate tube rules",
     src: "نشرات الكيت: Spectrum Fibrinogen LS (Clauss) و Vitro Fibrinogen/Prothrombin/PTT — قسم Specimen · WHO، قسم 9.2.3 (ص 267) · WHO Guidelines on Drawing Blood, 2010",
@@ -8906,7 +8921,7 @@ const NB = [
   {
     id: "coag-pt",
     sec: "coag",
-    secAr: "سيولة",
+    secAr: "سيولة ودم",
     ar: "زمن البروثرومبين (PT)",
     en: "Prothrombin time (PT)",
     src: "Spectrum Recoplastin ISI 1.0 — قسم Procedure (50 µL بلازما + 100 µL كاشف، 37 °C) · Vitro VITROPLASTIN Prothrombin — قسم Procedure (0.1 مل بلازما + 0.2 مل كاشف، الطبيعي 10–14 ثانية)",
@@ -8961,7 +8976,7 @@ const NB = [
   {
     id: "coag-inr",
     sec: "coag",
-    secAr: "سيولة",
+    secAr: "سيولة ودم",
     ar: "الـINR",
     en: "International Normalized Ratio (INR)",
     src: "Vitro VITROPLASTIN Prothrombin — قسم Calculation (INR = (PT/MNPT)^ISI، MNPT من 20 شخص سليم)",
@@ -9005,7 +9020,7 @@ const NB = [
   {
     id: "coag-aptt",
     sec: "coag",
-    secAr: "سيولة",
+    secAr: "سيولة ودم",
     ar: "الـAPTT (PTT)",
     en: "Activated partial thromboplastin time (APTT)",
     src: "Vitro APTT (PTT) — قسم Procedure وSpecimen (0.1 مل بلازما + 0.1 مل كاشف، 37 °C، ثم 0.1 مل كلوريد كالسيوم، 20 ثانية)",
@@ -9051,7 +9066,7 @@ const NB = [
   {
     id: "coag-ddimer",
     sec: "coag",
-    secAr: "سيولة",
+    secAr: "سيولة ودم",
     ar: "الـD-dimer",
     en: "D-dimer (latex turbidimetric)",
     src: "BioSystems D-DIMER Latex, ref. 13519 — IFU (M13519i-03, 06/2023): 560 nm، 37 °C، القيم المرجعية",
@@ -9108,7 +9123,7 @@ const NB = [
   {
     id: "coag-fib",
     sec: "coag",
-    secAr: "سيولة",
+    secAr: "سيولة ودم",
     ar: "الفيبرينوجين (طريقة Clauss)",
     en: "Fibrinogen — Clauss clotting time",
     src: "Spectrum FIBRINOGEN LS Clauss — قسم Test Procedure والقيم المرجعية · Vitro Fibrinogen — قسم Procedure",
@@ -9170,7 +9185,7 @@ const NB = [
   {
     id: "coag-bt",
     sec: "coag",
-    secAr: "سيولة",
+    secAr: "سيولة ودم",
     ar: "زمن النزيف (Bleeding time) — طريقة Duke",
     en: "Bleeding time — Duke method",
     src: "WHO — Manual of Basic Techniques for a Health Laboratory, 2nd ed. 2003، قسم 9.8 (ص 295–296)",
@@ -9210,7 +9225,609 @@ const NB = [
       "مثال من الـ WHO: 7 نقط × 30 ثانية = 3.5 دقيقة.",
       "لو الزمن طويل، افحص فيلم دم مصبوغ بصبغة Romanowsky وشوف عدد الصفايح.",
     ],
+
   },
+  {
+    id: "mic-specimen",
+    sec: "micro",
+    secAr: "الميكروبيولوجي",
+    ar: "استلام وجمع عينات الميكروبيولوجي",
+    en: "Microbiology specimen collection and reception",
+    src: "UW Medicine Laboratory Test Guide — Microbiology Specimen Collection; Oxford University Hospitals — Microbiology Sample Collection.",
+    links: [
+      { label: "UW Medicine — Specimen collection", url: "https://dlmp.uw.edu/test-guide/view/micro_specimen_collection" },
+      { label: "Oxford University Hospitals — Sample collection", url: "https://www.ouh.nhs.uk/microbiology/diagnostic-tests/sample-collection/" }
+    ],
+    syn: ["مزرعة", "عينة ميكروبيولوجي", "culture specimen", "swab", "tissue", "transport", "استلام العينة"],
+    groups: [
+      { h: "اختيار العينة", steps: [
+        "اختار نوع العينة من موضع العدوى المتوقع، وراجع دليل المعمل الخاص بالاختبار قبل الجمع؛ نوع العينة المقبول يختلف حسب الكائن والاختبار.",
+        "لو أمكن وبدون تأخير علاج المريض، تُجمع العينة قبل بدء المضاد الميكروبي؛ وسجّل العلاج السابق أو الجاري في طلب الفحص.",
+        "العينة النسيجية أو الرشافة من موضع عميق تكون غالبًا أفضل من المسحة السطحية عندما تكون مناسبة سريريًا ومتاحة."
+      ]},
+      { h: "الجمع والنقل", steps: [
+        "استخدم تقنية معقمة وقلّل تلوث العينة بالفلورا الطبيعية؛ لا تلمس الجزء الداخلي من الوعاء أو الغطاء.",
+        "استخدم الوعاء أو وسط النقل المعتمد لنوع العينة، وأغلقه بإحكام، ودوّن هوية المريض ومصدر العينة ووقت الجمع.",
+        "انقل العينة بسرعة وبدرجة الحرارة المحددة في دليل الاختبار؛ لا توجد درجة أو مدة نقل واحدة تصلح لكل العينات والكائنات.",
+        "وثّق أي تأخير أو وعاء غير مناسب أو تسريب، وطبّق سياسة قبول ورفض العينات المعتمدة في المعمل."
+      ]}
+    ],
+    notes: [
+      "جودة العينة قبل التحليل تؤثر مباشرة في فرصة عزل المسبب المرضي وفي تفسير النتيجة.",
+      "لا تستخدم مسحة أو وسط نقل أو درجة حفظ بديلة من غير الرجوع إلى دليل الاختبار المحلي أو تعليمات المختبر المرجعي.",
+      "المحتوى تعليمي؛ تعليمات الجمع والنقل النهائية تتبع الاختبار المحدد وسياسة المعمل."
+    ]
+  },
+  {
+    id: "mic-gram",
+    sec: "micro",
+    secAr: "الميكروبيولوجي",
+    ar: "الفحص المجهري وصبغة جرام",
+    en: "Direct microscopy and Gram stain",
+    visual: { kind: "image", url: "https://wwwn.cdc.gov/phil/PHIL_Images/1250/1250_lores.jpg", alt: "Gram-stained smear showing Gram-negative bacilli", caption: "مثال لصورة مجهرية لعصيات سالبة الجرام (Alcaligenes faecalis). الصورة توضيحية وليست معيارًا لتحديد النوع وحدها.", credit: "CDC / Dr. W.A. Clark — PHIL image 1250 (1977)", sourceUrl: "https://wwwn.cdc.gov/phil/Details.aspx?pid=1250" },
+    src: "WHO — Manual of Basic Techniques for a Health Laboratory, 2nd ed. (2003); UW Medicine — Microbiology Specimen Collection.",
+    links: [
+      { label: "WHO — Manual of Basic Techniques", url: "https://www.who.int/publications/i/item/9241545305" },
+      { label: "UW Medicine — Microbiology", url: "https://dlmp.uw.edu/test-guide/view/micro_specimen_collection" }
+    ],
+    syn: ["جرام", "Gram stain", "صبغة جرام", "microscopy", "مكورات", "عصيات", "bacteria"],
+    groups: [
+      { h: "قبل الفحص", steps: [
+        "راجع نوع العينة ومصدرها وجودتها، وتأكد من مطابقة بيانات الوعاء وطلب الفحص.",
+        "اختار جزءًا ممثلًا من العينة وفق نوعها؛ العينات متعددة المكونات قد تحتاج اختيار الجزء القيحي أو النسيجي المناسب حسب الإجراء المعتمد.",
+        "حضّر مسحة رقيقة مناسبة للفحص وثبّتها بالطريقة المعتمدة في إجراء التشغيل القياسي (SOP) الخاص بالمعمل."
+      ]},
+      { h: "قراءة وتوثيق النتيجة", steps: [
+        "افحص الشريحة مجهريًا وفق نظام التكبير وتسلسل القراءة المعتمد، وسجّل وجود الخلايا الالتهابية والخلايا الطلائية والكائنات الظاهرة.",
+        "صف شكل البكتيريا وترتيبها وتفاعلها مع صبغة جرام، مثل مكورات موجبة أو عصيات سالبة، دون تحويل الوصف وحده إلى تشخيص نهائي.",
+        "اربط النتيجة بنوع العينة ومصدرها؛ وجود فلورا مختلطة أو خلايا طلائية كثيرة قد يشير إلى تلوث بعض أنواع العينات.",
+        "أبلغ عن النتائج الحرجة أو غير المتوقعة حسب سياسة المعمل، واحتفظ بالشريحة عند الحاجة للمراجعة."
+      ]}
+    ],
+    notes: [
+      "صبغة جرام فحص توجيهي سريع وليست بديلًا عن الزرع أو الاختبارات التعريفية واختبار الحساسية عند طلبها.",
+      "أزمنة الصبغ وتركيزات الكواشف تختلف باختلاف مجموعة الصبغات؛ اتبع نشرة الشركة وإجراء المعمل ولا تعتمد زمنًا عامًا."
+    ]
+  },
+  {
+    id: "mic-culture-ast",
+    sec: "micro",
+    secAr: "الميكروبيولوجي",
+    ar: "الزرع البكتيري واختبار الحساسية",
+    en: "Bacterial culture and antimicrobial susceptibility testing",
+    src: "WHO — Manual of Basic Techniques for a Health Laboratory (2003); CDC — Laboratory quality and false-positive prevention resources.",
+    links: [
+      { label: "WHO — Laboratory manual", url: "https://www.who.int/publications/i/item/9241545305" },
+      { label: "CDC — Laboratory prevention practices", url: "https://www.cdc.gov/tb/php/false-positive-investigation-toolkit/prevention-practices.html" }
+    ],
+    syn: ["زرع بكتيري", "culture", "antibiogram", "AST", "حساسية المضادات", "antimicrobial susceptibility", "ميديا"],
+    groups: [
+      { h: "الزرع", steps: [
+        "راجع العينة وموضعها السريري، وحدد الأوساط المناسبة طبقًا لنوع العينة والكائنات المستهدفة ودليل المعمل.",
+        "لقّح العينة باستخدام أسلوب معقم وبطريقة تسمح بعزل مستعمرات منفردة، مع تضمين الأوساط والظروف المطلوبة في SOP.",
+        "الحضانة ودرجة الحرارة والجو ومدة القراءة تعتمد على الكائن المتوقع والوسط المستخدم؛ لا تستخدم إعدادًا موحدًا لكل المزارع.",
+        "قيّم النمو من حيث كمية النمو ونقاوته وشكل المستعمرات، ثم انتقل للتعريف باختبار معتمد عند الحاجة."
+      ]},
+      { h: "اختبار الحساسية AST", steps: [
+        "لا يُجرى اختبار الحساسية إلا على عزلة مناسبة ونقية وبطريقة معتمدة ومتحقق من أدائها.",
+        "استخدم معيار التفسير الحالي المعتمد في المعمل (CLSI أو EUCAST) وإصداره الساري؛ لا تنقل نقاط القطع (breakpoints) من جداول قديمة.",
+        "شغّل سلالات ضبط الجودة بالتواتر والحدود المحددة في المعيار والطريقة المستخدمة.",
+        "راجع التوافق بين تعريف العزلة ونمط الحساسية، وراجع النتائج غير المعتادة قبل إصدار التقرير."
+      ]}
+    ],
+    notes: [
+      "نتيجة الزرع السلبية لا تستبعد العدوى دائمًا؛ قد تتأثر بجودة العينة أو النقل أو العلاج السابق أو ظروف الزرع.",
+      "لا تضع قيم MIC أو أقطار تثبيط أو تصنيفات S/I/R ثابتة هنا؛ يجب الرجوع إلى إصدار CLSI أو EUCAST المعتمد في المعمل."
+    ]
+  },
+  {
+    id: "par-stool",
+    sec: "parasite",
+    secAr: "علم الطفيليات",
+    ar: "فحص البراز للطفيليات (O&P)",
+    en: "Stool ova and parasite examination",
+    src: "WHO — Basic Laboratory Methods in Medical Parasitology; Practical Guidance for Clinical Microbiology Laboratories (2018), PMC5740970.",
+    links: [
+      { label: "WHO — Basic Laboratory Methods in Medical Parasitology", url: "https://iris.who.int/bitstream/handle/10665/40793/9241544104_%28part1%29.pdf?sequence=1" },
+      { label: "Clinical Microbiology Reviews — GI parasites", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5740970/" }
+    ],
+    syn: ["O&P", "stool parasite", "بيض وطفيليات", "بويضات", "أكياس", "trophozoite", "cysts", "ova"],
+    groups: [
+      { h: "استلام العينة وفحصها ظاهريًا", steps: [
+        "تأكد من أن العينة في وعاء مناسب ومحكم وموسوم ببيانات المريض ووقت الجمع، ومن عدم اختلاطها بالبول أو الماء.",
+        "سجّل قوام العينة ومظهرها؛ قوام البراز يساعد في توقع الأطوار التي قد تُشاهد، لكنه لا يثبت وجود طفيلي بعينه.",
+        "افحص العينة في الوقت المناسب؛ الأطوار المتحركة قد تتأثر بالتأخير، وتعليمات الحفظ تعتمد على الاختبار والمواد الحافظة المستخدمة."
+      ]},
+      { h: "الفحص المجهري", steps: [
+        "الفحص المباشر الرطب بالمحلول الملحي يساعد في رؤية البيوض واليرقات والأكياس والأطوار المتحركة، كما قد يوضح كرات الدم والخلايا الالتهابية.",
+        "تحضير اليود يساعد في إظهار بعض تفاصيل الأكياس، ولا يُستخدم بدل المحلول الملحي عندما يكون تقييم الحركة مطلوبًا.",
+        "قد يتطلب الفحص تركيز العينة أو تحضير لطاخة مصبوغة دائمة حسب الاشتباه والطريقة المتاحة.",
+        "سجّل الكائن أو الطور الذي أمكن التعرف عليه، مع وصف الكمية أو الوفرة وفق نظام التقرير المعتمد."
+      ]}
+    ],
+    notes: [
+      "فحص O&P الروتيني لا يكشف بالضرورة كل الطفيليات؛ بعض الكائنات تحتاج صبغات أو اختبارات مستضدات أو اختبارات جزيئية منفصلة.",
+      "لا تفسّر وجود كريات دم أو خلايا التهابية على أنه تحديد لنوع الطفيلي.",
+      "اختيار عدد العينات وتوقيت جمعها يتبع طلب الطبيب وإرشادات المعمل والاختبار."
+    ]
+  },
+  {
+    id: "par-malaria",
+    sec: "parasite",
+    secAr: "علم الطفيليات",
+    ar: "لطاخة الدم للملاريا",
+    en: "Blood films for malaria parasites",
+    visual: { kind: "image", url: "https://wwwn.cdc.gov/phil/phil_images/20040623/3/018_lores.jpg", alt: "Giemsa-stained thin blood film with Plasmodium malariae ring form", caption: "لطاخة دم رفيعة مصبوغة بجيمسا تُظهر طورًا حلقيًا من Plasmodium malariae. يلزم تقييم الشريحة كاملة مع السياق المجهري.", credit: "CDC / Steven Glenn — PHIL image 5830 (1979)", sourceUrl: "https://wwwn.cdc.gov/phil/Details.aspx?pid=5830" },
+    src: "WHO — Manual of Basic Techniques for a Health Laboratory, 2nd ed. (2003); WHO malaria microscopy resources.",
+    links: [
+      { label: "WHO — Manual of Basic Techniques", url: "https://www.who.int/publications/i/item/9241545305" },
+      { label: "WHO — Malaria microscopy", url: "https://www.who.int/teams/global-malaria-programme/case-management/diagnosis/microscopy" }
+    ],
+    syn: ["ملاريا", "malaria", "thick film", "thin film", "لطاخة سميكة", "لطاخة رقيقة", "Plasmodium"],
+    groups: [
+      { h: "العينة وتحضير الشرائح", steps: [
+        "اجمع عينة الدم وفق طلب الفحص وإجراء المعمل، مع تسجيل وقت الجمع وبيانات المريض.",
+        "حضّر لطاخة سميكة وأخرى رقيقة عند اتباع خوارزمية الفحص المجهري؛ لكل منهما غرض تشخيصي مختلف.",
+        "اترك الشرائح تجف وثبّت اللطاخة الرقيقة فقط بالطريقة المعتمدة؛ لا تُثبّت السميكة عند استخدام بروتوكول جيمسا القياسي.",
+        "استخدم صبغة جيمسا وفق تركيز وزمن وضبط pH المحدد في SOP المحلي."
+      ]},
+      { h: "الفحص والتقرير", steps: [
+        "استخدم اللطاخة السميكة لزيادة فرصة الكشف عن الطفيليات، والرقيقة للمساعدة في التعرف على النوع وتقييم شكل الطفيل.",
+        "افحص عدد الحقول المطلوب وفق معيار المعمل قبل الإبلاغ عن نتيجة سلبية؛ لا تُصدر سلبية مبكرة بعد مسح عدد غير كافٍ من الحقول.",
+        "عند الإيجابية، حدّد النوع والطور إن أمكن، وقدّر كثافة الطفيليات بالطريقة المعتمدة في المعمل.",
+        "إذا ظل الاشتباه السريري قائمًا مع نتيجة سلبية، اتبع سياسة إعادة أخذ العينة أو الفحص المتكرر المعتمدة."
+      ]}
+    ],
+    notes: [
+      "لطاخة الدم السميكة أكثر حساسية للكشف، بينما الرقيقة أفضل للمساعدة في تحديد النوع؛ لا تستبدل إحداهما بالأخرى دون مبرر.",
+      "توقيت أخذ العينة وتكرارها وطريقة حساب كثافة الطفيليات تتبع إرشادات WHO والبروتوكول الوطني المعتمد."
+    ]
+  },
+  {
+    id: "par-urine-schisto",
+    sec: "parasite",
+    secAr: "علم الطفيليات",
+    ar: "فحص البول للبلهارسيا البولية",
+    en: "Urine examination for Schistosoma haematobium",
+    src: "WHO — Manual of Basic Techniques for a Health Laboratory, 2nd ed. (2003); WHO — Basic Laboratory Methods in Medical Parasitology.",
+    links: [
+      { label: "WHO — Manual of Basic Techniques", url: "https://www.who.int/publications/i/item/9241545305" },
+      { label: "WHO — Basic Parasitology Methods", url: "https://iris.who.int/bitstream/handle/10665/40793/9241544104_%28part1%29.pdf?sequence=1" }
+    ],
+    syn: ["بلهارسيا", "Schistosoma haematobium", "urine filtration", "بيض البلهارسيا", "طرف شوكي"],
+    groups: [
+      { h: "جمع العينة", steps: [
+        "استخدم تعليمات جمع البول الخاصة بفحص البلهارسيا في المعمل؛ توقيت الجمع وحجمه وطريقة الحفظ عوامل مؤثرة.",
+        "تأكد من كتابة وقت الجمع وهوية المريض، ومن وصول العينة في ظروف النقل المحددة.",
+        "افحص العينة بالطريقة المعتمدة في المعمل، مثل الترشيح أو الترسيب، وفق الإجراء الموثق."
+      ]},
+      { h: "التعرف المجهري", steps: [
+        "ابحث عن بويضات Schistosoma haematobium ذات الشوكة الطرفية المميزة.",
+        "وثّق وجود البيوض أو عدم رؤيتها ضمن حدود حساسية الطريقة والعينة المفحوصة.",
+        "لا تعتمد على وجود دم في البول وحده لتأكيد الإصابة؛ يلزم إثبات الطفيل أو اختبار تشخيصي معتمد."
+      ]}
+    ],
+    notes: ["تختلف حساسية الفحص باختلاف توقيت الجمع وشدة العدوى والطريقة؛ النتيجة السلبية لا تستبعد العدوى في كل الحالات."]
+  },
+  {
+    id: "histo-reception",
+    sec: "histo",
+    secAr: "علم الأنسجة",
+    ar: "استلام العينات النسيجية والتثبيت",
+    en: "Histopathology specimen reception and fixation",
+    src: "RCPA — Fixation of tissues; WHO EMRO — Basic histopathology and anatomical pathology.",
+    links: [
+      { label: "RCPA — Fixation", url: "https://www.rcpa.edu.au/pathology-resources/macroscopic-cut-up-manual/general-information/fixation" },
+      { label: "WHO EMRO — Basic histopathology", url: "https://applications.emro.who.int/dsaf/dsa204.pdf" }
+    ],
+    syn: ["تثبيت", "formalin", "10% NBF", "specimen reception", "خزعة", "biopsy", "tissue"],
+    groups: [
+      { h: "استلام وتوثيق العينة", steps: [
+        "طابق بيانات الوعاء مع طلب الفحص، وتأكد من هوية المريض ومصدر العينة ونوع الإجراء.",
+        "سجّل وقت أخذ العينة ووقت وصولها ووقت بدء التثبيت، ودوّن أي تأخير أو نقص في البيانات.",
+        "تأكد من أن الوعاء مناسب ومحكم وأن العينة مغمورة في المثبت الموصى به، أو اتبع تعليمات خاصة إذا كانت العينة مخصصة لفحوص أخرى."
+      ]},
+      { h: "التثبيت", steps: [
+        "التثبيت السريع والمناسب يقلل التحلل الذاتي ويحافظ على البنية النسيجية؛ قلّل زمن نقص التروية قبل التثبيت قدر الإمكان.",
+        "المثبت الروتيني الشائع هو الفورمالين المتعادل المنظّم بتركيز 10% (10% NBF)، ما لم يطلب نوع العينة أو الاختبار مثبتًا آخر.",
+        "يجب أن يسمح حجم الوعاء وكمية المثبت بملامسة المثبت لكل أجزاء العينة؛ حجم العينة وسُمكها يؤثران في كفاءة الاختراق.",
+        "لا تضع عينات مخصصة للفحوص الجزيئية أو المناعية أو المجهر الإلكتروني في الفورمالين تلقائيًا؛ راجع متطلبات الاختبار قبل التثبيت."
+      ]}
+    ],
+    notes: [
+      "التثبيت غير الملائم قد يسبب تشوهًا أو فقدًا لبعض المستضدات ويؤثر في الفحوص اللاحقة.",
+      "الفورمالين مادة خطرة؛ يلزم التعامل معه داخل تجهيزات السلامة والتهوية المعتمدة واتباع SDS وسياسة السلامة المهنية.",
+      "تحديد نوع المثبت وزمن التثبيت النهائي قرار يعتمد على نوع النسيج والفحص المطلوب وبروتوكول اختصاصي الباثولوجي."
+    ]
+  },
+  {
+    id: "histo-processing",
+    sec: "histo",
+    secAr: "علم الأنسجة",
+    ar: "المعالجة النسيجية والتضمين بالبارافين",
+    en: "Tissue processing and paraffin embedding",
+    src: "WHO EMRO — Basic histopathology and anatomical pathology; RCPA — Macroscopic cut-up manual.",
+    links: [
+      { label: "WHO EMRO — Histopathology manual", url: "https://applications.emro.who.int/dsaf/dsa204.pdf" },
+      { label: "RCPA — Macroscopic cut-up manual", url: "https://www.rcpa.edu.au/pathology-resources/macroscopic-cut-up-manual" }
+    ],
+    syn: ["معالجة الأنسجة", "tissue processing", "dehydration", "clearing", "paraffin", "embedding", "تضمين"],
+    groups: [
+      { h: "مراحل المعالجة", steps: [
+        "بعد اكتمال التثبيت وتسجيل العينة، تُجهّز القطع النسيجية بسُمك وأبعاد تسمح باختراق الكواشف وفق SOP.",
+        "تتضمن المعالجة الروتينية مراحل نزع الماء تدريجيًا، ثم الإشفاف بمذيب مناسب، ثم تشريب النسيج بالبارافين.",
+        "تختلف برامج الجهاز وتركيزات الكواشف وأزمنة كل مرحلة حسب نوع النسيج وحجم القطعة ونوع المعالج؛ استخدم البرنامج المتحقق منه محليًا."
+      ]},
+      { h: "التضمين", steps: [
+        "وجّه النسيج داخل قالب البارافين بما يحافظ على سطح القطع التشخيصي المطلوب.",
+        "تأكد من تعريف كل كاسيت وقالب وربطهما برقم الحالة دون أي التباس.",
+        "افحص جودة البلوك قبل التقطيع؛ التصلب غير المتجانس أو وجود فقاعات أو سوء التوجيه قد يسبب شرائح غير مناسبة."
+      ]}
+    ],
+    notes: ["لا توجد أزمنة معالجة موحدة لكل الأنسجة؛ برامج المعالجة يجب التحقق منها ومراجعتها بواسطة مسؤول علم الأنسجة."]
+  },
+  {
+    id: "histo-he",
+    sec: "histo",
+    secAr: "علم الأنسجة",
+    ar: "تحضير الشرائح وصبغة الهيماتوكسيلين والإيوزين",
+    en: "Histology slides and hematoxylin and eosin stain",
+    visual: { kind: "image", url: "https://wwwn.cdc.gov/phil/PHIL_Images/3977/3977_lores.jpg", alt: "Hematoxylin and eosin stained tissue photomicrograph", caption: "مثال لصبغة H&E في عينة نسيجية مرتبطة بحالة مرضية محددة؛ ليست صورة نسيج طبيعي مرجعي.", credit: "CDC / Sidney J. Brodsky — PHIL image 3977 (1966)", sourceUrl: "https://wwwn.cdc.gov/phil/Details.aspx?pid=3977" },
+    src: "WHO EMRO — Basic histopathology and anatomical pathology; RCPA — Histopathology resources.",
+    links: [
+      { label: "WHO EMRO — Histopathology manual", url: "https://applications.emro.who.int/dsaf/dsa204.pdf" },
+      { label: "RCPA — Pathology resources", url: "https://www.rcpa.edu.au/pathology-resources" }
+    ],
+    syn: ["H&E", "HE stain", "هيماتوكسيلين", "إيوزين", "microtomy", "شرائح", "صبغات خاصة"],
+    groups: [
+      { h: "تقطيع الشرائح", steps: [
+        "راجع هوية البلوك وحالة العينة قبل التقطيع، واستخدم ميكروتومًا بحالة تشغيل وصيانة مناسبة.",
+        "اضبط سُمك القطع وفق نوع العينة والفحص المطلوب وإجراء المعمل؛ لا تعتبر قيمة واحدة مناسبة لكل الأنسجة.",
+        "افرد المقطع على حمام مائي مضبوط وفق SOP، ثم التقطه على شريحة مناسبة وموسومة بوضوح.",
+        "جفف الشرائح أو عالج التصاقها حسب نظام المعمل ونوع الشريحة والكاشف."
+      ]},
+      { h: "صبغة H&E", steps: [
+        "صبغة الهيماتوكسيلين والإيوزين هي الصبغة الروتينية الأساسية لإظهار تفاصيل النسيج؛ الهيماتوكسيلين يبرز النوى، والإيوزين يبرز السيتوبلازم والمكونات خارج الخلوية بدرجات وردية.",
+        "تتضمن العملية الروتينية إزالة البارافين وإعادة الترطيب ثم الصبغ والتمايز والتزريق والإيوزين ونزع الماء والإشفاف والتركيب، حسب نظام الكواشف المستخدم.",
+        "راجع جودة النوى والسيتوبلازم والخلفية ووجود طيات أو فقاعات أو انفصال في المقطع قبل تسليم الشريحة.",
+        "أي صبغة خاصة أو مناعية تُطلب وفق السؤال التشخيصي وبروتوكولها المتحقق منه، ولا تُستبدل بصبغة H&E."
+      ]}
+    ],
+    notes: ["الأزمنة وتركيزات الصبغات تختلف باختلاف الشركة والنظام؛ اتبع تعليمات الكواشف وإجراء التشغيل القياسي المعتمد."]
+  },
+  {
+    id: "mol-preanalytics",
+    sec: "molecular",
+    secAr: "التحاليل الجزيئية",
+    ar: "ما قبل التحليل واستخلاص الأحماض النووية",
+    en: "Molecular preanalytics and nucleic acid extraction",
+    src: "CDC — Good Laboratory Practices for Molecular Genetic Testing (MMWR, 2009); CDC — Molecular testing recommendations.",
+    links: [
+      { label: "CDC MMWR — Molecular genetic testing practices", url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5806a1.htm" },
+      { label: "CDC — Molecular laboratory recommendations", url: "https://reach.cdc.gov/sites/default/files/job-aids-resources/Fact-Sheet-Top-10-Recommendations_Branded_508.pdf" }
+    ],
+    syn: ["استخلاص DNA", "RNA extraction", "nucleic acid", "استخلاص الحمض النووي", "pre-analytical", "PCR sample"],
+    groups: [
+      { h: "استلام العينة", steps: [
+        "راجع نوع العينة المقبول للاختبار المحدد؛ صلاحية العينة تختلف باختلاف الهدف الجزيئي والمنصة.",
+        "تحقق من هوية العينة والوعاء ووسط النقل ووقت الجمع وظروف الحفظ والنقل وفق تعليمات الاختبار.",
+        "افصل العينات أو المواد التي قد تحمل تركيزًا عاليًا من الأحماض النووية عن مناطق تحضير الكواشف لتقليل خطر التلوث.",
+        "إذا كانت العينة ستُستخدم أيضًا للزرع أو اختبار آخر، نسّق تقسيمها قبل الاستخلاص لأن بعض خطوات الاستخلاص قد تمنع استخدام الجزء نفسه للزرع."
+      ]},
+      { h: "الاستخلاص", steps: [
+        "اختار طريقة استخلاص متحققة ومناسبة لنوع العينة والهدف (DNA أو RNA) والمنصة المستخدمة.",
+        "أدرج ضابط استخلاص مناسبًا عندما تتطلب الطريقة ذلك، لمراقبة كفاءة الاستخلاص أو وجود مثبطات.",
+        "وثّق رقم التشغيلة (lot) للكواشف، ومعرّف الجهاز، وأي انحراف عن الإجراء المعتمد.",
+        "احفظ المستخلص وفق شروط الثبات المحددة للاختبار، وتجنب دورات التجميد والذوبان غير الضرورية."
+      ]}
+    ],
+    notes: ["لا يمكن تعميم نوع العينة أو وسط النقل أو درجة التخزين أو طريقة الاستخلاص على كل اختبارات PCR؛ المرجع النهائي هو نشرة الاختبار والتحقق المحلي."]
+  },
+  {
+    id: "mol-pcr-workflow",
+    sec: "molecular",
+    secAr: "التحاليل الجزيئية",
+    ar: "سير عمل تفاعل PCR ومنع التلوث",
+    en: "PCR workflow and contamination prevention",
+    src: "CDC MMWR — Good Laboratory Practices for Molecular Genetic Testing (2009); CDC — False-Positive Investigation Toolkit.",
+    links: [
+      { label: "CDC MMWR — Molecular testing practices", url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5806a1.htm" },
+      { label: "CDC — Preventing molecular false positives", url: "https://www.cdc.gov/tb/php/false-positive-investigation-toolkit/prevention-practices.html" }
+    ],
+    syn: ["PCR", "Polymerase chain reaction", "تفاعل البوليميراز", "amplification", "contamination", "تلوث", "amplicon"],
+    groups: [
+      { h: "تنظيم مناطق العمل", steps: [
+        "قسّم سير العمل إلى مناطق منفصلة لتحضير الكواشف، وتجهيز العينات واستخلاصها، وإضافة الحمض النووي، وتحليل نواتج التضخيم.",
+        "حافظ على اتجاه حركة أحادي من المناطق الأنظف إلى مناطق ما بعد التضخيم، ولا تُعد الأدوات أو المستلزمات إلى منطقة سابقة.",
+        "استخدم مستلزمات مخصصة لكل منطقة ووسائل الوقاية وتغيير القفازات وفق SOP، ونظّف الأسطح دوريًا بإجراء إزالة التلوث المعتمد.",
+        "قلّل فتح أنابيب نواتج التضخيم بعد PCR؛ فالـ amplicons مصدر شائع للتلوث وإيجابيات كاذبة."
+      ]},
+      { h: "تشغيل التفاعل", steps: [
+        "حضّر مزيج التفاعل وفق نشرة الكِت أو البروتوكول المتحقق منه، مع فصل تحضير المزيج عن إضافة العينات قدر الإمكان.",
+        "أدرج ضابطًا سلبيًا دون قالب (NTC) لمراقبة تلوث الكواشف أو الخلفية، وضوابط موجبة وسلبية أخرى حسب تصميم الاختبار.",
+        "في الاختبارات التي تتضمن استخلاصًا، أدرج ضابط استخلاص مناسبًا وفق خطة ضبط الجودة.",
+        "لا تعتمد نتائج المرضى قبل مراجعة صلاحية الضوابط ومعايير قبول التشغيل المحددة للاختبار."
+      ]}
+    ],
+    notes: [
+      "إذا ظهر هدف PCR في الضابط السلبي، أوقف اعتماد التشغيل وابدأ التحقيق في مصدر التلوث وفق سياسة المعمل.",
+      "لا توجد إعدادات حرارة أو أزمنة تضخيم عامة؛ تختلف البرامج حسب الإنزيم والبادئات والمنصة والاختبار."
+    ]
+  },
+  {
+    id: "mol-results-qc",
+    sec: "molecular",
+    secAr: "التحاليل الجزيئية",
+    ar: "ضوابط الجودة وتفسير نتائج الاختبارات الجزيئية",
+    en: "Molecular assay quality controls and result interpretation",
+    src: "CDC — Top 10 Recommendations for Laboratories Performing Molecular Genetic Testing; CDC MMWR (2009).",
+    links: [
+      { label: "CDC — Top 10 Molecular Testing Recommendations", url: "https://reach.cdc.gov/sites/default/files/job-aids-resources/Fact-Sheet-Top-10-Recommendations_Branded_508.pdf" },
+      { label: "CDC MMWR — Good Laboratory Practices", url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5806a1.htm" }
+    ],
+    syn: ["NTC", "positive control", "negative control", "internal control", "ضابط داخلي", "Ct", "Cq", "molecular QC"],
+    groups: [
+      { h: "ضوابط الجودة", steps: [
+        "حدد ضوابط موجبة وسلبية وضابطًا داخليًا وفق تصميم الاختبار؛ وظيفة كل ضابط يجب أن تكون موثقة.",
+        "عند وجود خطوة استخلاص، استخدم ضابط استخلاص لمراقبة العملية كاملة متى كان ذلك مطلوبًا في الاختبار.",
+        "شغّل الضوابط في كل تشغيل أو بالتواتر المحدد في تعليمات الاختبار وخطة الجودة المعتمدة.",
+        "تحقق من أداء المنصة والكواشف والضوابط قبل تحرير النتائج، ووثّق أي فشل أو إعادة تشغيل."
+      ]},
+      { h: "تفسير النتيجة", steps: [
+        "فسّر النتيجة باستخدام معايير القبول وحدود الإشارة (cutoff) الخاصة بالاختبار والمنصة فقط.",
+        "لا تقارن قيم Ct أو Cq بين منصات أو اختبارات مختلفة باعتبارها قياسًا كميًا موحدًا ما لم يكن الاختبار متحققًا لهذا الغرض.",
+        "النتيجة الإيجابية تعني كشف الهدف الجزيئي المحدد، ولا تثبت وحدها وجود كائن حي قابل للزرع أو العدوى النشطة في كل السياقات.",
+        "النتيجة السلبية لا تستبعد المرض دائمًا؛ راجع نوع العينة وتوقيت الجمع ومثبطات التفاعل وحدود الكشف والهدف الذي تستهدفه البوادئ والمجسات."
+      ]}
+    ],
+    notes: [
+      "PCR المستهدف قد لا يكشف ممرضًا غير مدرج ضمن أهداف الاختبار؛ الاختبارات الجزيئية لا تلغي دائمًا الحاجة إلى الزرع أو التوصيف الإضافي.",
+      "يجب التحقق من الأداء التحليلي والسريري قبل إدخال اختبار جزيئي جديد لخدمة المرضى، مع توثيق حدود الاختبار."
+    ]
+  },
+  {
+    id: "mic-blood-culture",
+    sec: "micro",
+    secAr: "الميكروبيولوجي",
+    ar: "مزارع الدم ومتابعة التلوث",
+    en: "Blood culture collection and contamination monitoring",
+    src: "CDC — Collect Adult Blood Culture Sets (updated 2026); CDC — Prevent Adult Blood Culture Contamination.",
+    links: [
+      { label: "CDC — Collect Adult Blood Culture Sets", url: "https://www.cdc.gov/lab-quality/php/preventing-adult-blood-culture-contamination/collect.html" },
+      { label: "CDC — Blood Culture Contamination", url: "https://www.cdc.gov/lab-quality/php/prevent-adult-blood-culture-contamination/index.html" }
+    ],
+    syn: ["مزرعة دم", "blood culture", "bacteremia", "sepsis", "contamination", "تلوث المزارع"],
+    groups: [
+      { h: "جمع العينة واستلامها", steps: [
+        "تأكد من هوية المريض باستخدام معرفين مستقلين على الأقل، وسجّل وقت الجمع ومكانه وطريقته ومصدر العينة.",
+        "تُجمع مزارع الدم قبل بدء المضادات الحيوية متى أمكن دون تأخير الرعاية العاجلة، مع الالتزام بأمر الطبيب وسياسة المنشأة.",
+        "تطهير الجلد وسدادة زجاجة المزرعة خطوة أساسية لتقليل التلوث؛ استخدم المطهر وزمن التلامس المحددين في SOP وتعليمات نظام الزراعة.",
+        "حجم الدم عامل رئيسي في حساسية المزرعة. حجم المجموعة وعدد الزجاجات ونوعها يحدده نظام الزراعة وسياسة المنشأة؛ لا تفترض حجمًا واحدًا لكل الأعمار أو الأجهزة.",
+        "انقل الزجاجات إلى المعمل فورًا وفق تعليمات الشركة وسياسة النقل، وسجّل أي نقص في الحجم أو تأخير أو مخالفة في الجمع."
+      ]},
+      { h: "مراجعة النتائج ومؤشرات الجودة", steps: [
+        "عند إيجابية الزجاجة، اتبع إجراء المعمل المعتمد للفحص المباشر والزرع الفرعي والتعريف واختبار الحساسية، مع الإبلاغ العاجل حسب سياسة النتائج الحرجة.",
+        "فسّر العزلة في ضوء عدد المجموعات ومواقع الجمع ونوع الكائن والسياق السريري؛ لا تصنّف العزلة كملوث اعتمادًا على اسم الكائن وحده.",
+        "راقب معدل تلوث مزارع الدم دوريًا، وحلّل الاتجاهات حسب القسم أو موقع الجمع أو فريق السحب، ثم قدّم تغذية راجعة وتدخلات تحسين موثقة."
+      ]}
+    ],
+    notes: [
+      "توصي إرشادات CDC للبالغين عادةً بجمع مجموعات متعددة وبحجم دم كافٍ؛ لكن الحجم النهائي وعدد الزجاجات يتبعان تعليمات الجهاز وسياسة المنشأة. (CDC, 2026).",
+      "التلوث قد يؤدي إلى علاج غير ضروري وإطالة الإقامة؛ كما أن نقص حجم الدم قد يقلل فرصة اكتشاف المسبب.",
+      "لا تستخدم هذه الصفحة كبديل عن SOP المحلي أو تعليمات نظام زراعة الدم المستخدم."
+    ]
+  },
+  {
+    id: "mic-urine-culture",
+    sec: "micro",
+    secAr: "الميكروبيولوجي",
+    ar: "مزرعة البول وتفسير النمو",
+    en: "Urine culture workflow and interpretation",
+    src: "Clinical microbiology principles; laboratory-specific validated urine culture procedures and current professional standards.",
+    syn: ["مزرعة بول", "urine culture", "UTI", "bacteriuria", "CFU", "midstream urine"],
+    groups: [
+      { h: "ما قبل التحليل", steps: [
+        "تحقق من نوع العينة: منتصف المجرى، قسطرة، أو عينة أخرى؛ طريقة الجمع تؤثر في تفسير النمو.",
+        "راجع بيانات المريض ووقت الجمع والوعاء وسلامة العينة، وسجّل استخدام المضادات الحيوية إن كانت المعلومة متاحة.",
+        "يجب نقل العينة ومعالجتها أو حفظها وفق زمن ودرجة الحرارة المعتمدين في دليل المعمل؛ لا تفترض صلاحية التخزين نفسها لكل الأنظمة."
+      ]},
+      { h: "الزرع والتقرير", steps: [
+        "استخدم حجم تلقيح ووسطًا وطريقة حضانة متحققًا منها في المعمل؛ لا تنقل إعدادات جهاز أو حلقة تلقيح من إجراء مختلف.",
+        "قيّم النمو من حيث عدد الأنواع ونمط المستعمرات والكمية وفق طريقة القياس المعتمدة، ثم نفّذ التعريف واختبار الحساسية عندما تستدعي سياسة المعمل ذلك.",
+        "فسّر النمو مع نوع العينة والأعراض والسياق السريري؛ النمو المختلط قد يشير إلى تلوث، لكنه يحتاج مراجعة قواعد المعمل ولا يُحكم عليه آليًا.",
+        "أصدر التقرير بصياغة تميّز بين عدم وجود نمو ذي دلالة وفق معيار المعمل، والنمو المختلط، والعزلات التي تستلزم تعريفًا إضافيًا."
+      ]}
+    ],
+    notes: [
+      "لا توجد عتبة CFU/mL واحدة تصلح لكل المرضى وأنواع العينات والسياقات؛ يجب استخدام معيار معتمد ومحدد لنوع العينة.",
+      "هذه الصفحة تصف سير العمل العام ولا تقدم حدودًا رقمية تشخيصية أو توصية علاجية."
+    ]
+  },
+  {
+    id: "par-stool-collection",
+    sec: "parasite",
+    secAr: "علم الطفيليات",
+    ar: "جمع عينات البراز والحفظ لفحوص الطفيليات",
+    en: "Stool specimen collection and preservation for parasite testing",
+    src: "CDC — Diagnosis of Parasitic Diseases (reviewed 2026); WHO — Basic Laboratory Methods in Medical Parasitology.",
+    links: [
+      { label: "CDC — Diagnosis of Parasitic Diseases", url: "https://www.cdc.gov/parasites/testing-diagnosis/index.html" },
+      { label: "WHO — Basic Laboratory Methods in Medical Parasitology", url: "https://iris.who.int/bitstream/handle/10665/40793/9241544104_%28part1%29.pdf?sequence=1" }
+    ],
+    syn: ["جمع عينة براز", "stool collection", "preservative", "O&P specimen", "طفيليات البراز"],
+    groups: [
+      { h: "الجمع والاستلام", steps: [
+        "اجمع العينة في وعاء نظيف جاف محكم، وتجنب اختلاطها بالبول أو الماء أو مواد التنظيف.",
+        "تأكد من كتابة معرف المريض ووقت الجمع، وسجّل قوام العينة وأي مادة حافظة مستخدمة.",
+        "اختيار الوعاء والمادة الحافظة يعتمد على الفحص المطلوب؛ بعض الاختبارات تحتاج عينة طازجة بينما تحتاج اختبارات أخرى مادة حافظة محددة.",
+        "إذا لم تُجمع العينة في مادة حافظة، اتبع تعليمات المعمل المحددة للتبريد أو النقل؛ لا تجمّد العينة تلقائيًا ولا تطبق شرطًا موحدًا على جميع الاختبارات."
+      ]},
+      { h: "عدد العينات والاختبارات الإضافية", steps: [
+        "قد لا تكفي عينة واحدة للكشف عن الطفيليات التي تُطرح بصورة متقطعة؛ CDC يذكر فحص ثلاث عينات أو أكثر في أيام منفصلة ضمن تقييم O&P عند الحاجة.",
+        "إذا كان الاشتباه في كائن يحتاج صبغة خاصة أو مستضدًا أو اختبارًا جزيئيًا، يجب طلب الاختبار المناسب بدل افتراض أن فحص O&P الروتيني يكشفه.",
+        "وثّق نوع المادة الحافظة والطريقة المستخدمة لأنهما يؤثران في الاختبارات التي يمكن إجراؤها لاحقًا."
+      ]}
+    ],
+    notes: [
+      "عدد العينات وتوقيت جمعها يحددهما الاشتباه السريري وتعليمات الاختبار؛ إرشاد CDC لثلاث عينات منفصلة ليس قاعدة مطلقة لكل الطفيليات.",
+      "المصدر: CDC, Diagnosis of Parasitic Diseases, reviewed December 2026."
+    ]
+  },
+  {
+    id: "par-malaria-review",
+    sec: "parasite",
+    secAr: "علم الطفيليات",
+    ar: "قراءة لطاخات الملاريا وتقدير كثافة الطفيليات",
+    en: "Malaria smear review and parasite density assessment",
+    src: "CDC — Evaluation and Diagnosis of Malaria (updated 2026); CDC DPDx — Blood Specimen Microscopy; WHO — Malaria Microscopy.",
+    links: [
+      { label: "CDC — Evaluation and Diagnosis of Malaria", url: "https://www.cdc.gov/malaria/hcp/clinical-guidance/evaluation-diagnosis.html" },
+      { label: "CDC DPDx — Blood Microscopy", url: "https://www.cdc.gov/dpdx/diagnosticProcedures/blood/microexam.html" },
+      { label: "WHO — Malaria Microscopy", url: "https://www.who.int/teams/global-malaria-programme/case-management/diagnosis/microscopy" }
+    ],
+    syn: ["parasitemia", "parasite density", "malaria smear", "thick film", "thin film", "نسبة الملاريا"],
+    groups: [
+      { h: "اختيار الشريحة", steps: [
+        "استخدم الفيلم السميك لزيادة فرصة الكشف عن الطفيليات، والفيلم الرقيق للمساعدة في تحديد النوع وتقدير نسبة كريات الدم الحمراء المصابة.",
+        "افحص الشريحتين المصبوغتين بجودة مناسبة، مع التأكد من عدم وجود راسب صبغة أو عيوب تمنع القراءة.",
+        "تحتاج القراءة إلى فاحص مدرّب؛ عند الشك أو صعوبة تحديد النوع، اطلب مراجعة اختصاصية أو تأكيدًا مرجعيًا وفق المسار المعتمد."
+      ]},
+      { h: "التوثيق والمتابعة", steps: [
+        "عند الكشف عن الطفيليات، وثّق وجودها والنوع المرجح والطور وكثافة الطفيليات بالطريقة المعتمدة في المعمل.",
+        "الفيلم السميك أكثر حساسية للكشف، بينما يساعد الرقيق في التعرف على النوع والقياس؛ لا تعتمد على فيلم واحد إذا كان البروتوكول يتطلب الاثنين.",
+        "إذا كانت النتيجة الأولية سلبية مع استمرار الاشتباه، اتبع إرشادات التكرار العاجل للفحص؛ CDC يوصي في سياقه بإعادة اللطاخات كل 12–24 ساعة حتى ثلاث مجموعات قبل استبعاد الملاريا.",
+        "تعامل مع الاشتباه أو النتيجة الإيجابية كأمر عاجل وأبلغ الجهة السريرية فورًا حسب سياسة المعمل."
+      ]}
+    ],
+    notes: [
+      "CDC يوضح أن الفيلم السميك أنسب للكشف، والرقيق لتحديد النوع وتقدير parasitemia. (CDC, 2026).",
+      "لا تؤخر الإبلاغ عن نتيجة إيجابية بانتظار PCR؛ الاختبارات الجزيئية قد تساعد في تأكيد النوع لكنها لا تستبدل التقييم المجهري العاجل."
+    ]
+  },
+  {
+    id: "histo-decalcification",
+    sec: "histo",
+    secAr: "علم الأنسجة",
+    ar: "نزع تكلس الأنسجة العظمية (Decalcification)",
+    en: "Tissue decalcification in histopathology",
+    src: "RCPA — Decalcification; RCPA — Fixation of Tissues; RCPath — Bone and Soft Tissue Pathology Tissue Pathways.",
+    links: [
+      { label: "RCPA — Decalcification", url: "https://www.rcpa.edu.au/pathology-resources/macroscopic-cut-up-manual/general-information/decalcification" },
+      { label: "RCPA — Fixation", url: "https://www.rcpa.edu.au/pathology-resources/macroscopic-cut-up-manual/general-information/fixation" },
+      { label: "RCPath — Bone and Soft Tissue Pathology", url: "https://www.rcpath.org/asset/ED61DA32-4F9C-439C-B080B9A7A662090F/" }
+    ],
+    syn: ["decalcification", "نزع التكلس", "bone biopsy", "EDTA", "formic acid", "إزالة الكالسيوم"],
+    groups: [
+      { h: "قبل بدء نزع التكلس", steps: [
+        "تأكد من اكتمال التثبيت قبل نزع التكلس؛ نزع التكلس من نسيج غير مثبت جيدًا قد يؤدي إلى تلف غير مقبول في البنية الخلوية.",
+        "راجع السؤال التشخيصي والفحوص الإضافية المطلوبة، خصوصًا IHC أو ISH أو الاختبارات الجزيئية، قبل اختيار محلول نزع التكلس.",
+        "إذا كان متوقعًا إجراء اختبار جزيئي أو مناعي حساس على عينة عظمية، احتفظ بجزء مناسب غير منزوع التكلس متى أمكن وبالتنسيق مع اختصاصي الباثولوجي."
+      ]},
+      { h: "اختيار العامل ومراقبة النهاية", steps: [
+        "اختيار العامل يعتمد على نوع العينة والهدف؛ عوامل التخليب مثل EDTA أبطأ عادةً لكنها قد تحافظ بصورة أفضل على بعض المستضدات والأحماض النووية مقارنة بالأحماض القوية.",
+        "راقب تقدم نزع التكلس ونقطة النهاية لتجنب المعالجة الناقصة أو الزائدة، وسجّل نوع المحلول ومدة المعالجة وأي تغييرات.",
+        "اغسل العينة وفق SOP بعد انتهاء المعالجة وقبل إدخالها في خطوات المعالجة النسيجية التالية."
+      ]}
+    ],
+    notes: [
+      "RCPA يحذر من أن نزع التكلس قد يؤثر في التفاصيل الخلوية والتلوين واسترجاع الأحماض النووية؛ اختيار الطريقة يجب أن يراعي الفحوص اللاحقة.",
+      "لا تستخدم زمنًا ثابتًا أو تركيزًا عامًا لكل العينات؛ اتبع SOP المتحقق منه ونوع النسيج والعامل المستخدم."
+    ]
+  },
+  {
+    id: "histo-ihc",
+    sec: "histo",
+    secAr: "علم الأنسجة",
+    ar: "مبادئ الكيمياء المناعية النسيجية (IHC)",
+    en: "Immunohistochemistry principles and quality control",
+    src: "RCPA — Fixation of Tissues; RCPath — Tissue Pathways for Bone and Soft Tissue Pathology.",
+    links: [
+      { label: "RCPA — Fixation and antigenicity", url: "https://www.rcpa.edu.au/pathology-resources/macroscopic-cut-up-manual/general-information/fixation" },
+      { label: "RCPath — Bone and Soft Tissue Pathology", url: "https://www.rcpath.org/asset/ED61DA32-4F9C-439C-B080B9A7A662090F/" }
+    ],
+    syn: ["IHC", "immunohistochemistry", "الكيمياء المناعية", "antigen retrieval", "positive control", "negative control"],
+    groups: [
+      { h: "المبدأ وسير العمل", steps: [
+        "تعتمد IHC على ارتباط جسم مضاد بهدف مستضدي داخل النسيج، ثم إظهار موضع الارتباط بنظام كشف لوني أو فلوري حسب المنصة.",
+        "ابدأ بمراجعة نوع النسيج والتثبيت والمعالجة وسمك المقطع وحالة الشريحة؛ العوامل السابقة للتحليل تؤثر في حفظ المستضد.",
+        "قد تتطلب الطريقة استرجاع المستضد (Antigen Retrieval) لإظهار مواقع الارتباط، وتختلف طريقة الاسترجاع حسب الجسم المضاد والمنصة.",
+        "استخدم جسمًا مضادًا وبروتوكولًا تم التحقق منهما في المعمل، ولا تنقل تخفيفًا أو زمن حضانة أو طريقة كشف من جسم مضاد آخر."
+      ]},
+      { h: "ضبط الجودة وقراءة الشرائح", steps: [
+        "أدرج أنسجة ضبط موجبة وسلبية مناسبة وفق تصميم الاختبار، وتأكد من أن الضوابط تعطي النمط المتوقع قبل تفسير عينة المريض.",
+        "قيّم موضع الصبغة وشدتها ونمطها الخلوي والخلفية، وليس وجود اللون وحده.",
+        "وثّق clone الجسم المضاد والمنصة والكواشف وأرقام التشغيل والضوابط وأي انحرافات.",
+        "تفسير النتيجة التشخيصية أو التنبؤية يعتمد على المؤشر المحدد والسياق المرضي ومعايير الاختبار المعتمدة، ويكون ضمن اختصاص الممارس المؤهل."
+      ]}
+    ],
+    notes: [
+      "التثبيت غير الملائم قد يغير antigenicity؛ RCPA يوضح أهمية تسجيل زمن التثبيت ونوعه ومدته.",
+      "كل جسم مضاد/منصة يحتاج تحققًا مناسبًا وضوابط نسيجية؛ لا توجد شروط تشغيل موحدة لكل اختبارات IHC."
+    ]
+  },
+  {
+    id: "mol-qpcr",
+    sec: "molecular",
+    secAr: "التحاليل الجزيئية",
+    ar: "مبادئ Real-Time PCR وقراءة Ct/Cq",
+    en: "Real-time PCR principles and Ct/Cq interpretation",
+    visual: { kind: "curve", alt: "Schematic real-time PCR amplification curve", caption: "رسم تخطيطي تعليمي لمنحنى التضخيم في Real-Time PCR. نقطة تقاطع المنحنى مع العتبة تُستخدم لاستخراج Ct/Cq وفق إعدادات الاختبار المعتمد.", credit: "رسم تخطيطي تعليمي من Khotwa؛ راجع مرجع CDC لتفسير المنحنيات.", sourceUrl: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5806a1.htm" },
+    src: "CDC — Good Laboratory Practices for Molecular Genetic Testing (MMWR, 2009); CDC — Molecular false-positive prevention practices.",
+    links: [
+      { label: "CDC MMWR — Molecular Genetic Testing Practices", url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5806a1.htm" },
+      { label: "CDC — False-positive prevention practices", url: "https://www.cdc.gov/tb/php/false-positive-investigation-toolkit/prevention-practices.html" }
+    ],
+    syn: ["qPCR", "real-time PCR", "Ct", "Cq", "threshold cycle", "fluorescence", "PCR لحظي"],
+    groups: [
+      { h: "المبدأ", steps: [
+        "يراقب Real-Time PCR تراكم إشارة فلورية أثناء دورات التضخيم، ويحدد البرنامج قيمة Ct أو Cq وفق خوارزمية وخط أساس وعتبة محددة.",
+        "تتأثر قيمة Ct/Cq بكمية الهدف الابتدائية وكفاءة التفاعل ونوع العينة والاستخلاص والمنصة والكواشف وإعدادات التحليل.",
+        "لا تُفسّر قيمة Ct منفردة على أنها حمل ميكروبي أو شدة مرض، إلا إذا كان الاختبار كميًا ومتحققًا لهذا الاستخدام وله معايرة ووحدات موثقة."
+      ]},
+      { h: "مراجعة التشغيل", steps: [
+        "راجع منحنيات التضخيم والضوابط ومعايير قبول التشغيل قبل تحرير النتائج؛ لا تعتمد على رقم Ct المعروض وحده.",
+        "تحقق من صلاحية الضابط الداخلي أو ضابط الاستخلاص بحسب تصميم الاختبار، ومن عدم وجود إشارة في الضابط السلبي دون قالب إذا كان متوقعًا أن يكون سلبيًا.",
+        "استخدم حدود القطع وقواعد تفسير النتائج الخاصة بالاختبار والمنصة وإصدار البرنامج المعتمد؛ لا تنقلها إلى اختبار آخر.",
+        "وثّق أي إعادة اختبار أو نتيجة غير محددة أو فشل ضابط، واتبع خوارزمية المعمل المعتمدة للتعامل معها."
+      ]}
+    ],
+    notes: [
+      "لا تقارن Ct/Cq بين منصات أو مجموعات اختبار مختلفة دون دراسة تحقق مناسبة.",
+      "قد تبقى المادة الوراثية قابلة للكشف بعد زوال الكائن الحي؛ الكشف الجزيئي لا يثبت دائمًا وجود كائن حي قابل للزرع."
+    ]
+  },
+  {
+    id: "mol-validation",
+    sec: "molecular",
+    secAr: "التحاليل الجزيئية",
+    ar: "التحقق من صلاحية الاختبار الجزيئي والتحقيق في الإيجابيات الكاذبة",
+    en: "Molecular assay verification and false-positive investigation",
+    src: "CDC — Good Laboratory Practices for Molecular Genetic Testing (MMWR, 2009); CDC — False-Positive Investigation Toolkit.",
+    links: [
+      { label: "CDC MMWR — Good Laboratory Practices", url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5806a1.htm" },
+      { label: "CDC — False-positive investigation toolkit", url: "https://www.cdc.gov/tb/php/false-positive-investigation-toolkit/prevention-practices.html" }
+    ],
+    syn: ["verification", "validation", "تحقق الاختبار", "false positive", "إيجابي كاذب", "NTC", "carryover contamination"],
+    groups: [
+      { h: "قبل إدخال الاختبار", steps: [
+        "حدد الغرض المقصود من الاختبار ونوع العينات والفئات المستهدفة والنتائج التي يمكن إصدارها وحدود الاستخدام.",
+        "وثّق الأداء المطلوب والتحقق من الدقة والتكرارية والحساسية التحليلية والنوعية التحليلية وحد الكشف والتداخلات وفق طبيعة الاختبار والمتطلبات التنظيمية المحلية.",
+        "اختبر النظام على عينات مناسبة وممثلة لنطاق الاستخدام، وقارن النتائج بطريقة مرجعية أو طريقة قائمة عندما يكون ذلك مناسبًا.",
+        "اعتمد إجراءات مكتوبة للتشغيل والضوابط والصيانة والتعامل مع النتائج غير المحددة والتغييرات في الكواشف أو الأجهزة."
+      ]},
+      { h: "التحقيق في نتيجة إيجابية غير متوقعة", steps: [
+        "راجع الضابط السلبي دون قالب (NTC) وضوابط الاستخلاص وسجل التشغيل؛ ظهور هدف في الضابط السلبي يستلزم إيقاف اعتماد التشغيل والتحقيق وفق SOP.",
+        "راجع تدفق العمل ومناطق التحضير وما بعد التضخيم وحركة الأفراد والأدوات، وحدد احتمال انتقال amplicons أو تلوث الكواشف أو خطأ تعريف العينة.",
+        "اعزل المنطقة أو المواد المشتبه بها ونفّذ إزالة التلوث بالطريقة المعتمدة، ثم وثّق السبب الجذري والإجراءات التصحيحية والوقائية.",
+        "لا تصدر نتائج متأثرة قبل استيفاء معايير قبول التشغيل وإعادة الاختبار أو جمع عينة جديدة وفق خوارزمية معتمدة."
+      ]}
+    ],
+    notes: [
+      "CDC يوصي باستخدام no-template controls لمراقبة تلوث الكواشف أو الإشارة الخلفية، وبالتحقيق عند اكتشاف هدف في منطقة أو ضابط سلبي.",
+      "متطلبات التحقق التفصيلية تعتمد على نوع الاختبار والجهة التنظيمية والاعتماد المحلي؛ هذه الصفحة إطار تعليمي وليست بروتوكول اعتماد جاهزًا."
+    ]
+  }
+
 ];
 const B = {
   spectrum: "سبكترم",
@@ -9249,7 +9866,7 @@ const langGet = () => {
   try { return localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar"; } catch (e) { return "ar"; }
 };
 let LANG = langGet();
-const EN = {"الرئيسية": "Home", "الأقسام": "Categories", "المثبتة": "Pinned", "تواصل": "Contact", "إعدادات": "Settings", "الإعدادات": "Settings", "رجوع": "Back", "مشاركة": "Share", "التخصصات": "Specialties", "التخصصات المعملية": "Laboratory specialties", "كل تخصص بيفتح أقسامه في القائمة.": "Each specialty opens its sections in the list.", "قريبًا": "Soon", "علم الدم": "Haematology", "الكيمياء السريرية": "Clinical chemistry", "المناعة": "Immunology", "البنوك الدموية": "Blood banks", "الميكروبيولوجي": "Microbiology", "تحليل البول": "Urinalysis", "علم الطفيليات": "Parasitology", "علم الأنسجة": "Histopathology", "التحاليل الجزيئية": "Molecular tests", "شغلي دلوقتي": "My work now", "لسه مفتحتش حاجة. ابحث فوق أو افتح قسم من تحت — أول تحليل تفتحه هيقعد هنا.": "Nothing opened yet. Search above or open a section below — the first test you open stays here.", "كل التخصصات": "All specialties", "كل الأقسام": "All sections", "أضف تحليل": "Add test", "حاسبة": "Calculator", "مؤقتات": "Timers", "مثبت": "pinned", "ابحث: كرياتينين، سكر صائم، كروس ماتش": "Search: creatinine, fasting glucose, cross match", "ابحث بالعربي أو الإنجليزي: كرياتينين، سكر صائم، كروس ماتش، كومبس": "Search in Arabic or English: creatinine, fasting glucose, cross match, Coombs", "ناقص بيانات": "Missing data", "إضافاتك": "Your additions", "مفيش نتايج": "No results", "المثبتة فاضية": "No pinned tests", "مفيش حاجة بالاسم ده.<br>جرّب كلمة تانية أو شيل الفلتر.": "Nothing matches that name.<br>Try another word or clear the filter.", "مفيش حاجة ناقصة بيانات": "Nothing is missing data", "مفيش حاجة مثبتة": "Nothing is pinned", " بالاسم ده": " with that name", ".<br>دوس النجمة على أي كارت يضاف هنا.": ".<br>Tap the star on any card to add it here.", "من التحديثات": "from updates", "مضاف من عندك": "added by you", "مضاف من عندك ": "Your additions", "صفحة": "page", "طريقة العمل خطوة بخطوة": "Step-by-step procedure", "البيانات الخام زي ما هي في الجدول": "Raw data as stored in the table", "ملاحظاتي": "My notes", "محفوظة": "Saved", "مش قادر يحفظ": "Can't save", "اكتب من نشرة علبتك (بتتحفظ على الجهاز)": "Write from your kit leaflet (saved on this device)", "وضع الشغل": "Work mode", "شارك": "Share", "ثبّت التحليل": "Pin test", "مثبت ": "Pinned", "راجع النشرة": "Review the leaflet", "افتح النشرة": "Open the leaflet", "المدى المرجعي": "Reference range", "القيم المرجعية": "Reference values", "مسنود بمصدر": "Sourced", "مراجعة طبية": "Medical review", "حرج": "Critical", "حرج ": "Critical ", "منخفض": "low", "مرتفع": "high", "المدى للبالغين": "Adults", "مفيش قيمة منشورة لهذا التحليل — مفيش رقم مخترع.": "No published value for this test — no invented number.", "مفيش مدى مرجعي منشور — اللي متاح حدود قرار (تحت).": "No published reference range — only decision limits are available.", "الطريقة": "Method", "العينة": "Specimen", "الطول الموجي": "Wavelength", "الحرارة": "Temperature", "العينة : الريجنت": "Sample : reagent", "حجم العينة": "Sample volume", "حجم الريجنت": "Reagent volume", "التحضين": "Incubation", "الخطية": "Linearity", "التخزين": "Storage", "راجع نشرة العلبة اللي في إيدك قبل الشغل.": "Check the kit leaflet in your hand before running.", "راجع المرجع المكتوب تحت قبل الشغل — الأرقام دي من المرجع مش من نشرة كيت.": "Check the reference listed below before running — these numbers come from a reference, not a kit leaflet.", "قائمة تانية": "Other list", "الخطوات": "Steps", "ملاحظات": "Notes", "المصادر والتفاصيل": "Sources & details", "التفاصيل والمصادر": "Details & sources", "المصادر": "Sources", "المدى المرجعي (بالغين)": "Reference range (adults)", "حدود القرار": "Decision limits", "القيمة الحرجة": "Critical value", "المصادر مختلفة:": "Sources disagree:", "المصادر بتختلف في حدود الإنذار:": "Sources differ on alert limits:", "القيم دي منشورة في المصادر اللي فوق ومش بديل عن مدى معملك المعتمد؛ القيم الحرجة قرار المعمل (ISO 15189 / CLSI GP47).": "These values come from the sources above and are not a substitute for your lab's validated range; critical limits are a lab decision (ISO 15189 / CLSI GP47).", "رجال": "men", "نساء": "women", "أطفال": "children", "حديثو الولادة": "newborns", "المؤقتات": "Timers", "اسم المؤقت": "Timer name", "دقايق": "Minutes", "ثواني": "Seconds", "ابدأ مؤقت جديد": "Start a new timer", "مفيش مؤقتات شغالة. اعمل واحد من تحت.": "No running timers. Start one below.", "إغلاق ✕": "Close ✕", "مثال: تحضين الكيت": "e.g. kit incubation", "خلصت": "Done", "اللي قبله": "Previous", "الخطوة": "Step", "الحاسبة": "Calculator", "حسابات المعمل: تخفيف، تحويل وحدات، eGFR، وقيم مشتقة — كلها على الموبايل، مفيش نت.": "Lab calculations: dilution, unit conversion, eGFR and derived values — all on the phone, no internet.", "التخفيف": "Dilution", "تحويل الوحدات": "Unit conversion", "eGFR والتصفية": "eGFR & clearance", "قيم مشتقة": "Derived values", "تخفيف من تركيز لتركيز": "Dilution from concentration to concentration", "تخفيف بنسبة": "Ratio dilution", "النتيجة الحقيقية لعينة متخففة": "True result of a diluted sample", "تركيز الستوك C1": "Stock concentration C1", "التركيز المطلوب C2": "Target concentration C2", "الحجم النهائي V2": "Final volume V2", "وحدة الحجم": "Volume unit", "النسبة": "Ratio", "حجم نهائي (اختياري)": "Final volume (optional)", "حجم المخفف": "Volume of diluent", "النتيجة بعد التخفيف": "Result after dilution", "المصدر: قانون التخفيف C1V1 = C2V2 — أي كتاب تحليلية (Tietz / دليل المعمل).": "Source: dilution law C1V1 = C2V2 — any analytical text (Tietz / lab manual).", "المصدر: اصطلاح نسب التخفيف في نشرات الكيتات ودليل المعمل (WHO Manual of Basic Techniques).": "Source: dilution-ratio convention in kit leaflets and the lab manual (WHO Manual of Basic Techniques).", "مثال:": "Example:", "حجم الستوك": "Stock volume", "تركيز الستوك": "Stock concentration", "التركيز المطلوب": "Target concentration", "الحجم النهائي": "Final volume", "أجزاء": "parts", "جزء": "part", "جزء مذيب = ": "parts diluent = ", "معناها جزء ستوك + ": "means 1 part stock + ", "أضف تحليل ": "Add test", "تعديل تحليل": "Edit test", "اسم التحليل بالعربي *": "Test name in Arabic *", "اسم التحليل بالإنجليزي": "Test name in English", "البراند / الشركة": "Brand / company", "اسم الكيت زي ما هو على العلبة": "Kit name as printed on the box", "القسم": "Section", "البيانات دي بتتسجل عندك على الموبايل بس — الجدول الأصلي مش بيتغير.": "This data is saved on your phone only — the built-in table is not changed.", "اكتب كل خطوة في خانة. لو الخطوة فيها وقت (زي «حضّن 10 دقايق») هيطلع لوحده عدّاد في وضع الشغل.": "Write one step per field. If a step has a time (like \"incubate 10 minutes\") a countdown appears in work mode.", "+ زوّد خطوة": "+ Add a step", "حفظ": "Save", "إلغاء": "Cancel", "مثال: كرياتينين": "e.g. Creatinine", "مثال: agappe": "e.g. agappe", "تصدير": "Export", "استيراد": "Import", "نسخ": "Copy", "نزّل ملف": "Download file", "اختار ملف": "Choose file", "استورد النص": "Import text", "انسخ": "Copy", "عدد التحاليل اللي ضفتها: ": "Tests you added: ", "فيه كل إضافاتك. انسخه واحفظه في": "It holds all your additions. Copy it and keep it somewhere", "الصق الـ": "Paste the ", "أو على": "or on", "ده ملف": "This file", "بيتحدّث، والجديد بيتضاف.": "updates, and new ones are added.", "هنا، أو اختار ملف من الموبايل. اللي بنفس الـ": "here, or choose a file from the phone. Entries with the same ", "سحب العينات": "Sample collection", "الأنابيب بترتيب السحب": "Tubes in order of draw", "الصيام": "Fasting", "البيانات الأصلية": "Source data", "عن التطبيق": "About", "المظهر": "Appearance", "تحديث المحتوى": "Content update", "تحقق من التحديث": "Check for update", "حفظ الرابط": "Save link", "رجّع الحزمة اللي قبلها": "Restore previous pack", "رابط حزمة المحتوى (JSON)": "Content pack link (JSON)", "شكل حزمة المحتوى (للمطور)": "Content pack format (for the developer)", "الحالة:": "Status:", "الحالة: ": "Status: ", "اختار شكل التطبيق. الاختيار بيتحفظ على الجهاز.": "Choose how the app looks. The choice is saved on this device.", "تلقائي": "Auto", "فاتح": "Light", "داكن": "Dark", "اللغة": "Language", "العربية": "Arabic", "تسجيل الخروج": "Log out", "تسجيل الدخول": "Log in", "اسم المستخدم": "Username", "كلمة السر": "Password", "ادخل اسم المستخدم وكلمة السر": "Enter your username and password", "دخول ←": "Log in ←", "تواصل معنا": "Contact me", "بياناتك محفوظة على جهازك": "Your data stays on your device", "ابدأ الآن ←": "Start now ←", "أهلاً بيك في": "Welcome to", "دليلك العملي في المعمل، خطوة بخطوة": "Your practical lab guide, step by step", "الدعم الفني والمالك للبرنامج": "Technical support and app owner", "إظهار كلمة السر": "Show password", "اسم المستخدم أو كلمة السر غلط (": "Wrong username or password (", "اكتب اسم المستخدم وكلمة السر الأول.": "Enter your username and password first.", "محاولات كتير غلط. استنى 20 ثانية وجرب تاني.": "Too many wrong attempts. Wait 20 seconds and try again.", "اتثبت في «شغلي دلوقتي»": "Pinned to \"My work now\"", "اتشال من المثبتة": "Removed from pinned", "اتحفظ": "Saved", "اختار النص وانسخه بنفسك": "Select the text and copy it yourself", "اتنسخ": "Copied", "فيه تغييرات مش متحفظة. تسيبها وتخرج؟": "You have unsaved changes. Leave and discard them?", "تسيب التعديلات وتخرج؟": "Discard the changes and leave?", "مش قادر أحفظ على الموبايل — يمكن مساحة التخزين مليانة.": "Can't save on the phone — storage may be full.", "اكتب اسم التحليل بالعربي على الأقل.": "Write at least the test name in Arabic.", "مش قادر أقرا البيانات.": "Can't read that data.", "الرابط لازم يبدأ بـ http:// أو https://": "The link must start with http:// or https://", "النص ده مش JSON صالح.": "This text is not valid JSON.", "مفيش لستة تحاليل في النص ده.": "No list of tests in this text.", "أقصى ٤ مؤقتات في نفس الوقت": "Four timers at a time at most", "اكتب وقت أكبر من صفر": "Enter a time greater than zero", "اتضاف مؤقت: ": "Timer added: ", "مؤقت ": "Timer ", "خلص وقت: ": "Time is up: ", "مفيش رابط محتوى متسجل — التطبيق شغال على المحتوى المدمج.": "No content link saved — the app runs on the built-in content.", "مفيش نت.": "No connection.", "مفيش نت": "No connection", "الرابط فاضي — التطبيق شغال على المحتوى المدمج.": "The link is empty — the app runs on the built-in content.", "اتحفظ الرابط. اضغط «تحقق من التحديث».": "Link saved. Tap \"Check for update\".", "الرابط اتشال — التطبيق رجع للمحتوى المدمج.": "Link removed — the app is back on the built-in content.", "مش قادر أطبّق الحزمة — المحتوى زي ما هو.": "Can't apply the pack — content is unchanged.", "مش قادر أطبّق الحزمة السابقة — المحتوى زي ما هو.": "Can't apply the previous pack — content is unchanged.", "مش قادر أحفظ.": "Can't save.", "رجعت للمحتوى المدمج": "Back on the built-in content", "رجعت للمحتوى المدمج ": "Back on the built-in content ", "رجعت لحزمة ": "Back on pack ", "المحتوى المدمج ": "Built-in content ", "حزمة ": "Pack ", "حزمة محتوى ": "Content pack ", "المدمج ": "built-in ", "من تطبيق خطوة ": "From Khotwa ", "كيت": "kits", "تحليل": "tests", "قيمة مرجعية": "reference values", "ناقص طول موجي": "missing wavelength", "مصدر مش من الشركة": "source not from the manufacturer", "خطوة": "step", "خطوات": "steps", "موضوع": "topic", "مواضيع": "topics", "نتيجة": "results", "من": "of", "كيت واحد": "1 kit", "كيتين": "2 kits", "خطوة واحدة": "1 step", "خطوتين": "2 steps", "موضوع واحد": "1 topic", "موضوعين": "2 topics", "من غير خطوات": "no steps", "جداول مقارنة": "comparison tables", "المدى": "Range", "المدى:": "Range:", "بس الناقص بيانات": "only missing data", "مفيش صفوف ناقصة هنا.": "No rows with missing data here.", "الكيت ده لسه من غير بيانات في الجدول (لا عينة ولا أحجام ولا تحضين ولا طول موجي) — راجع نشرة العلبة اللي في إيدك.": "This kit has no data in the table yet (no specimen, volumes, incubation or wavelength) — check the kit leaflet in your hand.", "نشرة من موقع الشركة": "from the manufacturer's site", "نسخة من النشرة من موقع تاني": "leaflet copy from another site", "منتج عند موزّع من غير نشرة": "distributor listing, no leaflet", "ناقص طريقة وطول موجي": "missing method and wavelength", "حدود قرار/إنذار بس": "decision/alert limits only", "المبدأ": "Principle", "مثال: 100": "e.g. 100", "مثال: 5": "e.g. 5", "مثال: 20": "e.g. 20", "اكتب الخطوة هنا": "Write the step here", "فوق": "Up", "تحت": "Down", "امسح": "Delete", "، أو نزّله كملف.": ", or download it as a file.", "قسم": "Section", "الفئة": "Group", "البند": "Item", "القيمة": "Value", "بتدي": "gives", "نشرة": "leaflet", "خطوة ": "step ", "المحتوى": "Content", "الإصدار": "Version", "العمل أوفلاين": "Offline", "شغال": "On", "مفيش": "none", "المدمج": "built-in", "لغة التطبيق": "App language", "واجهة التطبيق كلها.": "The whole interface.", "إصدار المحتوى": "Content version", "حزمة المحتوى": "Content pack", "بتتطبق فوق المحتوى المدمج ومش بتمسح حاجة.": "Applies over the built-in content and deletes nothing.", "بياناتك": "Your data", "المظهر واللغة، تحديث المحتوى، وبياناتك.": "Appearance and language, content updates, and your data.", "تلقائي بيتبع إعدادات النظام.": "Auto follows your system setting.", "التحاليل اللي ضفتها بنفسك.": "Tests you added yourself.", "التحاليل اللي في «شغلي دلوقتي».": "Tests shown in My work now.", "بترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.": "Returns to the login screen; your data stays on this device.", "تسجيل الخروج؟ هترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.": "Log out? You go back to the login screen; your data stays on this device.", "خطوات التحاليل والملاحظات العلمية بتفضل بالعربي — دي نصوص بروتوكول، مش واجهة.": "Test steps and scientific notes stay in Arabic — they are protocol text, not interface.", "الرابط فاضي — التطبيق شغال على المحتوى المدمج، ومفيش أي نت.": "The link is empty — the app runs on the built-in content, no network needed.", "مفيش أي طلب نت غير لما تضغط «تحقق من التحديث».": "No network request unless you tap Check for update.", "مصدر القيم": "Value sources", "القيمة دي عليها مراجعة طبية — اقرا السبب تحت.": "This value is under medical review — read the reason below.", "تفريعة": "Split", "الخطوات:": "Steps:", "المصدر: ": "Source: ", "البراند: ": "Brand: ", "القسم: ": "Section: ", "الكيت: ": "Kit: ", "ملاحظات:": "Notes:", "صفحة ": "page ", "خطوة — ": "Khotwa — ", "أورام": "Tumors", "1 : N = جزء ستوك + (N − 1) جزء مذيب": "1 : N = 1 part stock + (N − 1) parts diluent", "English": "English", "قواعد Westgard — متابعة الكنترول اليومي": "Westgard rules — daily QC follow-up"};
+const EN = {"الرئيسية": "Home", "الأقسام": "Categories", "المثبتة": "Pinned", "تواصل": "Contact", "إعدادات": "Settings", "الإعدادات": "Settings", "رجوع": "Back", "مشاركة": "Share", "التخصصات": "Specialties", "التخصصات المعملية": "Laboratory specialties", "كل تخصص بيفتح أقسامه في القائمة.": "Each specialty opens its sections in the list.", "قريبًا": "Soon", "علم الدم": "Haematology", "الكيمياء السريرية": "Clinical chemistry", "المناعة": "Immunology", "البنوك الدموية": "Blood banks", "الميكروبيولوجي": "Microbiology", "تحليل البول": "Urinalysis", "علم الطفيليات": "Parasitology", "علم الأنسجة": "Histopathology", "التحاليل الجزيئية": "Molecular tests", "شغلي دلوقتي": "My work now", "لسه مفتحتش حاجة. ابحث فوق أو افتح قسم من تحت — أول تحليل تفتحه هيقعد هنا.": "Nothing opened yet. Search above or open a section below — the first test you open stays here.", "كل التخصصات": "All specialties", "كل الأقسام": "All sections", "أضف تحليل": "Add test", "حاسبة": "Calculator", "مؤقتات": "Timers", "مثبت": "pinned", "ابحث: كرياتينين، سكر صائم، كروس ماتش": "Search: creatinine, fasting glucose, cross match", "ابحث: سكر صائم، كرياتينين": "Search: glucose, creatinine", "ناقص بيانات": "Missing data", "إضافاتك": "Your additions", "مفيش نتايج": "No results", "المثبتة فاضية": "No pinned tests", "مفيش حاجة بالاسم ده.<br>جرّب كلمة تانية أو شيل الفلتر.": "Nothing matches that name.<br>Try another word or clear the filter.", "مفيش حاجة ناقصة بيانات": "Nothing is missing data", "مفيش حاجة مثبتة": "Nothing is pinned", " بالاسم ده": " with that name", ".<br>دوس النجمة على أي كارت يضاف هنا.": ".<br>Tap the star on any card to add it here.", "من التحديثات": "from updates", "مضاف من عندك": "added by you", "مضاف من عندك ": "Your additions", "صفحة": "page", "طريقة العمل خطوة بخطوة": "Step-by-step procedure", "البيانات الخام زي ما هي في الجدول": "Raw data as stored in the table", "ملاحظاتي": "My notes", "محفوظة": "Saved", "مش قادر يحفظ": "Can't save", "اكتب من نشرة علبتك (بتتحفظ على الجهاز)": "Write from your kit leaflet (saved on this device)", "وضع الشغل": "Work mode", "شارك": "Share", "ثبّت التحليل": "Pin test", "مثبت ": "Pinned", "راجع النشرة": "Review the leaflet", "افتح النشرة": "Open the leaflet", "المدى المرجعي": "Reference range", "القيم المرجعية": "Reference values", "مسنود بمصدر": "Sourced", "مراجعة طبية": "Medical review", "حرج": "Critical", "حرج ": "Critical ", "منخفض": "low", "مرتفع": "high", "المدى للبالغين": "Adults", "مفيش قيمة منشورة لهذا التحليل — مفيش رقم مخترع.": "No published value for this test — no invented number.", "مفيش مدى مرجعي منشور — اللي متاح حدود قرار (تحت).": "No published reference range — only decision limits are available.", "الطريقة": "Method", "العينة": "Specimen", "الطول الموجي": "Wavelength", "الحرارة": "Temperature", "العينة : الريجنت": "Sample : reagent", "حجم العينة": "Sample volume", "حجم الريجنت": "Reagent volume", "التحضين": "Incubation", "الخطية": "Linearity", "التخزين": "Storage", "راجع نشرة العلبة اللي في إيدك قبل الشغل.": "Check the kit leaflet in your hand before running.", "راجع المرجع المكتوب تحت قبل الشغل — الأرقام دي من المرجع مش من نشرة كيت.": "Check the reference listed below before running — these numbers come from a reference, not a kit leaflet.", "قائمة تانية": "Other list", "الخطوات": "Steps", "ملاحظات": "Notes", "المصادر والتفاصيل": "Sources & details", "التفاصيل والمصادر": "Details & sources", "المصادر": "Sources", "المدى المرجعي (بالغين)": "Reference range (adults)", "حدود القرار": "Decision limits", "القيمة الحرجة": "Critical value", "المصادر مختلفة:": "Sources disagree:", "المصادر بتختلف في حدود الإنذار:": "Sources differ on alert limits:", "القيم دي منشورة في المصادر اللي فوق ومش بديل عن مدى معملك المعتمد؛ القيم الحرجة قرار المعمل (ISO 15189 / CLSI GP47).": "These values come from the sources above and are not a substitute for your lab's validated range; critical limits are a lab decision (ISO 15189 / CLSI GP47).", "رجال": "men", "نساء": "women", "أطفال": "children", "حديثو الولادة": "newborns", "المؤقتات": "Timers", "اسم المؤقت": "Timer name", "دقايق": "Minutes", "ثواني": "Seconds", "ابدأ مؤقت جديد": "Start a new timer", "مفيش مؤقتات شغالة. اعمل واحد من تحت.": "No running timers. Start one below.", "إغلاق ✕": "Close ✕", "مثال: تحضين الكيت": "e.g. kit incubation", "خلصت": "Done", "اللي قبله": "Previous", "الخطوة": "Step", "الحاسبة": "Calculator", "حسابات المعمل: تخفيف، تحويل وحدات، eGFR، وقيم مشتقة — كلها على الموبايل، مفيش نت.": "Lab calculations: dilution, unit conversion, eGFR and derived values — all on the phone, no internet.", "التخفيف": "Dilution", "تحويل الوحدات": "Unit conversion", "eGFR والتصفية": "eGFR & clearance", "قيم مشتقة": "Derived values", "تخفيف من تركيز لتركيز": "Dilution from concentration to concentration", "تخفيف بنسبة": "Ratio dilution", "النتيجة الحقيقية لعينة متخففة": "True result of a diluted sample", "تركيز الستوك C1": "Stock concentration C1", "التركيز المطلوب C2": "Target concentration C2", "الحجم النهائي V2": "Final volume V2", "وحدة الحجم": "Volume unit", "النسبة": "Ratio", "حجم نهائي (اختياري)": "Final volume (optional)", "حجم المخفف": "Volume of diluent", "النتيجة بعد التخفيف": "Result after dilution", "المصدر: قانون التخفيف C1V1 = C2V2 — أي كتاب تحليلية (Tietz / دليل المعمل).": "Source: dilution law C1V1 = C2V2 — any analytical text (Tietz / lab manual).", "المصدر: اصطلاح نسب التخفيف في نشرات الكيتات ودليل المعمل (WHO Manual of Basic Techniques).": "Source: dilution-ratio convention in kit leaflets and the lab manual (WHO Manual of Basic Techniques).", "مثال:": "Example:", "حجم الستوك": "Stock volume", "تركيز الستوك": "Stock concentration", "التركيز المطلوب": "Target concentration", "الحجم النهائي": "Final volume", "أجزاء": "parts", "جزء": "part", "جزء مذيب = ": "parts diluent = ", "معناها جزء ستوك + ": "means 1 part stock + ", "أضف تحليل ": "Add test", "تعديل تحليل": "Edit test", "اسم التحليل بالعربي *": "Test name in Arabic *", "اسم التحليل بالإنجليزي": "Test name in English", "البراند / الشركة": "Brand / company", "اسم الكيت زي ما هو على العلبة": "Kit name as printed on the box", "القسم": "Section", "البيانات دي بتتسجل عندك على الموبايل بس — الجدول الأصلي مش بيتغير.": "This data is saved on your phone only — the built-in table is not changed.", "اكتب كل خطوة في خانة. لو الخطوة فيها وقت (زي «حضّن 10 دقايق») هيطلع لوحده عدّاد في وضع الشغل.": "Write one step per field. If a step has a time (like \"incubate 10 minutes\") a countdown appears in work mode.", "+ زوّد خطوة": "+ Add a step", "حفظ": "Save", "إلغاء": "Cancel", "مثال: كرياتينين": "e.g. Creatinine", "مثال: agappe": "e.g. agappe", "تصدير": "Export", "استيراد": "Import", "نسخ": "Copy", "نزّل ملف": "Download file", "اختار ملف": "Choose file", "استورد النص": "Import text", "انسخ": "Copy", "عدد التحاليل اللي ضفتها: ": "Tests you added: ", "فيه كل إضافاتك. انسخه واحفظه في": "It holds all your additions. Copy it and keep it somewhere", "الصق الـ": "Paste the ", "أو على": "or on", "ده ملف": "This file", "بيتحدّث، والجديد بيتضاف.": "updates, and new ones are added.", "هنا، أو اختار ملف من الموبايل. اللي بنفس الـ": "here, or choose a file from the phone. Entries with the same ", "سحب العينات": "Sample collection", "الأنابيب بترتيب السحب": "Tubes in order of draw", "الصيام": "Fasting", "البيانات الأصلية": "Source data", "عن التطبيق": "About", "المظهر": "Appearance", "تحديث المحتوى": "Content update", "تحقق من التحديث": "Check for update", "حفظ الرابط": "Save link", "رجّع الحزمة اللي قبلها": "Restore previous pack", "رابط حزمة المحتوى (JSON)": "Content pack link (JSON)", "شكل حزمة المحتوى (للمطور)": "Content pack format (for the developer)", "الحالة:": "Status:", "الحالة: ": "Status: ", "اختار شكل التطبيق. الاختيار بيتحفظ على الجهاز.": "Choose how the app looks. The choice is saved on this device.", "تلقائي": "Auto", "فاتح": "Light", "داكن": "Dark", "اللغة": "Language", "العربية": "Arabic", "تسجيل الخروج": "Log out", "تسجيل الدخول": "Log in", "اسم المستخدم": "Username", "كلمة السر": "Password", "ادخل اسم المستخدم وكلمة السر": "Enter your username and password", "دخول ←": "Log in ←", "تواصل معنا": "Contact me", "بياناتك محفوظة على جهازك": "Your data stays on your device", "ابدأ الآن ←": "Start now ←", "أهلاً بيك في": "Welcome to", "دليلك العملي في المعمل، خطوة بخطوة": "Your practical lab guide, step by step", "الدعم الفني والمالك للبرنامج": "Technical support and app owner", "إظهار كلمة السر": "Show password", "اسم المستخدم أو كلمة السر غلط (": "Wrong username or password (", "اكتب اسم المستخدم وكلمة السر الأول.": "Enter your username and password first.", "محاولات كتير غلط. استنى 20 ثانية وجرب تاني.": "Too many wrong attempts. Wait 20 seconds and try again.", "اتثبت في «شغلي دلوقتي»": "Pinned to \"My work now\"", "اتشال من المثبتة": "Removed from pinned", "اتحفظ": "Saved", "اختار النص وانسخه بنفسك": "Select the text and copy it yourself", "اتنسخ": "Copied", "فيه تغييرات مش متحفظة. تسيبها وتخرج؟": "You have unsaved changes. Leave and discard them?", "تسيب التعديلات وتخرج؟": "Discard the changes and leave?", "مش قادر أحفظ على الموبايل — يمكن مساحة التخزين مليانة.": "Can't save on the phone — storage may be full.", "اكتب اسم التحليل بالعربي على الأقل.": "Write at least the test name in Arabic.", "مش قادر أقرا البيانات.": "Can't read that data.", "الرابط لازم يبدأ بـ http:// أو https://": "The link must start with http:// or https://", "النص ده مش JSON صالح.": "This text is not valid JSON.", "مفيش لستة تحاليل في النص ده.": "No list of tests in this text.", "أقصى ٤ مؤقتات في نفس الوقت": "Four timers at a time at most", "اكتب وقت أكبر من صفر": "Enter a time greater than zero", "اتضاف مؤقت: ": "Timer added: ", "مؤقت ": "Timer ", "خلص وقت: ": "Time is up: ", "مفيش رابط محتوى متسجل — التطبيق شغال على المحتوى المدمج.": "No content link saved — the app runs on the built-in content.", "مفيش نت.": "No connection.", "مفيش نت": "No connection", "الرابط فاضي — التطبيق شغال على المحتوى المدمج.": "The link is empty — the app runs on the built-in content.", "اتحفظ الرابط. اضغط «تحقق من التحديث».": "Link saved. Tap \"Check for update\".", "الرابط اتشال — التطبيق رجع للمحتوى المدمج.": "Link removed — the app is back on the built-in content.", "مش قادر أطبّق الحزمة — المحتوى زي ما هو.": "Can't apply the pack — content is unchanged.", "مش قادر أطبّق الحزمة السابقة — المحتوى زي ما هو.": "Can't apply the previous pack — content is unchanged.", "مش قادر أحفظ.": "Can't save.", "رجعت للمحتوى المدمج": "Back on the built-in content", "رجعت للمحتوى المدمج ": "Back on the built-in content ", "رجعت لحزمة ": "Back on pack ", "المحتوى المدمج ": "Built-in content ", "حزمة ": "Pack ", "حزمة محتوى ": "Content pack ", "المدمج ": "built-in ", "من تطبيق خطوة ": "From Khotwa ", "كيت": "kits", "تحليل": "tests", "قيمة مرجعية": "reference values", "ناقص طول موجي": "missing wavelength", "مصدر مش من الشركة": "source not from the manufacturer", "خطوة": "step", "خطوات": "steps", "موضوع": "topic", "مواضيع": "topics", "نتيجة": "results", "من": "of", "كيت واحد": "1 kit", "كيتين": "2 kits", "خطوة واحدة": "1 step", "خطوتين": "2 steps", "موضوع واحد": "1 topic", "موضوعين": "2 topics", "من غير خطوات": "no steps", "جداول مقارنة": "comparison tables", "المدى": "Range", "المدى:": "Range:", "بس الناقص بيانات": "only missing data", "مفيش صفوف ناقصة هنا.": "No rows with missing data here.", "الكيت ده لسه من غير بيانات في الجدول (لا عينة ولا أحجام ولا تحضين ولا طول موجي) — راجع نشرة العلبة اللي في إيدك.": "This kit has no data in the table yet (no specimen, volumes, incubation or wavelength) — check the kit leaflet in your hand.", "نشرة من موقع الشركة": "from the manufacturer's site", "نسخة من النشرة من موقع تاني": "leaflet copy from another site", "منتج عند موزّع من غير نشرة": "distributor listing, no leaflet", "ناقص طريقة وطول موجي": "missing method and wavelength", "حدود قرار/إنذار بس": "decision/alert limits only", "المبدأ": "Principle", "مثال: 100": "e.g. 100", "مثال: 5": "e.g. 5", "مثال: 20": "e.g. 20", "اكتب الخطوة هنا": "Write the step here", "فوق": "Up", "تحت": "Down", "امسح": "Delete", "، أو نزّله كملف.": ", or download it as a file.", "قسم": "Section", "الفئة": "Group", "البند": "Item", "القيمة": "Value", "بتدي": "gives", "نشرة": "leaflet", "خطوة ": "step ", "المحتوى": "Content", "الإصدار": "Version", "العمل أوفلاين": "Offline", "شغال": "On", "مفيش": "none", "المدمج": "built-in", "لغة التطبيق": "App language", "واجهة التطبيق كلها.": "The whole interface.", "إصدار المحتوى": "Content version", "حزمة المحتوى": "Content pack", "بتتطبق فوق المحتوى المدمج ومش بتمسح حاجة.": "Applies over the built-in content and deletes nothing.", "بياناتك": "Your data", "المظهر واللغة، تحديث المحتوى، وبياناتك.": "Appearance and language, content updates, and your data.", "تلقائي بيتبع إعدادات النظام.": "Auto follows your system setting.", "التحاليل اللي ضفتها بنفسك.": "Tests you added yourself.", "التحاليل اللي في «شغلي دلوقتي».": "Tests shown in My work now.", "بترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.": "Returns to the login screen; your data stays on this device.", "تسجيل الخروج؟ هترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.": "Log out? You go back to the login screen; your data stays on this device.", "خطوات التحاليل والملاحظات العلمية بتفضل بالعربي — دي نصوص بروتوكول، مش واجهة.": "Test steps and scientific notes stay in Arabic — they are protocol text, not interface.", "الرابط فاضي — التطبيق شغال على المحتوى المدمج، ومفيش أي نت.": "The link is empty — the app runs on the built-in content, no network needed.", "مفيش أي طلب نت غير لما تضغط «تحقق من التحديث».": "No network request unless you tap Check for update.", "مصدر القيم": "Value sources", "القيمة دي عليها مراجعة طبية — اقرا السبب تحت.": "This value is under medical review — read the reason below.", "تفريعة": "Split", "الخطوات:": "Steps:", "المصدر: ": "Source: ", "البراند: ": "Brand: ", "القسم: ": "Section: ", "الكيت: ": "Kit: ", "ملاحظات:": "Notes:", "صفحة ": "page ", "خطوة — ": "Khotwa — ", "أورام": "Tumors", "1 : N = جزء ستوك + (N − 1) جزء مذيب": "1 : N = 1 part stock + (N − 1) parts diluent", "English": "English", "قواعد Westgard — متابعة الكنترول اليومي": "Westgard rules — daily QC follow-up"};
 const EN_CAT = {"وظائف الكلى": "Kidney function", "وظائف الكبد": "Liver function", "دهون وقلب": "Lipids & cardiac", "سكر": "Glucose", "فيتامينات ومعادن": "Vitamins & minerals", "إنزيمات القلب": "Cardiac enzymes", "سيولة ودم": "Coagulation & blood", "التهابات وروماتيزم": "Inflammation & rheumatology", "أمراض معدية": "Infectious diseases", "مناعة": "Immunology", "أورام (Tumor Markers)": "Tumor markers", "بنك الدم": "Blood bank", "هيماتولوجي": "Haematology", "يوريناليسيس": "Urinalysis", "سيولة": "Coagulation", "ضبط الجودة": "Quality control", "مضاف من عندك": "Your additions"};
 const EN_BR = {"spectrum": "Spectrum", "vitro": "Vitro", "biomed": "Biomed", "spinreact": "Spinreact", "agappe": "Agappe", "bioscien": "Bioscien", "ultracare": "Ultra Care"};
 const EN_DATA = {};
@@ -10005,7 +10622,7 @@ function list() {
   const cats = CATS.slice().sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
   app.innerHTML =
     '<div class="sbar"><div class="sbar-row">' +
-    '<div class="sfield">' + ic("search") + '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="' + T("ابحث بالعربي أو الإنجليزي: كرياتينين، سكر صائم، كروس ماتش، كومبس", "Search in Arabic or English: creatinine, fasting glucose, cross match, Coombs") + '"></div>' +
+    '<div class="sfield">' + ic("search") + '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="' + T("ابحث: سكر صائم، كرياتينين", "Search: glucose, creatinine") + '"></div>' +
     '<button class="ih-btn' + (gapOnly ? " accent" : "") + '" id="g" aria-label="' + T("ناقص بيانات", "Missing data") + '" aria-pressed="' + (!!gapOnly) + '">' + ic("alert") + "</button>" +
     "</div>" +
     '<div class="chips" id="chips"><button class="chip" data-cat="">' + T("كل الأقسام", "All sections") + " <b>" + ITEMS.length + "</b></button>" +
@@ -10251,6 +10868,28 @@ function tableHTML(t) {
     "</tbody></table></div>"
   );
 }
+function atlasVisual(e) {
+  const v = e && e.visual;
+  if (!v) return "";
+  let media = "";
+  if (v.kind === "image") {
+    media = '<img class="atlas-img" src="' + E(v.url) + '" alt="' + E(v.alt || "صورة تعليمية") + '" loading="lazy" decoding="async">';
+  } else if (v.kind === "curve") {
+    media = '<svg class="atlas-curve" viewBox="0 0 720 330" role="img" aria-label="' + E(v.alt || "PCR amplification curve") + '">' +
+      '<rect x="58" y="22" width="620" height="250" rx="12" fill="#f8fbff" stroke="#d7e2ef"/>' +
+      '<path d="M90 42V250H650" fill="none" stroke="#52657a" stroke-width="2.5"/>' +
+      '<path d="M90 196H650" stroke="#d97706" stroke-width="2.5" stroke-dasharray="8 7"/>' +
+      '<path d="M90 232 C170 231 220 230 270 224 C315 218 330 176 365 112 C397 56 438 54 480 54 C540 54 590 54 650 54" fill="none" stroke="#087f8c" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M365 196V112" stroke="#087f8c" stroke-width="2" stroke-dasharray="5 5"/>' +
+      '<circle cx="365" cy="196" r="7" fill="#087f8c" stroke="#fff" stroke-width="3"/>' +
+      '<g fill="#334155" font-size="18" font-family="Arial,sans-serif"><text x="370" y="305" text-anchor="middle">PCR cycle</text><text x="20" y="145" transform="rotate(-90 20 145)" text-anchor="middle">Fluorescence</text><text x="646" y="186" text-anchor="end" fill="#b45309">Threshold</text><text x="365" y="218" text-anchor="middle" fill="#075985">Ct / Cq</text><text x="95" y="265">Baseline</text><text x="500" y="43">Plateau</text></g></svg>';
+  }
+  return '<section class="atlas-figure"><p class="rail-h">' + T("أطلس بصري", "Visual atlas") + '</p>' + media +
+    '<p class="atlas-caption" data-ar>' + E(v.caption || "") + '</p>' +
+    '<p class="atlas-credit" data-ar>' + E(v.credit || "") + '</p>' +
+    (v.sourceUrl ? '<a class="atlas-source" href="' + E(v.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + T("فتح مصدر الصورة", "Open image source") + ' ↗</a>' : '') +
+    '<p class="atlas-offline-note" data-ar>' + T("الصورة الفوتوغرافية تحتاج اتصالًا بالإنترنت للتحميل؛ النص والمراجع يظلان متاحين دون اتصال.", "Photographic image requires an internet connection; text and references remain available offline.") + '</p></section>';
+}
 function showBB(id) {
   const e = BB.find((x) => x.id === id) || NB.find((x) => x.id === id);
   if (!e) return;
@@ -10272,9 +10911,11 @@ function showBB(id) {
       (g.interp ? '<p class="interp" data-ar>' + bidi(g.interp) + "</p>" : "") + "</div>";
   });
   (e.tables || []).forEach((t) => { h += tableHTML(t); });
+  h += atlasVisual(e);
   if (e.notes && e.notes.length)
     h += '<p class="stitle">' + T("ملاحظات", "Notes") + '</p><ul class="notes" data-ar>' + e.notes.map((n) => "<li>" + bidi(n) + "</li>").join("") + "</ul>";
   h += '<span class="src" data-ar>' + (e.src ? bidi(e.src) : "المصدر: بنك الدم عملي — مشلان الربيد، إشراف د. رانيا الأثوري · صفحة " + bidi(e.page)) + "</span>" +
+    (e.links && e.links.length ? '<div class="src-links" aria-label="المراجع العلمية">' + e.links.map((l) => '<a href="' + E(l.url) + '" target="_blank" rel="noopener noreferrer">' + E(l.label) + ' ↗</a>').join(' · ') + '</div>' : '') +
     '<div class="pt-act">' +
     (bbSteps(e) ? '<button class="btn solid" id="bwm">' + ic("play") + " " + T("وضع الشغل", "Work mode") + "</button>" : "") + "</div></section>";
   app.innerHTML = h;
@@ -11260,7 +11901,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.21.6";
+const APP_VER = "1.21.11";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -17446,11 +18087,11 @@ const SPEC = [
     ["التهابات وروماتيزم", "أمراض معدية", "مناعة", "أورام (Tumor Markers)"],
   ],
   ["البنوك الدموية", "Blood Bank", "🅰️", ["بنك الدم"]],
-  ["الميكروبيولوجي", "Microbiology", "🧫"],
+  ["الميكروبيولوجي", "Microbiology", "🧫", ["الميكروبيولوجي"]],
   ["تحليل البول", "Urinalysis", "🧴", ["يوريناليسيس"]],
-  ["علم الطفيليات", "Parasitology", "🪱"],
-  ["علم الأنسجة", "Histopathology", "🔬"],
-  ["التحاليل الجزيئية", "Molecular", "🧬"],
+  ["علم الطفيليات", "Parasitology", "🪱", ["علم الطفيليات"]],
+  ["علم الأنسجة", "Histopathology", "🔬", ["علم الأنسجة"]],
+  ["التحاليل الجزيئية", "Molecular", "🧬", ["التحاليل الجزيئية"]],
 ];
 function tile(k, i, ar, en, off, count, cls) {
   return (
@@ -17527,7 +18168,7 @@ function home() {
     "<small>" + D.length + T(" كيت", " kits") + " · " + tests + T(" تحليل", " tests") + " · " + REF_N + T(" قيمة مرجعية", " reference values") + "</small></div></div>" +
     ssStrip() +
     '<div class="sect"><h2>' + T("التخصصات المعملية", "Lab specialties") + '</h2><span class="rule"></span></div>' +
-    '<div class="spg">' + SPEC.slice(0, 8).map((s, i) =>
+    '<div class="spg">' + SPEC.map((s, i) =>
       '<button data-go="s' + i + '"' + (s[3] ? "" : ' class="soon" disabled') + ">" + spIcon(s[1], i) +
       "<b>" + E(LANG === "en" ? s[1] : s[0]) + "</b><small>" + (s[3] ? E(LANG === "en" ? s[0] : s[1]) : T("قريبًا", "Soon")) + "</small></button>").join("") + "</div>" +
     '<div class="sect"><h2>شغلي دلوقتي</h2><span class="rule"></span>' +
@@ -17785,7 +18426,7 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
 .ssr.done .ss-pics,.ssr.done .ss-spk{display:none}
 .ssrs{font-size:14.5px}
 .ss-picadd{width:44px;height:36px;border-radius:10px}
-#app button:active{transform:scale(.97)}
+#app button:active{}
 </style>
 
 <style id="v118">
@@ -17956,6 +18597,26 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
 
 
 
+<style>/* إحساس تطبيق: بدون تحديد نص أو قوايم المتصفح */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+img,svg,a{-webkit-user-drag:none}
+/* مربع البحث: من غير المستطيل الأبيض الداخلي */
+html body .hsearch input{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #app .sfield input{background:transparent!important;color:inherit!important;border-radius:0!important}
+body textarea[readonly]{-webkit-user-select:text;user-select:text} /* لأزرار النسخ الداخلية */
+/* زرار المؤقتات يستخبى وانت بتنزل، طالما مفيش مؤقت شغال */
+body.scrolling-down .fab.off{opacity:0;pointer-events:none}
+.fab{transition:opacity .15s}
+</style>
+<script>['contextmenu','selectstart','dragstart'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),true));
+(function(){
+  let last=0;
+  addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)<8)return;document.body.classList.toggle('scrolling-down',y>last&&y>80);last=y},{passive:true});
+})();
+</script>
 
 <!-- KHOTWA_PRO_START -->
 <style id="khotwa-pro-css">
@@ -17968,7 +18629,7 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
   font-family:var(--ff-b);width:100%;min-height:66px;position:relative;overflow:hidden
 }
 html[dir="ltr"] .khp-tile{text-align:left}
-.khp-tile:active{transform:scale(.98)}
+.khp-tile:active{}
 .khp-tile:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
 .khp-tile-ic{
   width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
@@ -18121,7 +18782,7 @@ html[dir="ltr"] .khp-tree-step{border-right:none;border-left:3px solid var(--bra
   background:rgba(255,255,255,.1);color:#fff;font-family:var(--ff-b);font-size:18px;font-weight:800;
   display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer
 }
-.khp-gbtn:active{transform:scale(.97);background:rgba(255,255,255,.2)}
+.khp-gbtn:active{background:rgba(255,255,255,.2)}
 .khp-gbtn.pri{background:#0E8A74;border-color:#1CB094}
 .khp-gbtn.acc{background:#C08A2E;border-color:#E0AE56;color:#0B1F1B}
 .khp-gbtn.full{grid-column:1 / -1;min-height:64px}
