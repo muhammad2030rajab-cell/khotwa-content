@@ -1357,7 +1357,7 @@ function sampling(){
 
 function contact(){
  const d=document.createElement('div');d.id='ct';
- d.innerHTML='<div role="dialog" aria-modal="true"><h3>تواصل معنا</h3><span class="av" aria-hidden="true">MR</span><b>Muhammad Rajab</b><small>الدعم الفني والمالك للبرنامج</small><small class="num" dir="ltr">+20 112 066 0398</small><a class="wa" href="https://wa.me/201120660398" target="_blank" rel="noopener">'+ic('phone')+'<span>واتساب</span></a><a class="tel" href="tel:+201120660398">'+ic('phone')+'<span>اتصال</span></a><button type="button">إغلاق</button></div>';
+ d.innerHTML='<div role="dialog" aria-modal="true"><h3>تواصل معنا</h3><span class="av" aria-hidden="true">MR</span><b>Muhammad Rajab</b><small>الدعم الفني والمالك للبرنامج</small><small class="num" dir="ltr">+20 112 066 0398</small><a class="wa" href="https://wa.me/201120660398" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 20.500l1.600-5.200A8.500 8.500 0 1 1 21 11.500z"/></svg> واتساب</a><a class="tel" href="tel:+201120660398">'+ic('phone')+'<span>اتصال</span></a><button type="button">إغلاق</button></div>';
  d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove()};
  document.body.appendChild(d);
 }
@@ -9826,8 +9826,389 @@ const NB = [
       "CDC يوصي باستخدام no-template controls لمراقبة تلوث الكواشف أو الإشارة الخلفية، وبالتحقيق عند اكتشاف هدف في منطقة أو ضابط سلبي.",
       "متطلبات التحقق التفصيلية تعتمد على نوع الاختبار والجهة التنظيمية والاعتماد المحلي؛ هذه الصفحة إطار تعليمي وليست بروتوكول اعتماد جاهزًا."
     ]
+  },
+  {
+    id: "mic-afb",
+    sec: "micro",
+    secAr: "الميكروبيولوجي",
+    ar: "فحص البصاق للعصيات المقاومة للأحماض (AFB)",
+    en: "Sputum AFB smear microscopy",
+    src: "MSF — Appendix 4, Sputum smear microscopy (2022); GLI/Stop TB — Laboratory Diagnosis of TB by Sputum Microscopy.",
+    links: [
+      {
+        label: "MSF — Sputum smear microscopy",
+        url: "https://medicalguidelines.msf.org/en/node/1200"
+      },
+      {
+        label: "GLI — The handbook",
+        url: "https://stoptb.org/file/10502/download"
+      }
+    ],
+    syn: [
+      "AFB",
+      "TB",
+      "درن",
+      "سل",
+      "زيل نلسن",
+      "Ziehl-Neelsen",
+      "بصاق"
+    ],
+    groups: [
+      {
+        h: "تحضير المسحة",
+        steps: [
+          "ارتدِ كمامة تنفسية (FFP2 أو N95) أثناء التحضير، واتبع احتياطات السلامة الحيوية في معملك.",
+          "اختر الجزء المخاطي القيحي أو المدمم من العينة وانقله بعصا خشبية إلى شريحة جديدة مرقّمة.",
+          "افرد المسحة على مساحة تقارب 2 × 3 سم، رقيقة بما يكفي للقراءة من خلالها.",
+          "اتركها تجف في الهواء ثم ثبّتها واصبغها حسب إجراء المعمل."
+        ]
+      },
+      {
+        h: "القراءة والتقرير (زيل نلسن، العدسة الزيتية)",
+        steps: [
+          "العصيات المقاومة للأحماض تظهر حمراء، مستقيمة أو منحنية قليلًا، على خلفية زرقاء.",
+          "لا توجد عصيات في 100 حقل: سلبي. من 1 إلى 9 في 100 حقل: اكتب العدد الفعلي.",
+          "من 10 إلى 99 في 100 حقل: (1+).",
+          "من 1 إلى 10 في الحقل بعد فحص 50 حقلًا على الأقل: (2+).",
+          "أكثر من 10 في الحقل بعد فحص 20 حقلًا على الأقل: (3+)."
+        ]
+      }
+    ],
+    notes: [
+      "المجهر لا يفرّق بين السلالات الحساسة والمقاومة للأدوية، وحساسيته محدودة؛ تعتمد WHO الاختبارات الجزيئية السريعة كفحص أولي حيث تتوفر.",
+      "لا تعِد استخدام شرائح البصاق."
+    ]
+  },
+  {
+    id: "mic-catalase-coagulase",
+    sec: "micro",
+    secAr: "الميكروبيولوجي",
+    ar: "اختبارا الكتاليز والكواجيولاز",
+    en: "Catalase and coagulase tests",
+    src: "American Society for Microbiology — Catalase Test Protocol; Coagulase Test Protocol.",
+    links: [
+      {
+        label: "ASM — Catalase",
+        url: "https://asm.org/protocols/catalase-test-protocol"
+      },
+      {
+        label: "ASM — Coagulase",
+        url: "https://asm.org/protocols/coagulase-test-protocol"
+      }
+    ],
+    syn: [
+      "catalase",
+      "coagulase",
+      "كتاليز",
+      "كواجيولاز",
+      "Staph",
+      "ستاف",
+      "مكورات"
+    ],
+    groups: [
+      {
+        h: "الكتاليز",
+        steps: [
+          "انقل جزءًا من مستعمرة حديثة ونقية إلى شريحة نظيفة، دون أخذ أجزاء من أجار الدم.",
+          "أضف نقطة فوق أكسيد الهيدروجين بالتركيز المعتمد في معملك.",
+          "ظهور فقاعات فورًا = إيجابي (مثل المكورات العنقودية)، وعدم ظهورها = سلبي (مثل المكورات السبحية)."
+        ]
+      },
+      {
+        h: "الكواجيولاز",
+        steps: [
+          "اختبار الشريحة يكشف الإنزيم المرتبط (clumping factor): ظهور تكتل واضح = إيجابي.",
+          "اختبار الأنبوب يكشف الإنزيم الحر: تكوّن جلطة في البلازما = إيجابي.",
+          "إذا جاءت الشريحة سلبية والاشتباه قائم، أكّد باختبار الأنبوب، واستخدم ضابطًا إيجابيًا وآخر سلبيًا."
+        ]
+      }
+    ],
+    notes: [
+      "الكواجيولاز يميز غالبًا S. aureus عن المكورات العنقودية السالبة له، ولا يكفي وحده لتحديد كل الأنواع."
+    ]
+  },
+  {
+    id: "par-pinworm",
+    sec: "parasite",
+    secAr: "علم الطفيليات",
+    ar: "الدودة الدبوسية — اختبار الشريط اللاصق",
+    en: "Pinworm tape test",
+    src: "CDC DPDx — Pinworm collection procedure; CDC — Diagnosing Pinworms.",
+    links: [
+      {
+        label: "CDC DPDx — Pinworm",
+        url: "https://www.cdc.gov/dpdx/diagnosticProcedures/other/pinworm.html"
+      },
+      {
+        label: "CDC — Diagnosing",
+        url: "https://www.cdc.gov/pinworm/diagnosing/index.html"
+      }
+    ],
+    syn: [
+      "Enterobius",
+      "pinworm",
+      "دبوسية",
+      "أكسيورس",
+      "شريط لاصق",
+      "حكة"
+    ],
+    groups: [
+      {
+        h: "جمع العينة",
+        steps: [
+          "اجمع العينة أول ما يصحى المريض، قبل الاستحمام أو دخول الحمام أو تغيير الملابس.",
+          "اضغط الوجه اللاصق لشريط شفاف على الجلد حول فتحة الشرج.",
+          "ضع الشريط في وعاء أو كيس محكم مع بيانات المريض.",
+          "كرّر الجمع ثلاثة صباحات متتالية."
+        ]
+      },
+      {
+        h: "الفحص",
+        steps: [
+          "ألصق الشريط على شريحة زجاجية وافحصه مجهريًا بحثًا عن بويضات Enterobius vermicularis أو الديدان البالغة.",
+          "اغسل اليدين جيدًا بعد التعامل مع العينة."
+        ]
+      }
+    ],
+    notes: [
+      "البراز ليس العينة المناسبة لتشخيص الدودة الدبوسية."
+    ]
+  },
+  {
+    id: "par-crypto",
+    sec: "parasite",
+    secAr: "علم الطفيليات",
+    ar: "كريبتوسبوريديوم — الصبغة المعدلة المقاومة للأحماض",
+    en: "Cryptosporidium — modified acid-fast stain",
+    src: "CDC DPDx — Stool staining procedures; Cryptosporidiosis.",
+    links: [
+      {
+        label: "CDC DPDx — Staining",
+        url: "https://www.cdc.gov/dpdx/diagnosticprocedures/stool/staining.html"
+      },
+      {
+        label: "CDC DPDx — Cryptosporidiosis",
+        url: "https://www.cdc.gov/dpdx/cryptosporidiosis"
+      }
+    ],
+    syn: [
+      "Cryptosporidium",
+      "كريبتو",
+      "acid fast",
+      "إسهال",
+      "oocyst"
+    ],
+    groups: [
+      {
+        h: "الفحص",
+        steps: [
+          "استخدم عينة براز مناسبة (طازجة أو محفوظة)، مع التركيز إن كان ضمن إجراء المعمل.",
+          "اصبغ بالصبغة المعدلة المقاومة للأحماض حسب الإجراء المعتمد، وأضف شريحة ضابط إيجابي مع كل دفعة.",
+          "ابحث عن أكياس بيضية مستديرة قطرها نحو 4.2–5.4 ميكرومتر، حمراء وردية على خلفية زرقاء مخضرة."
+        ]
+      },
+      {
+        h: "التقرير",
+        steps: [
+          "انتبه إلى أن درجة الصبغ تتفاوت، وقد تظهر أكياس غير صابغة في العدوى المنحسرة.",
+          "افحص أكثر من عينة قبل إصدار نتيجة سلبية."
+        ]
+      }
+    ],
+    notes: [
+      "فحوص المستضد والتألق المناعي أكثر حساسية من الصبغة المقاومة للأحماض."
+    ]
+  },
+  {
+    id: "histo-pas",
+    sec: "histo",
+    secAr: "علم الأنسجة",
+    ar: "صبغة PAS",
+    en: "Periodic acid–Schiff (PAS) stain",
+    src: "NCI Biorepository — PAS SOP; StatPearls — Histology, Staining.",
+    links: [
+      {
+        label: "NCI — PAS SOP",
+        url: "https://brd.nci.nih.gov/brd/sop/download-pdf/3075"
+      },
+      {
+        label: "StatPearls — Staining",
+        url: "https://pubmed.ncbi.nlm.nih.gov/32491595/"
+      }
+    ],
+    syn: [
+      "PAS",
+      "Schiff",
+      "شيف",
+      "جليكوجين",
+      "glycogen",
+      "فطريات",
+      "غشاء قاعدي"
+    ],
+    groups: [
+      {
+        h: "خطوات الصبغ",
+        steps: [
+          "أزل الشمع من القطاع وأعد ترطيبه حتى الماء المقطر.",
+          "عامله بحمض البيريوديك ثم اشطف.",
+          "ضعه في كاشف شيف بعد وصوله لدرجة حرارة الغرفة، ثم اغسل.",
+          "اصبغ الأنوية بالهيماتوكسيلين، ثم جفف ورشّق وغطِّ الشريحة."
+        ]
+      },
+      {
+        h: "قراءة النتيجة",
+        steps: [
+          "الكربوهيدرات (مثل الجليكوجين والمخاط والغشاء القاعدي) تظهر وردية إلى أرجوانية حمراء، والأنوية زرقاء.",
+          "استخدم نسيج ضابط مثل الكبد أو الكلى.",
+          "لإثبات الجليكوجين قارن بقطاع معالج بالدياستيز (PAS-D)."
+        ]
+      }
+    ],
+    notes: [
+      "التركيزات والأزمنة تختلف بين البروتوكولات؛ اتبع إجراء معملك ونشرة الكاشف."
+    ]
+  },
+  {
+    id: "histo-frozen",
+    sec: "histo",
+    secAr: "علم الأنسجة",
+    ar: "القطاعات المجمدة",
+    en: "Frozen sections",
+    src: "Methods Mol Biol 2019 — Performing and Cutting Frozen Sections; Frozen section: concepts, applications and limitations (PMC3347896).",
+    links: [
+      {
+        label: "PubMed — Frozen sections",
+        url: "https://pubmed.ncbi.nlm.nih.gov/30539452/"
+      },
+      {
+        label: "PMC — Applications and limitations",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/3347896/"
+      }
+    ],
+    syn: [
+      "frozen section",
+      "cryostat",
+      "كريوستات",
+      "تجميد",
+      "أثناء العملية",
+      "OCT"
+    ],
+    groups: [
+      {
+        h: "التحضير",
+        steps: [
+          "استلم النسيج طازجًا دون مثبت، وتحقق من بيانات المريض والمصدر.",
+          "تعامل معه على أنه مُعدٍ والبس واقيات مناسبة.",
+          "اغمر الجزء المختار في وسط التجميد (OCT) ووجّهه على الحامل ثم جمّده."
+        ]
+      },
+      {
+        h: "القطع والصبغ",
+        steps: [
+          "قطّع في الكريوستات على درجة تناسب نوع النسيج.",
+          "التقط القطاع على شريحة وثبّته ثم اصبغه بصبغة H&E سريعة.",
+          "احتفظ بباقي العينة للمعالجة الروتينية بالبارافين لتأكيد التشخيص."
+        ]
+      }
+    ],
+    notes: [
+      "جودة القطاع المجمد أقل من قطاع البارافين، وهو مخصص للقرارات السريعة مثل حدود الاستئصال."
+    ]
+  },
+  {
+    id: "mol-na-quality",
+    sec: "molecular",
+    secAr: "التحاليل الجزيئية",
+    ar: "تقييم نقاء الأحماض النووية",
+    en: "Nucleic acid purity assessment",
+    src: "Thermo Fisher Scientific — NanoDrop technical note: Assessment of Nucleic Acid Purity and contaminant application notes.",
+    links: [
+      {
+        label: "Thermo — Nucleic acid purity",
+        url: "https://agtc.umd.edu/files/TN52646-E-0215M-NucleicAcid.pdf"
+      },
+      {
+        label: "Thermo — Contaminants",
+        url: "https://documents.thermofisher.com/TFS-Assets/CAD/Application-Notes/nanodrop-ultra-acclaro-contaminants-protein-phenol-an1711-en.pdf"
+      }
+    ],
+    syn: [
+      "260/280",
+      "260/230",
+      "NanoDrop",
+      "DNA",
+      "RNA",
+      "نقاء",
+      "استخلاص"
+    ],
+    groups: [
+      {
+        h: "القياس",
+        steps: [
+          "اضبط الجهاز بنفس محلول الإذابة المستخدم للعينة (blank).",
+          "اقرأ الامتصاص وافحص شكل الطيف وليس النسب وحدها."
+        ]
+      },
+      {
+        h: "تفسير النسب",
+        steps: [
+          "A260/A280 حوالي 1.8 للـ DNA وحوالي 2.0 للـ RNA.",
+          "A260/A230 من 1.8 إلى 2.2 تقريبًا للعينة النقية.",
+          "انخفاض A260/A230 قد يدل على بقايا فينول أو أملاح جوانيدين أو كربوهيدرات."
+        ]
+      }
+    ],
+    notes: [
+      "النسب قد تكون طبيعية رغم وجود ملوث، ولا تثبت سلامة الحمض النووي من التكسر.",
+      "درجة الحموضة والقوة الأيونية للمحلول تؤثر على النسبة."
+    ]
+  },
+  {
+    id: "mol-rna-handling",
+    sec: "molecular",
+    secAr: "التحاليل الجزيئية",
+    ar: "التعامل مع RNA وتحضير RT-PCR",
+    en: "RNA handling for RT-PCR",
+    src: "Thermo Fisher — Guidelines to Avoid RNase Contamination; WHO measles/rubella manual, RT-PCR quality assurance (TechNet-21).",
+    links: [
+      {
+        label: "Thermo — RNase guide",
+        url: "https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0012619_Guidelines_to_Avoid_RNase_Contamination_UG.pdf"
+      },
+      {
+        label: "TechNet-21 — RT-PCR QA",
+        url: "https://technet-21.org/en/manual-introduction/chapter-6-detection-of-viral-rna-by-rt-pcr-for-the-confirmation-of-measles-and-rubella-infection/6-6-quality-assurance-and-quality-control-for-rt-pcr"
+      }
+    ],
+    syn: [
+      "RNA",
+      "RNase",
+      "RT-PCR",
+      "cDNA",
+      "النسخ العكسي"
+    ],
+    groups: [
+      {
+        h: "منع تكسر RNA",
+        steps: [
+          "البس قفازات وغيّرها كثيرًا؛ الجلد مصدر شائع لإنزيمات RNase.",
+          "استخدم أنابيب وأطرافًا وكواشف خالية من النيوكلييز.",
+          "خصص ماصّات لعمل RNA."
+        ]
+      },
+      {
+        h: "منع التلوث",
+        steps: [
+          "اعمل في اتجاه واحد: من منطقة ما قبل التضخيم إلى منطقة ما بعده.",
+          "خصص معاطف وأدوات لكل منطقة ولا تنقلها بينهما.",
+          "أدرج الضوابط المطلوبة في كل تشغيل حسب نشرة الاختبار."
+        ]
+      }
+    ],
+    notes: [
+      "درجات حفظ العينة وRNA المستخلص ومدتها تحددها نشرة الكيت."
+    ]
   }
-
 ];
 const B = {
   spectrum: "سبكترم",
@@ -11901,7 +12282,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.21.11";
+const APP_VER = "1.21.18";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -15058,7 +15439,14 @@ async function pkCheck(manual) {
   } catch (err) {
     if (to) clearTimeout(to);
     const m = String((err && err.message) || err);
-    pkMsg(T("ماقدرناش نتحقق دلوقتي. اتأكد من النت وجرّب تاني.", "Could not check now. Make sure you are online and try again."), "bad");
+    if (manual === true) {
+      pkMsg(T("ماقدرناش نتحقق دلوقتي. اتأكد من النت وجرّب تاني.", "Could not check now. Make sure you are online and try again."), "bad");
+    } else {
+      /* الفحص التلقائي لو فشل مايظهرش رسالة خطأ للمستخدم */
+      PK_NOTICE = null;
+      const box = document.getElementById("pkmsg");
+      if (box) box.hidden = true;
+    }
     if (btn) {
       btn.disabled = false;
       btn.textContent = "تحقق من التحديث";
@@ -18086,7 +18474,7 @@ const SPEC = [
     "🛡️",
     ["التهابات وروماتيزم", "أمراض معدية", "مناعة", "أورام (Tumor Markers)"],
   ],
-  ["البنوك الدموية", "Blood Bank", "🅰️", ["بنك الدم"]],
+  ["بنك الدم", "Blood Bank", "🅰️", ["بنك الدم"]],
   ["الميكروبيولوجي", "Microbiology", "🧫", ["الميكروبيولوجي"]],
   ["تحليل البول", "Urinalysis", "🧴", ["يوريناليسيس"]],
   ["علم الطفيليات", "Parasitology", "🪱", ["علم الطفيليات"]],
@@ -18140,7 +18528,6 @@ const HERO_ART = '<svg class="hx-art" viewBox="0 0 120 100" aria-hidden="true"><
 
 function home() {
   clearInterval(timer);
-  const tests = new Set(D.map((r) => r.test_name)).size;
   const counts = {};
   ITEMS.forEach((i) => { counts[i.cat] = (counts[i.cat] || 0) + 1; });
   const order = ["وظائف الكلى", "وظائف الكبد", "دهون وقلب", "سكر", "فيتامينات ومعادن", "إنزيمات القلب", "سيولة ودم", "التهابات وروماتيزم", "بنك الدم", "هيماتولوجي", "أمراض معدية", "مناعة", "يوريناليسيس", "سيولة", "أورام (Tumor Markers)", "ضبط الجودة", "مضاف من عندك"];
@@ -18163,10 +18550,13 @@ function home() {
     : '<div class="ws-empty">' + ic("info") + "<span>لسه مفتحتش حاجة. ابحث فوق أو افتح قسم من تحت — أول تحليل تفتحه هيقعد هنا.</span></div>";
   app.innerHTML =
     '<div class="hp"><span class="hp-mk">' + MARK + '</span><span class="hp-nm">خطوة</span><small class="hp-en">Khotwa</small></div>' +
-    '<div class="hsrch">' + ic("search") + '<input id="hq" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث: كرياتينين، سكر صائم، كروس ماتش"></div>' +
+    '<div class="hsrch">' + ic("search") + '<input id="hq" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث: سكر، كرياتينين..."></div>' +
     '<div class="hx">' + HERO_ART + '<div><b>' + T("معرفة أدق.. لعمل أفضل", "Better knowledge, better practice") + "</b>" +
-    "<small>" + D.length + T(" كيت", " kits") + " · " + tests + T(" تحليل", " tests") + " · " + REF_N + T(" قيمة مرجعية", " reference values") + "</small></div></div>" +
+    "<small>" + D.length + T(" كيت", " kits") + " · " + SPEC.reduce((a, s) => a + spCount(s, counts), 0) + T(" تحليل وموضوع", " tests & topics") + " · " + REF_N + T(" قيمة مرجعية", " reference values") + "</small></div></div>" +
     ssStrip() +
+    '<div class="homebar" id="homebar"><button id="hbadd">' + ic("plus") + " أضف تحليل</button>" +
+    '<button id="hbcalc">' + ic("calc") + " حاسبة</button>" +
+    '<button id="hbtimer">' + ic("timer") + ' مؤقتات<i class="n">0</i></button></div>' +
     '<div class="sect"><h2>' + T("التخصصات المعملية", "Lab specialties") + '</h2><span class="rule"></span></div>' +
     '<div class="spg">' + SPEC.map((s, i) =>
       '<button data-go="s' + i + '"' + (s[3] ? "" : ' class="soon" disabled') + ">" + spIcon(s[1], i) +
@@ -18176,9 +18566,6 @@ function home() {
     '<div class="ws">' + wsHTML + "</div>" +
     '<div class="sect"><h2>' + T("الأقسام", "Categories") + '</h2><span class="rule"></span></div>' +
     '<div class="idx">' + idx + "</div>" +
-    '<div class="homebar" id="homebar"><button id="hbadd">' + ic("plus") + " أضف تحليل</button>" +
-    '<button id="hbcalc">' + ic("calc") + " حاسبة</button>" +
-    '<button id="hbtimer">' + ic("timer") + ' مؤقتات<i class="n">0</i></button></div>' +
     nav("home");
   const hq = document.getElementById("hq");
   const go = () => { const v = hq.value.trim(); if (v) openList(null, 0, v); };
@@ -18219,7 +18606,10 @@ app.addEventListener("click", (e) => {
   const b = e.target.closest("[data-go]");
   if (!b) return;
   const k = b.dataset.go;
-  if (k === "home") home();
+  if (k === "home") {
+    if (document.getElementById("homebar")) scrollTo({ top: 0, behavior: "smooth" });
+    else home();
+  }
   else if (k === "spec") specs();
   else if (k === "all") openList();
   else if (k === "set") settingsScreen();
@@ -18440,10 +18830,10 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
 #app .hx{margin:0 -14px 14px;border-radius:0 0 22px 22px;min-height:150px;display:flex;align-items:center;justify-content:flex-start;direction:rtl;text-align:right;padding:18px 20px;color:#fff;background:linear-gradient(to left,#0a3573 45%,rgba(10,53,115,.15)),url("data:image/jpeg;base64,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") left center/55% 100% no-repeat,#0a3573}
 #app .hx>:not(div:first-child){display:none}
 #app .hx b{font-size:21px;line-height:1.5;display:block}
-#app .spg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#app .spg button{border-radius:14px;border:1px solid #dbe7f8}
-#app .spg .spi{background:transparent;color:#0b55b8;box-shadow:none}
-#app .spg .spi svg{width:30px;height:30px;stroke:#0b55b8}
+#app .spg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#app .spg button{border-radius:14px;border:1px solid var(--line)}
+#app .spg .spi{background:transparent;color:var(--brand);box-shadow:none}
+#app .spg .spi svg{width:30px;height:30px;stroke:var(--brand)}
 #app header.ih{background:#0a3573;color:#fff;border:0}
 #app header.ih .ih-mid b,#app header.ih .ih-mid small{color:#fff}
 #app header.ih .ih-btn{background:transparent;color:#fff;border:0;box-shadow:none}
@@ -18467,6 +18857,20 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
 #app .hsrch{margin:-1px -14px 0;border:0;border-radius:0;box-shadow:none;position:relative}
 #app .hsrch input{width:100%;height:46px;padding-inline:44px 16px}
 #app .hsrch>svg{position:absolute;right:34px;top:17px;color:#0b2348;stroke:#0b2348;z-index:1}
+
+/* أزرار سريعة جوه الصفحة بدل شريط ثابت */
+#app .homebar{position:static;padding:10px 0 0;background:none;border:0}
+body.hm main{padding-bottom:calc(var(--navh) + 24px)}
+
+/* منع اهتزاز الصفحة بالعرض */
+html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+#app{max-width:100%;overflow-x:clip}
+
+/* الهيدر ثابت من غير أنيميشن مع كل ضغطة */
+#app>.hp,#app>.hsrch,#app>.hx{animation:none!important}
+
+/* من غير أي fade عند التنقل بين الصفحات */
+#app>*,#app>section:first-child,#app>header:first-child,#app>div:first-child{animation:none!important}
 </style>
 <style id="v119">
 #app .dhead[data-sp]{text-align:center;margin-top:0}
@@ -18590,6 +18994,17 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
 #ct a{grid-column:auto;margin-top:10px}
 #ct a.wa{background:#137a40;color:#fff}
 #ct a svg{width:20px;height:20px;flex:0 0 20px}
+
+/* شكل أهدى ومتناسق لنافذة التواصل */
+#ct{backdrop-filter:none;background:rgba(3,10,22,.65)}
+#ct>div{padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));gap:4px 10px}
+#ct>div::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--line);margin-bottom:4px}
+#ct h3{margin:0;font-size:15px}
+#ct .av{width:56px;height:56px;font-size:18px;margin-top:6px}
+#ct b{font-size:16px}
+#ct small{font-size:12px}
+#ct a,#ct button{min-height:46px;border-radius:14px}
+#ct button{background:transparent;margin-top:2px;min-height:40px}
 </style>
 
 
@@ -20510,7 +20925,8 @@ const KhotwaBackup = (function () {
       '<button class="khp-tile" data-khp="trb"><span class="khp-tile-ic hi">' + ic("alert") + '</span><span class="khp-tile-tx"><b>' + T("حل المشاكل", "Troubleshooting") + '</b><small>' + T("انحلال · QC · Linearity", "Hemolysis · QC") + '</small></span></button>' +
       '<button class="khp-tile" data-khp="arc"><span class="khp-tile-ic">' + ic("book") + '</span><span class="khp-tile-tx"><b>' + T("أرشيف الجلسات", "Session Archive") + '</b><small>' + T("سجل كامل وبحث", "Full IndexedDB log") + '</small></span></button>' +
       '</div>';
-    hb.parentNode.insertBefore(sec, hb);
+    const end = hb.parentNode.querySelector("nav.nav");
+    hb.parentNode.insertBefore(sec, end);
     sec.querySelectorAll("[data-khp]").forEach((b) => {
       b.onclick = () => {
         const k = b.dataset.khp;
