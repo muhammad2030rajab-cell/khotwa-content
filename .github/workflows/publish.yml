@@ -1,24 +1,87 @@
 name: Publish app update
+
+# نشر يدوي بس. مفيش نشر أوتوماتيك على أي push — لازم تفتح Actions
+# وتشغّل الـ workflow بنفسك وتكتب publish في خانة التأكيد.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [index.html]
+    inputs:
+      confirm:
+        description: 'اكتب publish للتأكيد'
+        required: true
+        default: ''
+
 permissions:
   contents: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Bundle
+
+      - name: تأكيد يدوي
         run: |
-          V=$(grep -oP 'const APP_VER = "\K[0-9.]+' index.html)
+          if [ "${{ github.event.inputs.confirm }}" != "publish" ]; then
+            echo "::error::النشر محتاج تأكيد. اكتب publish في خانة التأكيد وشغّل تاني."
+            exit 1
+          fi
+
+      - name: اقرا الإصدار من index.html
+        id: ver
+        run: |
+          V=$(grep -oP 'const APP_VER = "\K[0-9]+(\.[0-9]+)*' index.html | head -1)
+          if [ -z "$V" ]; then
+            echo "::error::مش قادر أقرا APP_VER من index.html — النشر اتوقف. اتأكد إن السطر لسه بالشكل: const APP_VER = \"x.y.z\";"
+            exit 1
+          fi
+          echo "read=$V" >> "$GITHUB_OUTPUT"
+          echo "الإصدار في الملف: $V"
+
+      - name: الملف لازم يبقى سليم
+        run: |
+          SZ=$(wc -c < index.html)
+          echo "حجم index.html: $SZ بايت"
+          if [ "$SZ" -lt 200000 ]; then
+            echo "::error::index.html أصغر من المعتاد ($SZ بايت) — مش هيبقى الملف الكامل. النشر اتوقف."
+            exit 1
+          fi
+          if ! grep -q '</html>' index.html; then
+            echo "::error::index.html مش مكتمل (مفيش </html>). النشر اتوقف."
+            exit 1
+          fi
+
+      - name: الإصدار لازم يكون أعلى من المنشور
+        id: cmp
+        run: |
+          V="${{ steps.ver.outputs.read }}"
+          CUR=$(jq -r '.web_version // "0"' khotwa-content.json 2>/dev/null || echo "0")
+          if [ -z "$CUR" ] || [ "$CUR" = "null" ]; then CUR="0"; fi
+          echo "المنشور حاليًا: $CUR — الجديد: $V"
+          if [ "$V" = "$CUR" ]; then
+            echo "::error::الإصدار $V منشور بالفعل. غيّر APP_VER في index.html الأول."
+            exit 1
+          fi
+          HIGHER=$(printf '%s\n%s\n' "$CUR" "$V" | sort -V | tail -1)
+          if [ "$HIGHER" != "$V" ]; then
+            echo "::error::الإصدار الجديد $V أقل من المنشور $CUR — النشر اتوقف."
+            exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: حزم ونشر
+        run: |
+          set -euo pipefail
+          V="${{ steps.cmp.outputs.version }}"
           zip "app-$V.zip" index.html
-          export V URL="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/app-$V.zip"
-          jq '.web_version=env.V | .web_url=env.URL' khotwa-content.json > t.json
+          URL="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/app-$V.zip"
+          jq --arg v "$V" --arg u "$URL" '.web_version=$v | .web_url=$u' khotwa-content.json > t.json
           mv t.json khotwa-content.json
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add "app-$V.zip" khotwa-content.json
-          git diff --cached --quiet || { git commit -m "update $V" && git push; }
+          if git diff --cached --quiet; then
+            echo "::error::مفيش أي تغيير يتكومّت — النشر اتوقف."
+            exit 1
+          fi
+          git commit -m "update $V"
+          git push
