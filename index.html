@@ -11260,7 +11260,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.21.4";
+const APP_VER = "1.21.6";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -14292,6 +14292,20 @@ function pkMsg(txt, kind) {
   e.className = "msg" + (kind ? " " + kind : "");
   e.textContent = trText(txt);
 }
+/* لو التطبيق فيه مفتاح عام، حزمة المحتوى لازم تكون موقّعة */
+async function pkSigned(url, res) {
+  const bytes = await res.arrayBuffer();
+  const ota = otaPlugin();
+  const key = ota ? (await ota.info()).publicKey : "";
+  if (key) {
+    const un = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
+    const sig = await fetch(url + ".sig", { cache: "no-store" });
+    const alg = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
+    const pub = await crypto.subtle.importKey("spki", un(key), alg, false, ["verify"]);
+    if (!sig.ok || !(await crypto.subtle.verify(alg.name, pub, un(await sig.text()), bytes))) throw new Error("signature");
+  }
+  return new TextDecoder().decode(bytes);
+}
 async function pkCheck(manual) {
   const url = pkUrl();
   if (!url) {
@@ -14325,7 +14339,7 @@ async function pkCheck(manual) {
     });
     if (to) clearTimeout(to);
     if (!res.ok) throw new Error("HTTP " + res.status);
-    const txt = await res.text();
+    const txt = await pkSigned(url, res);
     let pack;
     try {
       pack = JSON.parse(txt);
@@ -17871,7 +17885,8 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
 <script>
 /* 1.20.2: اختيار الشركة ثم الكيت */
 (function(){
-  var app=document.getElementById("app"), memo={};
+  var app=document.getElementById("app"), memo={}, KEY="khotwa:kit";
+  try{memo=JSON.parse(localStorage.getItem(KEY))||{};}catch(_){}
   function run(){
     var cards=[].slice.call(app.querySelectorAll("section.card.proto"));
     if(cards.length<2||app.querySelector(".kpick"))return;
@@ -17880,7 +17895,7 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
     if(cards.some(function(c){return txt(c,".pt-nm")!==test;}))return;
     var box=document.createElement("div");box.className="kpick";
     cards[0].parentNode.insertBefore(box,cards[0]);
-    var sel=memo[test]||{};
+    var sel=Object.assign({},memo[test]);
     function row(title,items,on,pick){
       var h=document.createElement("p");h.textContent=title;box.appendChild(h);
       var d=document.createElement("div");box.appendChild(d);
@@ -17890,13 +17905,15 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
       });
     }
     function draw(){
-      memo[test]=sel;box.textContent="";
+      box.textContent="";
       var brands=[];cards.forEach(function(c){var b=txt(c,".pt-kit b");if(brands.indexOf(b)<0)brands.push(b);});
       row("اختار الشركة",brands.map(function(b){return [b,b];}),sel.b,function(b){sel={b:b};draw();});
       var mine=[];cards.forEach(function(c,i){if(txt(c,".pt-kit b")===sel.b)mine.push(i);});
-      if(mine.length===1)sel.k=mine[0];
-      if(mine.length>1)row("اختار الكيت",mine.map(function(i,n){return [i,txt(cards[i],".pt-kit span")||"كيت "+(n+1)];}),sel.k,function(k){sel.k=k;draw();});
+      var title=function(i){return txt(cards[i],".pt-kit span");};
+      sel.k=mine.length===1?mine[0]:(mine[sel.n]!==undefined&&title(mine[sel.n])===sel.t?mine[sel.n]:undefined);
+      if(mine.length>1)row("اختار الكيت",mine.map(function(i,n){return [i,txt(cards[i],".pt-kit span")||"كيت "+(n+1)];}),sel.k,function(k){sel.n=mine.indexOf(k);sel.t=title(k);draw();});
       cards.forEach(function(c,i){c.classList.toggle("khide",i!==sel.k);});
+      if(sel.b){memo[test]={b:sel.b,n:sel.n,t:sel.t};try{localStorage.setItem(KEY,JSON.stringify(memo));}catch(_){}}
     }
     draw();
   }
@@ -17933,6 +17950,11 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
 #ct a.wa{background:#137a40;color:#fff}
 #ct a svg{width:20px;height:20px;flex:0 0 20px}
 </style>
+
+
+
+
+
 
 
 <!-- KHOTWA_PRO_START -->
