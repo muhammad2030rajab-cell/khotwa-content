@@ -3,8 +3,8 @@
   "kind": "content-pack",
   "version": "1.2.6",
   "notes": "تغطية كاملة: مدخل لكل صف كيت (274 صف) بـ test_name + brand + kit_title. نفس القيم الحالية، فتطبيقها مش بيغيّر حاجة.",
-  "web_version": "1.21.11",
-  "web_url": "https://raw.githubusercontent.com/muhammad2030rajab-cell/khotwa-content/main/index.html",
+  "web_version": "1.21.18",
+  "web_url": "https://raw.githubusercontent.com/muhammad2030rajab-cell/khotwa-content/main/app-1.21.18.zip",
   "entries": [
     {
       "test_name": "2h Postprandial",
