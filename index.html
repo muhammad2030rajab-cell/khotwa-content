@@ -1330,6 +1330,19 @@ html[data-theme=dark] .ssx{background:#8d1b11;border-color:#ff9b90}
 .atlas-caption{margin:12px 0 6px;line-height:1.8;font-size:.95rem}
 .atlas-credit,.atlas-offline-note{margin:5px 0;color:var(--muted,#91a9c2);font-size:.78rem;line-height:1.6}
 .atlas-source{display:inline-flex;margin-top:6px;color:var(--accent,#56b4ff);font-weight:700;text-decoration:none}
+/* 1.21.19: ألوان التخصصات وأزرار الشركات */
+.spg>button[data-go]{--tc:#2f6fed;background:color-mix(in srgb,var(--tc) 11%,var(--surface,#fff));border-color:color-mix(in srgb,var(--tc) 30%,transparent)}
+.spg>button[data-go] svg{width:34px;height:34px;color:var(--tc);stroke:var(--tc)}
+.spg>button[data-go]:nth-child(8n+1){--tc:#d23b4e}
+.spg>button[data-go]:nth-child(8n+3){--tc:#6a4fd0}
+.spg>button[data-go]:nth-child(8n+4){--tc:#c62f62}
+.spg>button[data-go]:nth-child(8n+5){--tc:#138a72}
+.spg>button[data-go]:nth-child(8n+6){--tc:#b47a0a}
+.spg>button[data-go]:nth-child(8n+7){--tc:#0b7fa8}
+.kpick>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpick>div>button{min-height:58px;margin:0;width:100%;font-size:16px;font-weight:700;border-inline-start:5px solid #12a5b5;border-radius:14px}
+.row .row-title{line-height:1.8}
+.row .row-title>*{display:block}
 </style>
 </head><body>
 <script>
@@ -12282,7 +12295,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.21.18";
+const APP_VER = "1.21.19";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -15376,6 +15389,11 @@ async function pkCheck(manual) {
     if (!Array.isArray(pack.entries)) throw new Error("الحزمة مفيهاش entries");
     appNotice(pack);
     const ota = manual === true ? await otaUpdate() : null;
+    if (ota && ota.reason === "integrity") {
+      pkMsg("فيه إصدار " + ota.version + " بس اترفض: التوقيع مش مطابق.", "warn");
+      if (btn) { btn.disabled = false; btn.textContent = "تحقق من التحديث"; }
+      return;
+    }
     const cur = pkVersion() || CVER;
     const done = () => {
       if (btn) {
