@@ -1342,7 +1342,7 @@ function sampling(){
 
 function contact(){
  const d=document.createElement('div');d.id='ct';
- d.innerHTML='<div role="dialog" aria-modal="true"><h3>تواصل معايا</h3><b>Muhammad Rajab</b><br><small>الدعم الفني والمالك للبرنامج</small><br><small dir="ltr">+201120660398</small><a href="https://wa.me/201120660398" target="_blank"'+ic('phone')+' واتساب</a><a class="tel" href="tel:+201120660398"'+ic('phone')+' اتصال</a><button>إغلاق</button></div>';
+ d.innerHTML='<div role="dialog" aria-modal="true"><h3>تواصل معنا</h3><span class="av" aria-hidden="true">MR</span><b>Muhammad Rajab</b><small>الدعم الفني والمالك للبرنامج</small><small class="num" dir="ltr">+20 112 066 0398</small><a class="wa" href="https://wa.me/201120660398" target="_blank" rel="noopener">'+ic('phone')+'<span>واتساب</span></a><a class="tel" href="tel:+201120660398">'+ic('phone')+'<span>اتصال</span></a><button type="button">إغلاق</button></div>';
  d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove()};
  document.body.appendChild(d);
 }
@@ -9249,7 +9249,7 @@ const langGet = () => {
   try { return localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar"; } catch (e) { return "ar"; }
 };
 let LANG = langGet();
-const EN = {"الرئيسية": "Home", "الأقسام": "Categories", "المثبتة": "Pinned", "تواصل": "Contact", "إعدادات": "Settings", "الإعدادات": "Settings", "رجوع": "Back", "مشاركة": "Share", "التخصصات": "Specialties", "التخصصات المعملية": "Laboratory specialties", "كل تخصص بيفتح أقسامه في القائمة.": "Each specialty opens its sections in the list.", "قريبًا": "Soon", "علم الدم": "Haematology", "الكيمياء السريرية": "Clinical chemistry", "المناعة": "Immunology", "البنوك الدموية": "Blood banks", "الميكروبيولوجي": "Microbiology", "تحليل البول": "Urinalysis", "علم الطفيليات": "Parasitology", "علم الأنسجة": "Histopathology", "التحاليل الجزيئية": "Molecular tests", "شغلي دلوقتي": "My work now", "لسه مفتحتش حاجة. ابحث فوق أو افتح قسم من تحت — أول تحليل تفتحه هيقعد هنا.": "Nothing opened yet. Search above or open a section below — the first test you open stays here.", "كل التخصصات": "All specialties", "كل الأقسام": "All sections", "أضف تحليل": "Add test", "حاسبة": "Calculator", "مؤقتات": "Timers", "مثبت": "pinned", "ابحث: كرياتينين، سكر صائم، كروس ماتش": "Search: creatinine, fasting glucose, cross match", "ابحث بالعربي أو الإنجليزي: كرياتينين، سكر صائم، كروس ماتش، كومبس": "Search in Arabic or English: creatinine, fasting glucose, cross match, Coombs", "ناقص بيانات": "Missing data", "إضافاتك": "Your additions", "مفيش نتايج": "No results", "المثبتة فاضية": "No pinned tests", "مفيش حاجة بالاسم ده.<br>جرّب كلمة تانية أو شيل الفلتر.": "Nothing matches that name.<br>Try another word or clear the filter.", "مفيش حاجة ناقصة بيانات": "Nothing is missing data", "مفيش حاجة مثبتة": "Nothing is pinned", " بالاسم ده": " with that name", ".<br>دوس النجمة على أي كارت يضاف هنا.": ".<br>Tap the star on any card to add it here.", "من التحديثات": "from updates", "مضاف من عندك": "added by you", "مضاف من عندك ": "Your additions", "صفحة": "page", "طريقة العمل خطوة بخطوة": "Step-by-step procedure", "البيانات الخام زي ما هي في الجدول": "Raw data as stored in the table", "ملاحظاتي": "My notes", "محفوظة": "Saved", "مش قادر يحفظ": "Can't save", "اكتب من نشرة علبتك (بتتحفظ على الجهاز)": "Write from your kit leaflet (saved on this device)", "وضع الشغل": "Work mode", "شارك": "Share", "ثبّت التحليل": "Pin test", "مثبت ": "Pinned", "راجع النشرة": "Review the leaflet", "افتح النشرة": "Open the leaflet", "المدى المرجعي": "Reference range", "القيم المرجعية": "Reference values", "مسنود بمصدر": "Sourced", "مراجعة طبية": "Medical review", "حرج": "Critical", "حرج ": "Critical ", "منخفض": "low", "مرتفع": "high", "المدى للبالغين": "Adults", "مفيش قيمة منشورة لهذا التحليل — مفيش رقم مخترع.": "No published value for this test — no invented number.", "مفيش مدى مرجعي منشور — اللي متاح حدود قرار (تحت).": "No published reference range — only decision limits are available.", "الطريقة": "Method", "العينة": "Specimen", "الطول الموجي": "Wavelength", "الحرارة": "Temperature", "العينة : الريجنت": "Sample : reagent", "حجم العينة": "Sample volume", "حجم الريجنت": "Reagent volume", "التحضين": "Incubation", "الخطية": "Linearity", "التخزين": "Storage", "راجع نشرة العلبة اللي في إيدك قبل الشغل.": "Check the kit leaflet in your hand before running.", "راجع المرجع المكتوب تحت قبل الشغل — الأرقام دي من المرجع مش من نشرة كيت.": "Check the reference listed below before running — these numbers come from a reference, not a kit leaflet.", "قائمة تانية": "Other list", "الخطوات": "Steps", "ملاحظات": "Notes", "المصادر والتفاصيل": "Sources & details", "التفاصيل والمصادر": "Details & sources", "المصادر": "Sources", "المدى المرجعي (بالغين)": "Reference range (adults)", "حدود القرار": "Decision limits", "القيمة الحرجة": "Critical value", "المصادر مختلفة:": "Sources disagree:", "المصادر بتختلف في حدود الإنذار:": "Sources differ on alert limits:", "القيم دي منشورة في المصادر اللي فوق ومش بديل عن مدى معملك المعتمد؛ القيم الحرجة قرار المعمل (ISO 15189 / CLSI GP47).": "These values come from the sources above and are not a substitute for your lab's validated range; critical limits are a lab decision (ISO 15189 / CLSI GP47).", "رجال": "men", "نساء": "women", "أطفال": "children", "حديثو الولادة": "newborns", "المؤقتات": "Timers", "اسم المؤقت": "Timer name", "دقايق": "Minutes", "ثواني": "Seconds", "ابدأ مؤقت جديد": "Start a new timer", "مفيش مؤقتات شغالة. اعمل واحد من تحت.": "No running timers. Start one below.", "إغلاق ✕": "Close ✕", "مثال: تحضين الكيت": "e.g. kit incubation", "خلصت": "Done", "اللي قبله": "Previous", "الخطوة": "Step", "الحاسبة": "Calculator", "حسابات المعمل: تخفيف، تحويل وحدات، eGFR، وقيم مشتقة — كلها على الموبايل، مفيش نت.": "Lab calculations: dilution, unit conversion, eGFR and derived values — all on the phone, no internet.", "التخفيف": "Dilution", "تحويل الوحدات": "Unit conversion", "eGFR والتصفية": "eGFR & clearance", "قيم مشتقة": "Derived values", "تخفيف من تركيز لتركيز": "Dilution from concentration to concentration", "تخفيف بنسبة": "Ratio dilution", "النتيجة الحقيقية لعينة متخففة": "True result of a diluted sample", "تركيز الستوك C1": "Stock concentration C1", "التركيز المطلوب C2": "Target concentration C2", "الحجم النهائي V2": "Final volume V2", "وحدة الحجم": "Volume unit", "النسبة": "Ratio", "حجم نهائي (اختياري)": "Final volume (optional)", "حجم المخفف": "Volume of diluent", "النتيجة بعد التخفيف": "Result after dilution", "المصدر: قانون التخفيف C1V1 = C2V2 — أي كتاب تحليلية (Tietz / دليل المعمل).": "Source: dilution law C1V1 = C2V2 — any analytical text (Tietz / lab manual).", "المصدر: اصطلاح نسب التخفيف في نشرات الكيتات ودليل المعمل (WHO Manual of Basic Techniques).": "Source: dilution-ratio convention in kit leaflets and the lab manual (WHO Manual of Basic Techniques).", "مثال:": "Example:", "حجم الستوك": "Stock volume", "تركيز الستوك": "Stock concentration", "التركيز المطلوب": "Target concentration", "الحجم النهائي": "Final volume", "أجزاء": "parts", "جزء": "part", "جزء مذيب = ": "parts diluent = ", "معناها جزء ستوك + ": "means 1 part stock + ", "أضف تحليل ": "Add test", "تعديل تحليل": "Edit test", "اسم التحليل بالعربي *": "Test name in Arabic *", "اسم التحليل بالإنجليزي": "Test name in English", "البراند / الشركة": "Brand / company", "اسم الكيت زي ما هو على العلبة": "Kit name as printed on the box", "القسم": "Section", "البيانات دي بتتسجل عندك على الموبايل بس — الجدول الأصلي مش بيتغير.": "This data is saved on your phone only — the built-in table is not changed.", "اكتب كل خطوة في خانة. لو الخطوة فيها وقت (زي «حضّن 10 دقايق») هيطلع لوحده عدّاد في وضع الشغل.": "Write one step per field. If a step has a time (like \"incubate 10 minutes\") a countdown appears in work mode.", "+ زوّد خطوة": "+ Add a step", "حفظ": "Save", "إلغاء": "Cancel", "مثال: كرياتينين": "e.g. Creatinine", "مثال: agappe": "e.g. agappe", "تصدير": "Export", "استيراد": "Import", "نسخ": "Copy", "نزّل ملف": "Download file", "اختار ملف": "Choose file", "استورد النص": "Import text", "انسخ": "Copy", "عدد التحاليل اللي ضفتها: ": "Tests you added: ", "فيه كل إضافاتك. انسخه واحفظه في": "It holds all your additions. Copy it and keep it somewhere", "الصق الـ": "Paste the ", "أو على": "or on", "ده ملف": "This file", "بيتحدّث، والجديد بيتضاف.": "updates, and new ones are added.", "هنا، أو اختار ملف من الموبايل. اللي بنفس الـ": "here, or choose a file from the phone. Entries with the same ", "سحب العينات": "Sample collection", "الأنابيب بترتيب السحب": "Tubes in order of draw", "الصيام": "Fasting", "البيانات الأصلية": "Source data", "عن التطبيق": "About", "المظهر": "Appearance", "تحديث المحتوى": "Content update", "تحقق من التحديث": "Check for update", "حفظ الرابط": "Save link", "رجّع الحزمة اللي قبلها": "Restore previous pack", "رابط حزمة المحتوى (JSON)": "Content pack link (JSON)", "شكل حزمة المحتوى (للمطور)": "Content pack format (for the developer)", "الحالة:": "Status:", "الحالة: ": "Status: ", "اختار شكل التطبيق. الاختيار بيتحفظ على الجهاز.": "Choose how the app looks. The choice is saved on this device.", "تلقائي": "Auto", "فاتح": "Light", "داكن": "Dark", "اللغة": "Language", "العربية": "Arabic", "تسجيل الخروج": "Log out", "تسجيل الدخول": "Log in", "اسم المستخدم": "Username", "كلمة السر": "Password", "ادخل اسم المستخدم وكلمة السر": "Enter your username and password", "دخول ←": "Log in ←", "تواصل معايا": "Contact me", "بياناتك محفوظة على جهازك": "Your data stays on your device", "ابدأ الآن ←": "Start now ←", "أهلاً بيك في": "Welcome to", "دليلك العملي في المعمل، خطوة بخطوة": "Your practical lab guide, step by step", "الدعم الفني والمالك للبرنامج": "Technical support and app owner", "إظهار كلمة السر": "Show password", "اسم المستخدم أو كلمة السر غلط (": "Wrong username or password (", "اكتب اسم المستخدم وكلمة السر الأول.": "Enter your username and password first.", "محاولات كتير غلط. استنى 20 ثانية وجرب تاني.": "Too many wrong attempts. Wait 20 seconds and try again.", "اتثبت في «شغلي دلوقتي»": "Pinned to \"My work now\"", "اتشال من المثبتة": "Removed from pinned", "اتحفظ": "Saved", "اختار النص وانسخه بنفسك": "Select the text and copy it yourself", "اتنسخ": "Copied", "فيه تغييرات مش متحفظة. تسيبها وتخرج؟": "You have unsaved changes. Leave and discard them?", "تسيب التعديلات وتخرج؟": "Discard the changes and leave?", "مش قادر أحفظ على الموبايل — يمكن مساحة التخزين مليانة.": "Can't save on the phone — storage may be full.", "اكتب اسم التحليل بالعربي على الأقل.": "Write at least the test name in Arabic.", "مش قادر أقرا البيانات.": "Can't read that data.", "الرابط لازم يبدأ بـ http:// أو https://": "The link must start with http:// or https://", "النص ده مش JSON صالح.": "This text is not valid JSON.", "مفيش لستة تحاليل في النص ده.": "No list of tests in this text.", "أقصى ٤ مؤقتات في نفس الوقت": "Four timers at a time at most", "اكتب وقت أكبر من صفر": "Enter a time greater than zero", "اتضاف مؤقت: ": "Timer added: ", "مؤقت ": "Timer ", "خلص وقت: ": "Time is up: ", "مفيش رابط محتوى متسجل — التطبيق شغال على المحتوى المدمج.": "No content link saved — the app runs on the built-in content.", "مفيش نت.": "No connection.", "مفيش نت": "No connection", "الرابط فاضي — التطبيق شغال على المحتوى المدمج.": "The link is empty — the app runs on the built-in content.", "اتحفظ الرابط. اضغط «تحقق من التحديث».": "Link saved. Tap \"Check for update\".", "الرابط اتشال — التطبيق رجع للمحتوى المدمج.": "Link removed — the app is back on the built-in content.", "مش قادر أطبّق الحزمة — المحتوى زي ما هو.": "Can't apply the pack — content is unchanged.", "مش قادر أطبّق الحزمة السابقة — المحتوى زي ما هو.": "Can't apply the previous pack — content is unchanged.", "مش قادر أحفظ.": "Can't save.", "رجعت للمحتوى المدمج": "Back on the built-in content", "رجعت للمحتوى المدمج ": "Back on the built-in content ", "رجعت لحزمة ": "Back on pack ", "المحتوى المدمج ": "Built-in content ", "حزمة ": "Pack ", "حزمة محتوى ": "Content pack ", "المدمج ": "built-in ", "من تطبيق خطوة ": "From Khotwa ", "كيت": "kits", "تحليل": "tests", "قيمة مرجعية": "reference values", "ناقص طول موجي": "missing wavelength", "مصدر مش من الشركة": "source not from the manufacturer", "خطوة": "step", "خطوات": "steps", "موضوع": "topic", "مواضيع": "topics", "نتيجة": "results", "من": "of", "كيت واحد": "1 kit", "كيتين": "2 kits", "خطوة واحدة": "1 step", "خطوتين": "2 steps", "موضوع واحد": "1 topic", "موضوعين": "2 topics", "من غير خطوات": "no steps", "جداول مقارنة": "comparison tables", "المدى": "Range", "المدى:": "Range:", "بس الناقص بيانات": "only missing data", "مفيش صفوف ناقصة هنا.": "No rows with missing data here.", "الكيت ده لسه من غير بيانات في الجدول (لا عينة ولا أحجام ولا تحضين ولا طول موجي) — راجع نشرة العلبة اللي في إيدك.": "This kit has no data in the table yet (no specimen, volumes, incubation or wavelength) — check the kit leaflet in your hand.", "نشرة من موقع الشركة": "from the manufacturer's site", "نسخة من النشرة من موقع تاني": "leaflet copy from another site", "منتج عند موزّع من غير نشرة": "distributor listing, no leaflet", "ناقص طريقة وطول موجي": "missing method and wavelength", "حدود قرار/إنذار بس": "decision/alert limits only", "المبدأ": "Principle", "مثال: 100": "e.g. 100", "مثال: 5": "e.g. 5", "مثال: 20": "e.g. 20", "اكتب الخطوة هنا": "Write the step here", "فوق": "Up", "تحت": "Down", "امسح": "Delete", "، أو نزّله كملف.": ", or download it as a file.", "قسم": "Section", "الفئة": "Group", "البند": "Item", "القيمة": "Value", "بتدي": "gives", "نشرة": "leaflet", "خطوة ": "step ", "المحتوى": "Content", "الإصدار": "Version", "العمل أوفلاين": "Offline", "شغال": "On", "مفيش": "none", "المدمج": "built-in", "لغة التطبيق": "App language", "واجهة التطبيق كلها.": "The whole interface.", "إصدار المحتوى": "Content version", "حزمة المحتوى": "Content pack", "بتتطبق فوق المحتوى المدمج ومش بتمسح حاجة.": "Applies over the built-in content and deletes nothing.", "بياناتك": "Your data", "المظهر واللغة، تحديث المحتوى، وبياناتك.": "Appearance and language, content updates, and your data.", "تلقائي بيتبع إعدادات النظام.": "Auto follows your system setting.", "التحاليل اللي ضفتها بنفسك.": "Tests you added yourself.", "التحاليل اللي في «شغلي دلوقتي».": "Tests shown in My work now.", "بترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.": "Returns to the login screen; your data stays on this device.", "تسجيل الخروج؟ هترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.": "Log out? You go back to the login screen; your data stays on this device.", "خطوات التحاليل والملاحظات العلمية بتفضل بالعربي — دي نصوص بروتوكول، مش واجهة.": "Test steps and scientific notes stay in Arabic — they are protocol text, not interface.", "الرابط فاضي — التطبيق شغال على المحتوى المدمج، ومفيش أي نت.": "The link is empty — the app runs on the built-in content, no network needed.", "مفيش أي طلب نت غير لما تضغط «تحقق من التحديث».": "No network request unless you tap Check for update.", "مصدر القيم": "Value sources", "القيمة دي عليها مراجعة طبية — اقرا السبب تحت.": "This value is under medical review — read the reason below.", "تفريعة": "Split", "الخطوات:": "Steps:", "المصدر: ": "Source: ", "البراند: ": "Brand: ", "القسم: ": "Section: ", "الكيت: ": "Kit: ", "ملاحظات:": "Notes:", "صفحة ": "page ", "خطوة — ": "Khotwa — ", "أورام": "Tumors", "1 : N = جزء ستوك + (N − 1) جزء مذيب": "1 : N = 1 part stock + (N − 1) parts diluent", "English": "English", "قواعد Westgard — متابعة الكنترول اليومي": "Westgard rules — daily QC follow-up"};
+const EN = {"الرئيسية": "Home", "الأقسام": "Categories", "المثبتة": "Pinned", "تواصل": "Contact", "إعدادات": "Settings", "الإعدادات": "Settings", "رجوع": "Back", "مشاركة": "Share", "التخصصات": "Specialties", "التخصصات المعملية": "Laboratory specialties", "كل تخصص بيفتح أقسامه في القائمة.": "Each specialty opens its sections in the list.", "قريبًا": "Soon", "علم الدم": "Haematology", "الكيمياء السريرية": "Clinical chemistry", "المناعة": "Immunology", "البنوك الدموية": "Blood banks", "الميكروبيولوجي": "Microbiology", "تحليل البول": "Urinalysis", "علم الطفيليات": "Parasitology", "علم الأنسجة": "Histopathology", "التحاليل الجزيئية": "Molecular tests", "شغلي دلوقتي": "My work now", "لسه مفتحتش حاجة. ابحث فوق أو افتح قسم من تحت — أول تحليل تفتحه هيقعد هنا.": "Nothing opened yet. Search above or open a section below — the first test you open stays here.", "كل التخصصات": "All specialties", "كل الأقسام": "All sections", "أضف تحليل": "Add test", "حاسبة": "Calculator", "مؤقتات": "Timers", "مثبت": "pinned", "ابحث: كرياتينين، سكر صائم، كروس ماتش": "Search: creatinine, fasting glucose, cross match", "ابحث بالعربي أو الإنجليزي: كرياتينين، سكر صائم، كروس ماتش، كومبس": "Search in Arabic or English: creatinine, fasting glucose, cross match, Coombs", "ناقص بيانات": "Missing data", "إضافاتك": "Your additions", "مفيش نتايج": "No results", "المثبتة فاضية": "No pinned tests", "مفيش حاجة بالاسم ده.<br>جرّب كلمة تانية أو شيل الفلتر.": "Nothing matches that name.<br>Try another word or clear the filter.", "مفيش حاجة ناقصة بيانات": "Nothing is missing data", "مفيش حاجة مثبتة": "Nothing is pinned", " بالاسم ده": " with that name", ".<br>دوس النجمة على أي كارت يضاف هنا.": ".<br>Tap the star on any card to add it here.", "من التحديثات": "from updates", "مضاف من عندك": "added by you", "مضاف من عندك ": "Your additions", "صفحة": "page", "طريقة العمل خطوة بخطوة": "Step-by-step procedure", "البيانات الخام زي ما هي في الجدول": "Raw data as stored in the table", "ملاحظاتي": "My notes", "محفوظة": "Saved", "مش قادر يحفظ": "Can't save", "اكتب من نشرة علبتك (بتتحفظ على الجهاز)": "Write from your kit leaflet (saved on this device)", "وضع الشغل": "Work mode", "شارك": "Share", "ثبّت التحليل": "Pin test", "مثبت ": "Pinned", "راجع النشرة": "Review the leaflet", "افتح النشرة": "Open the leaflet", "المدى المرجعي": "Reference range", "القيم المرجعية": "Reference values", "مسنود بمصدر": "Sourced", "مراجعة طبية": "Medical review", "حرج": "Critical", "حرج ": "Critical ", "منخفض": "low", "مرتفع": "high", "المدى للبالغين": "Adults", "مفيش قيمة منشورة لهذا التحليل — مفيش رقم مخترع.": "No published value for this test — no invented number.", "مفيش مدى مرجعي منشور — اللي متاح حدود قرار (تحت).": "No published reference range — only decision limits are available.", "الطريقة": "Method", "العينة": "Specimen", "الطول الموجي": "Wavelength", "الحرارة": "Temperature", "العينة : الريجنت": "Sample : reagent", "حجم العينة": "Sample volume", "حجم الريجنت": "Reagent volume", "التحضين": "Incubation", "الخطية": "Linearity", "التخزين": "Storage", "راجع نشرة العلبة اللي في إيدك قبل الشغل.": "Check the kit leaflet in your hand before running.", "راجع المرجع المكتوب تحت قبل الشغل — الأرقام دي من المرجع مش من نشرة كيت.": "Check the reference listed below before running — these numbers come from a reference, not a kit leaflet.", "قائمة تانية": "Other list", "الخطوات": "Steps", "ملاحظات": "Notes", "المصادر والتفاصيل": "Sources & details", "التفاصيل والمصادر": "Details & sources", "المصادر": "Sources", "المدى المرجعي (بالغين)": "Reference range (adults)", "حدود القرار": "Decision limits", "القيمة الحرجة": "Critical value", "المصادر مختلفة:": "Sources disagree:", "المصادر بتختلف في حدود الإنذار:": "Sources differ on alert limits:", "القيم دي منشورة في المصادر اللي فوق ومش بديل عن مدى معملك المعتمد؛ القيم الحرجة قرار المعمل (ISO 15189 / CLSI GP47).": "These values come from the sources above and are not a substitute for your lab's validated range; critical limits are a lab decision (ISO 15189 / CLSI GP47).", "رجال": "men", "نساء": "women", "أطفال": "children", "حديثو الولادة": "newborns", "المؤقتات": "Timers", "اسم المؤقت": "Timer name", "دقايق": "Minutes", "ثواني": "Seconds", "ابدأ مؤقت جديد": "Start a new timer", "مفيش مؤقتات شغالة. اعمل واحد من تحت.": "No running timers. Start one below.", "إغلاق ✕": "Close ✕", "مثال: تحضين الكيت": "e.g. kit incubation", "خلصت": "Done", "اللي قبله": "Previous", "الخطوة": "Step", "الحاسبة": "Calculator", "حسابات المعمل: تخفيف، تحويل وحدات، eGFR، وقيم مشتقة — كلها على الموبايل، مفيش نت.": "Lab calculations: dilution, unit conversion, eGFR and derived values — all on the phone, no internet.", "التخفيف": "Dilution", "تحويل الوحدات": "Unit conversion", "eGFR والتصفية": "eGFR & clearance", "قيم مشتقة": "Derived values", "تخفيف من تركيز لتركيز": "Dilution from concentration to concentration", "تخفيف بنسبة": "Ratio dilution", "النتيجة الحقيقية لعينة متخففة": "True result of a diluted sample", "تركيز الستوك C1": "Stock concentration C1", "التركيز المطلوب C2": "Target concentration C2", "الحجم النهائي V2": "Final volume V2", "وحدة الحجم": "Volume unit", "النسبة": "Ratio", "حجم نهائي (اختياري)": "Final volume (optional)", "حجم المخفف": "Volume of diluent", "النتيجة بعد التخفيف": "Result after dilution", "المصدر: قانون التخفيف C1V1 = C2V2 — أي كتاب تحليلية (Tietz / دليل المعمل).": "Source: dilution law C1V1 = C2V2 — any analytical text (Tietz / lab manual).", "المصدر: اصطلاح نسب التخفيف في نشرات الكيتات ودليل المعمل (WHO Manual of Basic Techniques).": "Source: dilution-ratio convention in kit leaflets and the lab manual (WHO Manual of Basic Techniques).", "مثال:": "Example:", "حجم الستوك": "Stock volume", "تركيز الستوك": "Stock concentration", "التركيز المطلوب": "Target concentration", "الحجم النهائي": "Final volume", "أجزاء": "parts", "جزء": "part", "جزء مذيب = ": "parts diluent = ", "معناها جزء ستوك + ": "means 1 part stock + ", "أضف تحليل ": "Add test", "تعديل تحليل": "Edit test", "اسم التحليل بالعربي *": "Test name in Arabic *", "اسم التحليل بالإنجليزي": "Test name in English", "البراند / الشركة": "Brand / company", "اسم الكيت زي ما هو على العلبة": "Kit name as printed on the box", "القسم": "Section", "البيانات دي بتتسجل عندك على الموبايل بس — الجدول الأصلي مش بيتغير.": "This data is saved on your phone only — the built-in table is not changed.", "اكتب كل خطوة في خانة. لو الخطوة فيها وقت (زي «حضّن 10 دقايق») هيطلع لوحده عدّاد في وضع الشغل.": "Write one step per field. If a step has a time (like \"incubate 10 minutes\") a countdown appears in work mode.", "+ زوّد خطوة": "+ Add a step", "حفظ": "Save", "إلغاء": "Cancel", "مثال: كرياتينين": "e.g. Creatinine", "مثال: agappe": "e.g. agappe", "تصدير": "Export", "استيراد": "Import", "نسخ": "Copy", "نزّل ملف": "Download file", "اختار ملف": "Choose file", "استورد النص": "Import text", "انسخ": "Copy", "عدد التحاليل اللي ضفتها: ": "Tests you added: ", "فيه كل إضافاتك. انسخه واحفظه في": "It holds all your additions. Copy it and keep it somewhere", "الصق الـ": "Paste the ", "أو على": "or on", "ده ملف": "This file", "بيتحدّث، والجديد بيتضاف.": "updates, and new ones are added.", "هنا، أو اختار ملف من الموبايل. اللي بنفس الـ": "here, or choose a file from the phone. Entries with the same ", "سحب العينات": "Sample collection", "الأنابيب بترتيب السحب": "Tubes in order of draw", "الصيام": "Fasting", "البيانات الأصلية": "Source data", "عن التطبيق": "About", "المظهر": "Appearance", "تحديث المحتوى": "Content update", "تحقق من التحديث": "Check for update", "حفظ الرابط": "Save link", "رجّع الحزمة اللي قبلها": "Restore previous pack", "رابط حزمة المحتوى (JSON)": "Content pack link (JSON)", "شكل حزمة المحتوى (للمطور)": "Content pack format (for the developer)", "الحالة:": "Status:", "الحالة: ": "Status: ", "اختار شكل التطبيق. الاختيار بيتحفظ على الجهاز.": "Choose how the app looks. The choice is saved on this device.", "تلقائي": "Auto", "فاتح": "Light", "داكن": "Dark", "اللغة": "Language", "العربية": "Arabic", "تسجيل الخروج": "Log out", "تسجيل الدخول": "Log in", "اسم المستخدم": "Username", "كلمة السر": "Password", "ادخل اسم المستخدم وكلمة السر": "Enter your username and password", "دخول ←": "Log in ←", "تواصل معنا": "Contact me", "بياناتك محفوظة على جهازك": "Your data stays on your device", "ابدأ الآن ←": "Start now ←", "أهلاً بيك في": "Welcome to", "دليلك العملي في المعمل، خطوة بخطوة": "Your practical lab guide, step by step", "الدعم الفني والمالك للبرنامج": "Technical support and app owner", "إظهار كلمة السر": "Show password", "اسم المستخدم أو كلمة السر غلط (": "Wrong username or password (", "اكتب اسم المستخدم وكلمة السر الأول.": "Enter your username and password first.", "محاولات كتير غلط. استنى 20 ثانية وجرب تاني.": "Too many wrong attempts. Wait 20 seconds and try again.", "اتثبت في «شغلي دلوقتي»": "Pinned to \"My work now\"", "اتشال من المثبتة": "Removed from pinned", "اتحفظ": "Saved", "اختار النص وانسخه بنفسك": "Select the text and copy it yourself", "اتنسخ": "Copied", "فيه تغييرات مش متحفظة. تسيبها وتخرج؟": "You have unsaved changes. Leave and discard them?", "تسيب التعديلات وتخرج؟": "Discard the changes and leave?", "مش قادر أحفظ على الموبايل — يمكن مساحة التخزين مليانة.": "Can't save on the phone — storage may be full.", "اكتب اسم التحليل بالعربي على الأقل.": "Write at least the test name in Arabic.", "مش قادر أقرا البيانات.": "Can't read that data.", "الرابط لازم يبدأ بـ http:// أو https://": "The link must start with http:// or https://", "النص ده مش JSON صالح.": "This text is not valid JSON.", "مفيش لستة تحاليل في النص ده.": "No list of tests in this text.", "أقصى ٤ مؤقتات في نفس الوقت": "Four timers at a time at most", "اكتب وقت أكبر من صفر": "Enter a time greater than zero", "اتضاف مؤقت: ": "Timer added: ", "مؤقت ": "Timer ", "خلص وقت: ": "Time is up: ", "مفيش رابط محتوى متسجل — التطبيق شغال على المحتوى المدمج.": "No content link saved — the app runs on the built-in content.", "مفيش نت.": "No connection.", "مفيش نت": "No connection", "الرابط فاضي — التطبيق شغال على المحتوى المدمج.": "The link is empty — the app runs on the built-in content.", "اتحفظ الرابط. اضغط «تحقق من التحديث».": "Link saved. Tap \"Check for update\".", "الرابط اتشال — التطبيق رجع للمحتوى المدمج.": "Link removed — the app is back on the built-in content.", "مش قادر أطبّق الحزمة — المحتوى زي ما هو.": "Can't apply the pack — content is unchanged.", "مش قادر أطبّق الحزمة السابقة — المحتوى زي ما هو.": "Can't apply the previous pack — content is unchanged.", "مش قادر أحفظ.": "Can't save.", "رجعت للمحتوى المدمج": "Back on the built-in content", "رجعت للمحتوى المدمج ": "Back on the built-in content ", "رجعت لحزمة ": "Back on pack ", "المحتوى المدمج ": "Built-in content ", "حزمة ": "Pack ", "حزمة محتوى ": "Content pack ", "المدمج ": "built-in ", "من تطبيق خطوة ": "From Khotwa ", "كيت": "kits", "تحليل": "tests", "قيمة مرجعية": "reference values", "ناقص طول موجي": "missing wavelength", "مصدر مش من الشركة": "source not from the manufacturer", "خطوة": "step", "خطوات": "steps", "موضوع": "topic", "مواضيع": "topics", "نتيجة": "results", "من": "of", "كيت واحد": "1 kit", "كيتين": "2 kits", "خطوة واحدة": "1 step", "خطوتين": "2 steps", "موضوع واحد": "1 topic", "موضوعين": "2 topics", "من غير خطوات": "no steps", "جداول مقارنة": "comparison tables", "المدى": "Range", "المدى:": "Range:", "بس الناقص بيانات": "only missing data", "مفيش صفوف ناقصة هنا.": "No rows with missing data here.", "الكيت ده لسه من غير بيانات في الجدول (لا عينة ولا أحجام ولا تحضين ولا طول موجي) — راجع نشرة العلبة اللي في إيدك.": "This kit has no data in the table yet (no specimen, volumes, incubation or wavelength) — check the kit leaflet in your hand.", "نشرة من موقع الشركة": "from the manufacturer's site", "نسخة من النشرة من موقع تاني": "leaflet copy from another site", "منتج عند موزّع من غير نشرة": "distributor listing, no leaflet", "ناقص طريقة وطول موجي": "missing method and wavelength", "حدود قرار/إنذار بس": "decision/alert limits only", "المبدأ": "Principle", "مثال: 100": "e.g. 100", "مثال: 5": "e.g. 5", "مثال: 20": "e.g. 20", "اكتب الخطوة هنا": "Write the step here", "فوق": "Up", "تحت": "Down", "امسح": "Delete", "، أو نزّله كملف.": ", or download it as a file.", "قسم": "Section", "الفئة": "Group", "البند": "Item", "القيمة": "Value", "بتدي": "gives", "نشرة": "leaflet", "خطوة ": "step ", "المحتوى": "Content", "الإصدار": "Version", "العمل أوفلاين": "Offline", "شغال": "On", "مفيش": "none", "المدمج": "built-in", "لغة التطبيق": "App language", "واجهة التطبيق كلها.": "The whole interface.", "إصدار المحتوى": "Content version", "حزمة المحتوى": "Content pack", "بتتطبق فوق المحتوى المدمج ومش بتمسح حاجة.": "Applies over the built-in content and deletes nothing.", "بياناتك": "Your data", "المظهر واللغة، تحديث المحتوى، وبياناتك.": "Appearance and language, content updates, and your data.", "تلقائي بيتبع إعدادات النظام.": "Auto follows your system setting.", "التحاليل اللي ضفتها بنفسك.": "Tests you added yourself.", "التحاليل اللي في «شغلي دلوقتي».": "Tests shown in My work now.", "بترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.": "Returns to the login screen; your data stays on this device.", "تسجيل الخروج؟ هترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.": "Log out? You go back to the login screen; your data stays on this device.", "خطوات التحاليل والملاحظات العلمية بتفضل بالعربي — دي نصوص بروتوكول، مش واجهة.": "Test steps and scientific notes stay in Arabic — they are protocol text, not interface.", "الرابط فاضي — التطبيق شغال على المحتوى المدمج، ومفيش أي نت.": "The link is empty — the app runs on the built-in content, no network needed.", "مفيش أي طلب نت غير لما تضغط «تحقق من التحديث».": "No network request unless you tap Check for update.", "مصدر القيم": "Value sources", "القيمة دي عليها مراجعة طبية — اقرا السبب تحت.": "This value is under medical review — read the reason below.", "تفريعة": "Split", "الخطوات:": "Steps:", "المصدر: ": "Source: ", "البراند: ": "Brand: ", "القسم: ": "Section: ", "الكيت: ": "Kit: ", "ملاحظات:": "Notes:", "صفحة ": "page ", "خطوة — ": "Khotwa — ", "أورام": "Tumors", "1 : N = جزء ستوك + (N − 1) جزء مذيب": "1 : N = 1 part stock + (N − 1) parts diluent", "English": "English", "قواعد Westgard — متابعة الكنترول اليومي": "Westgard rules — daily QC follow-up"};
 const EN_CAT = {"وظائف الكلى": "Kidney function", "وظائف الكبد": "Liver function", "دهون وقلب": "Lipids & cardiac", "سكر": "Glucose", "فيتامينات ومعادن": "Vitamins & minerals", "إنزيمات القلب": "Cardiac enzymes", "سيولة ودم": "Coagulation & blood", "التهابات وروماتيزم": "Inflammation & rheumatology", "أمراض معدية": "Infectious diseases", "مناعة": "Immunology", "أورام (Tumor Markers)": "Tumor markers", "بنك الدم": "Blood bank", "هيماتولوجي": "Haematology", "يوريناليسيس": "Urinalysis", "سيولة": "Coagulation", "ضبط الجودة": "Quality control", "مضاف من عندك": "Your additions"};
 const EN_BR = {"spectrum": "Spectrum", "vitro": "Vitro", "biomed": "Biomed", "spinreact": "Spinreact", "agappe": "Agappe", "bioscien": "Bioscien", "ultracare": "Ultra Care"};
 const EN_DATA = {};
@@ -11260,7 +11260,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.20.0";
+const APP_VER = "1.21.4";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -17606,7 +17606,7 @@ if (pkUrl()) pkCheck();
 const KEY='khatwa:session',HASH="3613f1d3974d16e3ff2518180101856908347a4632cced8f38bc4a43a5ab9f5f";
 function show(){
  const d=document.createElement('div');d.id='lg';
- d.innerHTML='<div class="w"><div class="ic">'+MARK+'</div><h1>خطوة</h1><p>دليلك العملي في المعمل</p><form novalidate><h2>تسجيل الدخول</h2><p>ادخل اسم المستخدم وكلمة السر</p><label for="lu">اسم المستخدم</label><input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="username"><label for="lp">كلمة السر</label><div class="pw"><input id="lp" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="eye" aria-label="إظهار كلمة السر">👁️</button></div><div class="er" role="alert" hidden></div><button class="go">دخول ←</button></form><button type="button" class="ctb">'+ic('phone')+' تواصل معايا</button><p style="margin-top:14px">'+ic('shield')+' بياناتك محفوظة على جهازك</p></div>';
+ d.innerHTML='<div class="w"><div class="ic">'+MARK+'</div><h1>خطوة</h1><p>دليلك العملي في المعمل</p><form novalidate><h2>تسجيل الدخول</h2><p>ادخل اسم المستخدم وكلمة السر</p><label for="lu">اسم المستخدم</label><input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="username"><label for="lp">كلمة السر</label><div class="pw"><input id="lp" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="eye" aria-label="إظهار كلمة السر">👁️</button></div><div class="er" role="alert" hidden></div><button class="go">دخول ←</button></form><button type="button" class="ctb">'+ic('phone')+' تواصل معنا</button><p style="margin-top:14px">'+ic('shield')+' بياناتك محفوظة على جهازك</p></div>';
  document.body.appendChild(d);document.querySelector('main').inert=true;
  const u=d.querySelector('#lu'),p=d.querySelector('#lp'),er=d.querySelector('.er');let tries=0;
  d.querySelector('.eye').onclick=()=>p.type=p.type==='password'?'text':'password';
@@ -17622,7 +17622,7 @@ function show(){
 }
 function welcome(){
  const w=document.createElement('div');w.id='wl';
- w.innerHTML='<div class="mid"><div class="wmark">'+MARK+'</div><div class="kicker">أهلاً بيك في</div><h1>خطوة</h1><div class="tag">دليلك العملي في المعمل، خطوة بخطوة</div><button>ابدأ الآن ←</button><button type="button" class="ctb">'+ic('phone')+' تواصل معايا</button></div><footer>POWERED BY<b>Dr.Muhammad Rajab</b>Medical Laboratory Specialist</footer>';
+ w.innerHTML='<div class="mid"><div class="wmark">'+MARK+'</div><div class="kicker">أهلاً بيك في</div><h1>خطوة</h1><div class="tag">دليلك العملي في المعمل، خطوة بخطوة</div><button>ابدأ الآن ←</button><button type="button" class="ctb">'+ic('phone')+' تواصل معنا</button></div><footer>POWERED BY<b>Dr.Muhammad Rajab</b>Medical Laboratory Specialist</footer>';
  w.querySelector('button').onclick=()=>{const iv=document.getElementById('in');if(iv)iv.remove();w.remove();show()};
  document.body.appendChild(w);document.querySelector('main').inert=true;
  const words=(t,at)=>t.split(' ').map((x,i)=>'<span style="animation-delay:'+(at+i*.2)+'s">'+x+'</span>').join(' ');
@@ -17752,7 +17752,6 @@ background:radial-gradient(420px 300px at 80% 10%,rgba(25,181,200,.35),transpare
 #setbtn{display:none}
 .addwrap #addbtn{width:auto;min-height:40px;padding:8px 16px;box-shadow:none;background:transparent;color:inherit;border:1px dashed currentColor}
 </style>
-</body></html>
 
 <style id="v117">
 .ssprog{position:sticky;top:calc(57px + env(safe-area-inset-top,0px));z-index:8;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-2);padding:10px 12px;margin:0 0 10px}
@@ -17861,3 +17860,2102 @@ button.ssrn{width:36px;height:36px;border-radius:50%;border:2px solid var(--line
 #app button.row.c-blood{background-image:url("data:image/jpeg;base64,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")}
 #app button.row.c-urine{background-image:url("data:image/jpeg;base64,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")}
 </style>
+
+
+<style>
+/* 1.20.1: مساحة أكبر للمحتوى */
+#app .dhead[data-sp]::before{display:none!important}
+#app button.row .pills{display:none!important}
+#app button.row[class*="c-"]{background-image:none!important;padding-right:14px!important;min-height:0!important}
+</style>
+<script>
+/* 1.20.2: اختيار الشركة ثم الكيت */
+(function(){
+  var app=document.getElementById("app"), memo={};
+  function run(){
+    var cards=[].slice.call(app.querySelectorAll("section.card.proto"));
+    if(cards.length<2||app.querySelector(".kpick"))return;
+    var txt=function(c,q){var e=c.querySelector(q);return e?e.textContent.trim():"";};
+    var test=txt(cards[0],".pt-nm");
+    if(cards.some(function(c){return txt(c,".pt-nm")!==test;}))return;
+    var box=document.createElement("div");box.className="kpick";
+    cards[0].parentNode.insertBefore(box,cards[0]);
+    var sel=memo[test]||{};
+    function row(title,items,on,pick){
+      var h=document.createElement("p");h.textContent=title;box.appendChild(h);
+      var d=document.createElement("div");box.appendChild(d);
+      items.forEach(function(it){
+        var b=document.createElement("button");b.type="button";b.textContent=it[1];
+        b.setAttribute("aria-pressed",it[0]===on);b.onclick=function(){pick(it[0]);};d.appendChild(b);
+      });
+    }
+    function draw(){
+      memo[test]=sel;box.textContent="";
+      var brands=[];cards.forEach(function(c){var b=txt(c,".pt-kit b");if(brands.indexOf(b)<0)brands.push(b);});
+      row("اختار الشركة",brands.map(function(b){return [b,b];}),sel.b,function(b){sel={b:b};draw();});
+      var mine=[];cards.forEach(function(c,i){if(txt(c,".pt-kit b")===sel.b)mine.push(i);});
+      if(mine.length===1)sel.k=mine[0];
+      if(mine.length>1)row("اختار الكيت",mine.map(function(i,n){return [i,txt(cards[i],".pt-kit span")||"كيت "+(n+1)];}),sel.k,function(k){sel.k=k;draw();});
+      cards.forEach(function(c,i){c.classList.toggle("khide",i!==sel.k);});
+    }
+    draw();
+  }
+  new MutationObserver(run).observe(app,{childList:true,subtree:true});run();
+})();
+</script>
+<style>
+#app .khide{display:none!important}
+.kpick p{margin:10px 0 6px;font-weight:700;color:var(--ink)}
+.kpick div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.kpick button{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit}
+.kpick button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--onbrand);font-weight:700}
+</style>
+<style>
+.khp-cmp{table-layout:fixed}.khp-cmp th,.khp-cmp td{overflow-wrap:anywhere;padding:8px 6px}.khp-cmp td.lbl{width:auto;white-space:normal}.khp-cmp th:first-child{width:104px}
+</style>
+
+
+<style>
+/* 1.21.2: دخول ناعم لمحتوى صفحة الدخول (الخلفية ثابتة) */
+#lg .w{animation:lgin .28s ease-out both}
+@keyframes lgin{from{opacity:0}to{opacity:1}}
+</style>
+
+<style>
+/* 1.21.3: شكل تواصل معنا */
+#ct>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;justify-items:center}
+#ct>div>*{grid-column:1/-1;margin:0}
+#ct .av{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin-top:6px;color:#fff;font:800 22px var(--ff-d);background:linear-gradient(135deg,#2f6fed,#19b5c8)}
+#ct b{font-size:18px}
+#ct small{font-size:13px}
+#ct a,#ct button{margin:0;min-height:50px;text-decoration:none;font-weight:700}
+#ct a{grid-column:auto;margin-top:10px}
+#ct a.wa{background:#137a40;color:#fff}
+#ct a svg{width:20px;height:20px;flex:0 0 20px}
+</style>
+
+
+<!-- KHOTWA_PRO_START -->
+<style id="khotwa-pro-css">
+/* ================= خطوة برو 1.21.0 — Unified Design Tokens ================= */
+.khp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.khp-tile{
+  display:flex;align-items:center;gap:11px;padding:13px 12px;border-radius:var(--r-md);
+  background:var(--surface);border:var(--hair);box-shadow:var(--sh-1);color:var(--ink);
+  text-align:right;cursor:pointer;transition:transform .12s ease,border-color .15s ease,box-shadow .15s ease;
+  font-family:var(--ff-b);width:100%;min-height:66px;position:relative;overflow:hidden
+}
+html[dir="ltr"] .khp-tile{text-align:left}
+.khp-tile:active{transform:scale(.98)}
+.khp-tile:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.khp-tile-ic{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--brandt);color:var(--brand)
+}
+.khp-tile-ic svg{width:20px;height:20px}
+.khp-tile-ic.ac{background:var(--acct);color:var(--accent)}
+.khp-tile-ic.ok{background:var(--okbg);color:var(--ok)}
+.khp-tile-ic.hi{background:var(--highbg);color:var(--high)}
+.khp-tile-ic.wn{background:var(--warnbg);color:var(--warn)}
+.khp-tile-tx{min-width:0;flex:1}
+.khp-tile-tx b{display:block;font-size:14px;font-weight:800;line-height:1.25;color:var(--ink)}
+.khp-tile-tx small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.khp-badge{
+  position:absolute;top:7px;left:7px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;
+  background:var(--high);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;font-family:var(--ff-n)
+}
+html[dir="ltr"] .khp-badge{left:auto;right:7px}
+.khp-badge.wn{background:var(--warn)}
+.khp-badge.ok{background:var(--ok)}
+
+.khp-wrap{padding:12px 14px 96px;max-width:760px;margin:0 auto}
+.khp-card{
+  background:var(--surface);border:var(--hair);border-radius:var(--r-md);
+  box-shadow:var(--sh-1);padding:14px;margin-bottom:12px
+}
+.khp-card h3{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
+.khp-card h3 svg{width:18px;height:18px;color:var(--brand)}
+.khp-sub{font-size:12.5px;color:var(--mut);margin:0 0 12px;line-height:1.55}
+.khp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.khp-row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.khp-row.c1{grid-template-columns:1fr}
+.khp-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.khp-field label{font-size:12px;font-weight:700;color:var(--soft)}
+.khp-field input,.khp-field select,.khp-field textarea{
+  width:100%;padding:10px 11px;border-radius:var(--r-xs);border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);font-family:var(--ff-b);font-size:14px;box-sizing:border-box
+}
+.khp-field input:focus,.khp-field select:focus,.khp-field textarea:focus{
+  outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brandt2)
+}
+.khp-field textarea{min-height:66px;resize:vertical}
+
+.khp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.khp-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 14px;border-radius:var(--r-xs);border:var(--hair);background:var(--surface2);
+  color:var(--ink);font-family:var(--ff-b);font-size:13px;font-weight:700;cursor:pointer
+}
+.khp-btn svg{width:16px;height:16px}
+.khp-btn.pri{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.khp-btn.dan{background:var(--highbg);color:var(--high);border-color:rgba(176,42,30,.28)}
+.khp-btn.acc{background:var(--acct);color:var(--accent);border-color:rgba(192,138,46,.32)}
+.khp-btn.sm{padding:6px 10px;font-size:12px}
+.khp-btn:disabled{opacity:.48;cursor:not-allowed}
+
+.khp-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.khp-tabs::-webkit-scrollbar{display:none}
+.khp-tab{
+  flex:0 0 auto;padding:8px 13px;border-radius:var(--r-pill);border:var(--hair);
+  background:var(--surface);color:var(--soft);font-family:var(--ff-b);font-size:12.5px;font-weight:700;cursor:pointer
+}
+.khp-tab[aria-pressed="true"]{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+
+.khp-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;
+  font-size:11.5px;font-weight:800;white-space:nowrap
+}
+.khp-pill.ok{background:var(--okbg);color:var(--ok)}
+.khp-pill.wn{background:var(--warnbg);color:var(--warn)}
+.khp-pill.hi{background:var(--highbg);color:var(--high)}
+.khp-pill.nt{background:var(--brandt);color:var(--brand)}
+
+.khp-statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.khp-stat{background:var(--surface2);border:var(--hair);border-radius:var(--r-sm);padding:8px;text-align:center}
+.khp-stat b{display:block;font-size:16px;font-family:var(--ff-n);color:var(--ink)}
+.khp-stat small{display:block;font-size:11px;color:var(--mut)}
+
+.khp-result{
+  margin-top:12px;padding:12px;border-radius:var(--r-sm);
+  background:var(--brandt);border:1px solid var(--brand);color:var(--ink)
+}
+.khp-result.wn{background:var(--warnbg);border-color:var(--warn)}
+.khp-result.hi{background:var(--highbg);border-color:var(--high)}
+.khp-result.ok{background:var(--okbg);border-color:var(--ok)}
+.khp-result-big{font-size:24px;font-weight:800;font-family:var(--ff-n);color:var(--ink);direction:ltr;display:inline-block}
+.khp-result p{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}
+
+.khp-list{display:flex;flex-direction:column;gap:8px}
+.khp-item{
+  background:var(--surface);border:var(--hair);border-radius:var(--r-sm);padding:12px;
+  display:flex;flex-direction:column;gap:6px
+}
+.khp-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.khp-item-title{font-weight:800;font-size:14px;color:var(--ink)}
+.khp-item-meta{font-size:12px;color:var(--mut);line-height:1.5}
+
+.khp-empty{
+  text-align:center;padding:28px 16px;color:var(--mut);font-size:13.5px;line-height:1.6;
+  background:var(--surface2);border:1px dashed var(--line2);border-radius:var(--r-md)
+}
+
+/* Levey-Jennings SVG chart */
+.khp-lj-wrap{background:var(--surface2);border:var(--hair);border-radius:var(--r-sm);padding:8px;overflow-x:auto}
+.khp-lj-wrap svg{display:block;width:100%;height:auto;min-width:300px}
+
+/* Comparison Table */
+.khp-cmp-wrap{overflow-x:auto;border:var(--hair);border-radius:var(--r-sm)}
+.khp-cmp{width:100%;border-collapse:collapse;font-size:12.5px}
+.khp-cmp th,.khp-cmp td{padding:9px 10px;border-bottom:var(--hair);text-align:right;vertical-align:top}
+html[dir="ltr"] .khp-cmp th,html[dir="ltr"] .khp-cmp td{text-align:left}
+.khp-cmp th{background:var(--surface2);font-weight:800;color:var(--ink);position:sticky;top:0}
+.khp-cmp tr.diff td{background:var(--warnbg)}
+.khp-cmp tr.diff td.lbl{font-weight:800;color:var(--warn)}
+.khp-cmp td.lbl{font-weight:700;color:var(--soft);white-space:nowrap;width:110px}
+
+/* Troubleshooting */
+.khp-tree-step{border-right:3px solid var(--brand);padding:8px 12px;margin:8px 0;background:var(--surface2);border-radius:0 var(--r-xs) var(--r-xs) 0}
+html[dir="ltr"] .khp-tree-step{border-right:none;border-left:3px solid var(--brand);border-radius:var(--r-xs) 0 0 var(--r-xs)}
+.khp-tree-step b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.khp-tree-step p{margin:0;font-size:12.5px;color:var(--soft);line-height:1.55}
+
+/* Tube Dilution Visual */
+.khp-tubes-viz{display:flex;justify-content:center;padding:12px 0;background:var(--surface2);border-radius:var(--r-sm);margin-top:10px}
+
+/* Lab Logo Preview */
+.khp-logo-prev{
+  width:72px;height:72px;border-radius:14px;border:var(--hair);background:var(--surface2);
+  display:grid;place-items:center;overflow:hidden;flex:0 0 auto
+}
+.khp-logo-prev img{width:100%;height:100%;object-fit:contain}
+
+/* Hands-Free Glove Mode Overlay */
+.khp-glove{
+  position:fixed;inset:0;z-index:9999;background:var(--hero1);color:var(--heroink);
+  display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));
+  gap:14px;overflow-y:auto
+}
+.khp-glove-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.khp-glove-step{font-size:14px;color:var(--heromut);font-weight:700}
+.khp-glove-txt{
+  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  font-size:clamp(20px,5.5vw,28px);font-weight:700;line-height:1.55;padding:12px;
+  background:rgba(255,255,255,.06);border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.12)
+}
+.khp-glove-timer{font-size:48px;font-weight:800;font-family:var(--ff-n);letter-spacing:1px;color:#F6D28B;margin-top:12px;direction:ltr}
+.khp-glove-bar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.khp-gbtn{
+  min-height:74px;border-radius:var(--r-md);border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.1);color:#fff;font-family:var(--ff-b);font-size:18px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer
+}
+.khp-gbtn:active{transform:scale(.97);background:rgba(255,255,255,.2)}
+.khp-gbtn.pri{background:#0E8A74;border-color:#1CB094}
+.khp-gbtn.acc{background:#C08A2E;border-color:#E0AE56;color:#0B1F1B}
+.khp-gbtn.full{grid-column:1 / -1;min-height:64px}
+.khp-gbtn.voice.on{background:#B02A1E;border-color:#FF7B6B;animation:khpPulse 1.3s infinite}
+@keyframes khpPulse{0%,100%{opacity:1}50%{opacity:.78}}
+
+.khp-note{font-size:11.5px;color:var(--mut);line-height:1.55;margin-top:6px}
+.khp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media(max-width:420px){
+  .khp-statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .khp-row.c3{grid-template-columns:1fr 1fr}
+}
+/* ================= نهاية خطوة برو CSS ================= */
+
+</style>
+<script id="khotwa-pro-js">
+/* --- db.js --- */
+/* ================= خطوة برو — IndexedDB Storage Engine ================= */
+const KhotwaDB = (function () {
+  const DB_NAME = "khotwa_pro_v1";
+  const DB_VER = 1;
+  const STORES = ["archive", "qc_defs", "qc_runs", "lots", "photos", "meta"];
+  const LS_PREFIX = "khotwa.pro.fb.";
+  let dbPromise = null;
+  let useFallback = false;
+
+  function open() {
+    if (useFallback) return Promise.resolve(null);
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve) => {
+      if (typeof indexedDB === "undefined") {
+        useFallback = true;
+        return resolve(null);
+      }
+      try {
+        const req = indexedDB.open(DB_NAME, DB_VER);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          STORES.forEach((name) => {
+            if (!db.objectStoreNames.contains(name)) {
+              db.createObjectStore(name, { keyPath: "id" });
+            }
+          });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => { useFallback = true; resolve(null); };
+        req.onblocked = () => { useFallback = true; resolve(null); };
+      } catch (e) {
+        useFallback = true;
+        resolve(null);
+      }
+    });
+    return dbPromise;
+  }
+
+  function fbRead(store) {
+    try {
+      return JSON.parse(localStorage.getItem(LS_PREFIX + store) || "[]");
+    } catch (e) { return []; }
+  }
+  function fbWrite(store, arr) {
+    try {
+      localStorage.setItem(LS_PREFIX + store, JSON.stringify(arr));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function getAll(store) {
+    const db = await open();
+    if (!db) return fbRead(store);
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(store, "readonly");
+        const req = tx.objectStore(store).getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve(fbRead(store));
+      } catch (e) { resolve(fbRead(store)); }
+    });
+  }
+
+  async function get(store, id) {
+    const db = await open();
+    if (!db) return fbRead(store).find((x) => x.id === id) || null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(store, "readonly");
+        const req = tx.objectStore(store).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  async function put(store, item) {
+    if (!item || item.id == null) return false;
+    const db = await open();
+    if (!db) {
+      const arr = fbRead(store).filter((x) => x.id !== item.id);
+      arr.push(item);
+      return fbWrite(store, arr);
+    }
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).put(item);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  async function del(store, id) {
+    const db = await open();
+    if (!db) return fbWrite(store, fbRead(store).filter((x) => x.id !== id));
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  async function clear(store) {
+    const db = await open();
+    if (!db) return fbWrite(store, []);
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).clear();
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  async function stats() {
+    const out = { engine: (await open()) ? "IndexedDB" : "localStorage (fallback)", counts: {}, estimateBytes: 0 };
+    for (const s of STORES) {
+      const rows = await getAll(s);
+      out.counts[s] = rows.length;
+      try { out.estimateBytes += JSON.stringify(rows).length; } catch (e) {}
+    }
+    return out;
+  }
+
+  /* ترحيل آمن للصور من localStorage إلى IndexedDB لفتح سقف التخزين */
+  async function migratePhotos() {
+    try {
+      const raw = localStorage.getItem("khotwa.photos.v1");
+      if (!raw) return 0;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.items) return 0;
+      const keys = Object.keys(parsed.items);
+      let n = 0;
+      for (const id of keys) {
+        const item = parsed.items[id];
+        if (item && item.d) {
+          const exists = await get("photos", id);
+          if (!exists) {
+            await put("photos", { id, d: item.d, ts: item.ts || Date.now(), sz: item.d.length });
+            n++;
+          }
+        }
+      }
+      return n;
+    } catch (e) { return 0; }
+  }
+
+  return { STORES, open, getAll, get, put, del, clear, stats, migratePhotos };
+})();
+
+
+/* --- en_pack.js --- */
+/* ================= خطوة برو — English Dictionary Pack ================= */
+(function () {
+  if (typeof EN === "object" && EN) {
+    Object.assign(EN, {
+      "خطوة برو — أدوات المعمل": "Khotwa Pro — Lab Tools",
+      "ضبط الجودة (QC)": "Quality Control (QC)",
+      "مخطط Levey-Jennings": "Levey-Jennings Chart",
+      "أرشيف الجلسات": "Session Archive",
+      "متابعة الكيتات والصلاحية": "Kit Lot & Expiry",
+      "مقارنة البراندات": "Compare Brands",
+      "الحاسبات المتقدمة": "Pro Calculators",
+      "حل المشاكل": "Troubleshooting",
+      "بروفايل المعمل": "Lab Profile",
+      "نسخ احتياطي شامل": "Full Backup",
+      "وضع الجلافز": "Glove Mode",
+      "التالي": "Next",
+      "السابق": "Previous",
+      "اقرأ الخطوة": "Read step",
+      "أوامر صوتية": "Voice commands",
+      "ابدأ المؤقت": "Start timer",
+      "أوقف المؤقت": "Pause timer",
+      "منتهي الصلاحية": "Expired",
+      "قريب الانتهاء": "Expiring soon",
+      "سليم": "Valid",
+      "معايرة مستحقة": "Calibration due",
+      "حفظ": "Save",
+      "حذف": "Delete",
+      "تصدير CSV": "Export CSV",
+      "تصدير PDF": "Export PDF",
+      "تصدير نسخة احتياطية": "Export Backup",
+      "استيراد نسخة احتياطية": "Import Backup",
+      "إضافة كنترول": "Add Control",
+      "إضافة قراءة": "Add Reading",
+      "إضافة كيت": "Add Kit",
+      "قواعد Westgard": "Westgard Rules",
+      "تحذير": "Warning",
+      "رفض": "Reject",
+      "مقبول": "Accepted",
+      "مقارنة": "Compare",
+      "الفروقات فقط": "Differences only",
+      "التخزين (IndexedDB)": "Storage (IndexedDB)",
+      "مساحة مفتوحة للأرشيف والـ QC": "Expanded storage for archive & QC"
+    });
+  }
+})();
+
+
+/* --- calc_pro.js --- */
+/* ================= خطوة برو — Clinical Calculators & Dilution Planner ================= */
+const KhotwaCalcPro = (function () {
+  /* كل المعادلات هنا مراجع إكلينيكية قياسية وحساباتها دقيقة ومفحوصة */
+  function round(v, d) {
+    const p = Math.pow(10, d == null ? 2 : d);
+    return Math.round(v * p) / p;
+  }
+
+  /* 1) Corrected Calcium (Payne): Ca(mg/dL) + 0.8 * (4.0 - Albumin(g/dL)) */
+  function correctedCalcium(ca, albumin, unit) {
+    if (!(ca > 0) || !(albumin >= 0)) return null;
+    if (unit === "si") {
+      // mmol/L & g/L: Ca + 0.02 * (40 - Alb)
+      const val = ca + 0.02 * (40 - albumin);
+      return { value: round(val, 2), unit: "mmol/L", status: val < 2.15 ? "low" : val > 2.55 ? "high" : "ok" };
+    }
+    const val = ca + 0.8 * (4.0 - albumin);
+    return { value: round(val, 2), unit: "mg/dL", status: val < 8.5 ? "low" : val > 10.5 ? "high" : "ok" };
+  }
+
+  /* 2) HOMA-IR */
+  function homaIR(glucose, insulin, unit) {
+    if (!(glucose > 0) || !(insulin > 0)) return null;
+    const val = unit === "si" ? (glucose * insulin) / 22.5 : (glucose * insulin) / 405;
+    let level = "ok";
+    if (val >= 2.9) level = "high";
+    else if (val >= 1.9) level = "warn";
+    return { value: round(val, 2), level };
+  }
+
+  /* 3) Serum Osmolality (calculated) & Osmolal Gap */
+  function osmolality(na, glucoseMg, bunMg, measured, ethanolMg) {
+    if (!(na > 0) || glucoseMg == null || bunMg == null) return null;
+    let calc = 2 * na + glucoseMg / 18 + bunMg / 2.8;
+    if (ethanolMg > 0) calc += ethanolMg / 4.6;
+    const gap = measured > 0 ? measured - calc : null;
+    return {
+      calc: round(calc, 1),
+      gap: gap == null ? null : round(gap, 1),
+      status: gap != null && gap > 10 ? "high" : calc < 275 || calc > 295 ? "warn" : "ok"
+    };
+  }
+
+  /* 4) De Ritis Ratio (AST / ALT) */
+  function deRitis(ast, alt) {
+    if (!(ast > 0) || !(alt > 0)) return null;
+    const ratio = ast / alt;
+    let note = "ok";
+    if (ratio >= 2.0) note = "alc";
+    else if (ratio > 1.0) note = "elevated";
+    return { value: round(ratio, 2), note };
+  }
+
+  /* 5) BUN / Creatinine Ratio (mg/dL) */
+  function bunCrRatio(bun, cr) {
+    if (!(bun > 0) || !(cr > 0)) return null;
+    const ratio = bun / cr;
+    let cat = "normal";
+    if (ratio > 20) cat = "high";
+    else if (ratio < 10) cat = "low";
+    return { value: round(ratio, 1), cat };
+  }
+
+  /* 6) Globulin & A/G Ratio */
+  function agRatio(totalProtein, albumin) {
+    if (!(totalProtein > 0) || !(albumin >= 0) || albumin > totalProtein) return null;
+    const glob = totalProtein - albumin;
+    const ratio = glob > 0 ? albumin / glob : null;
+    return {
+      globulin: round(glob, 2),
+      ratio: ratio == null ? null : round(ratio, 2),
+      status: ratio == null ? "warn" : ratio < 1.1 || ratio > 2.5 ? "warn" : "ok"
+    };
+  }
+
+  /* 7) Indirect Bilirubin */
+  function indirectBili(total, direct) {
+    if (!(total >= 0) || !(direct >= 0) || direct > total) return null;
+    return { indirect: round(total - direct, 2) };
+  }
+
+  /* 8) eGFR CKD-EPI 2021 (Race-Free) */
+  function egfr2021(crMg, age, sex) {
+    if (!(crMg > 0) || !(age > 0)) return null;
+    const isF = sex === "f";
+    const kappa = isF ? 0.7 : 0.9;
+    const alpha = isF ? -0.241 : -0.302;
+    const mult = isF ? 1.012 : 1.0;
+    const r = crMg / kappa;
+    const val = 142 * Math.pow(Math.min(r, 1), alpha) * Math.pow(Math.max(r, 1), -1.200) * Math.pow(0.9938, age) * mult;
+    let stage = "G1";
+    if (val < 15) stage = "G5";
+    else if (val < 30) stage = "G4";
+    else if (val < 45) stage = "G3b";
+    else if (val < 60) stage = "G3a";
+    else if (val < 90) stage = "G2";
+    return { value: round(val, 1), stage };
+  }
+
+  /* 9) Linearity Overflow & Serial Dilution Planner */
+  function planDilution(reading, linearity, totalVolUl) {
+    if (!(reading > 0) || !(linearity > 0)) return null;
+    const tv = totalVolUl > 0 ? totalVolUl : 200;
+    if (reading <= linearity) {
+      return { needed: false, factor: 1, sampleUl: tv, diluentUl: 0, target: round(reading, 2) };
+    }
+    const rawRatio = reading / (linearity * 0.7); // نهدف للقراءة في منتصف المدى الخطي الآمن
+    const steps = [2, 3, 4, 5, 10, 20, 25, 50, 100];
+    let factor = steps.find((f) => f >= rawRatio) || Math.ceil(rawRatio);
+    const sampleUl = round(tv / factor, 1);
+    const diluentUl = round(tv - sampleUl, 1);
+    return { needed: true, factor, totalVolUl: tv, sampleUl, diluentUl, estimatedReading: round(reading / factor, 2) };
+  }
+
+  /* 10) Delta Check */
+  function deltaCheck(prevVal, currVal, thresholdPct) {
+    if (prevVal == null || currVal == null || !isFinite(prevVal) || !isFinite(currVal)) return null;
+    const diff = currVal - prevVal;
+    const pct = prevVal !== 0 ? (diff / Math.abs(prevVal)) * 100 : null;
+    const thr = thresholdPct > 0 ? thresholdPct : 30;
+    const flagged = pct != null && Math.abs(pct) >= thr;
+    return { diff: round(diff, 2), pct: pct == null ? null : round(pct, 1), threshold: thr, flagged };
+  }
+
+  function tubeVizSvg(sampleUl, diluentUl, factor) {
+    const tot = sampleUl + diluentUl || 1;
+    const sH = Math.max(8, Math.round((sampleUl / tot) * 86));
+    const dH = Math.max(0, Math.round((diluentUl / tot) * 86));
+    const dY = 112 - sH - dH;
+    const sY = 112 - sH;
+    return '<svg viewBox="0 0 260 132" width="240" height="122" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dilution Tube">' +
+      '<rect x="28" y="16" width="44" height="100" rx="22" fill="none" stroke="var(--ink)" stroke-width="2.5"/>' +
+      (dH > 0 ? '<rect x="31" y="' + dY + '" width="38" height="' + dH + '" rx="4" fill="#6CC3D2" opacity="0.72"/>' : '') +
+      '<rect x="31" y="' + sY + '" width="38" height="' + sH + '" rx="14" fill="#E4B45F" opacity="0.92"/>' +
+      '<text x="92" y="42" fill="var(--ink)" font-size="13" font-weight="800">1 : ' + factor + '</text>' +
+      '<text x="92" y="68" fill="#2A8A70" font-size="12" font-weight="700">' + T("محلول تخفيف: ", "Diluent: ") + diluentUl + ' µL</text>' +
+      '<text x="92" y="92" fill="#A0671A" font-size="12" font-weight="700">' + T("عينة (سيرم): ", "Sample: ") + sampleUl + ' µL</text>' +
+      '<text x="92" y="114" fill="var(--mut)" font-size="11">' + T("الإجمالي: ", "Total: ") + tot + ' µL</text>' +
+      '</svg>';
+  }
+
+  let activeTab = "dil";
+
+  function screen(initialTab) {
+    if (initialTab) activeTab = initialTab;
+    const tabs = [
+      ["dil", T("تجاوز Linearity", "Linearity Dilution")],
+      ["ca", T("كالسيوم مصحح", "Corrected Ca")],
+      ["egfr", "eGFR CKD-EPI 2021"],
+      ["homa", "HOMA-IR"],
+      ["osm", T("أسمولالية", "Osmolality")],
+      ["ratios", T("نسب طبية", "Clinical Ratios")],
+      ["delta", "Delta Check"]
+    ];
+    app.innerHTML =
+      ihead({ title: T("الحاسبات المتقدمة", "Pro Calculators"), sub: T("10 معادلات إكلينيكية + تخطيط تخفيف", "10 clinical tools + dilution planner") }) +
+      '<div class="khp-wrap">' +
+      '<div class="khp-tabs" id="cpTabs">' +
+      tabs.map((t) => '<button class="khp-tab" data-t="' + t[0] + '" aria-pressed="' + (activeTab === t[0]) + '">' + E(t[1]) + '</button>').join("") +
+      '</div><div id="cpBody"></div></div>' + nav("home");
+    document.getElementById("back").onclick = () => home();
+    document.getElementById("cpTabs").onclick = (e) => {
+      const b = e.target.closest("[data-t]");
+      if (!b) return;
+      activeTab = b.dataset.t;
+      app.querySelectorAll("#cpTabs .khp-tab").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderTab();
+    };
+    renderTab();
+    scrollTo(0, 0);
+  }
+
+  function numVal(id) {
+    const el = document.getElementById(id);
+    if (!el || el.value === "") return null;
+    const v = parseFloat(el.value);
+    return isFinite(v) ? v : null;
+  }
+
+  function renderTab() {
+    const body = document.getElementById("cpBody");
+    if (!body) return;
+
+    if (activeTab === "dil") {
+      body.innerHTML =
+        '<div class="khp-card"><h3>' + T("تخطيط التخفيف عند تجاوز الـ Linearity", "Linearity Overflow & Dilution Planner") + '</h3>' +
+        '<p class="khp-sub">' + T("أدخل قراءة العينة وحد الـ Linearity بتاع الكيت — هيحسبلك أقل معامل تخفيف آمن والكميات بالظبط بالميكروليتر.", "Enter the reading and kit linearity limit to compute the safe dilution factor and exact µL volumes.") + '</p>' +
+        '<div class="khp-row"><div class="khp-field"><label>' + T("قراءة الجهاز / العينة", "Raw reading") + '</label><input id="dlRead" type="number" step="any" placeholder="650"></div>' +
+        '<div class="khp-field"><label>' + T("حد Linearity للكيت", "Kit linearity") + '</label><input id="dlLin" type="number" step="any" placeholder="400"></div></div>' +
+        '<div class="khp-row"><div class="khp-field"><label>' + T("الحجم الكلي المطلوب (µL)", "Total volume (µL)") + '</label><input id="dlVol" type="number" step="any" value="200"></div>' +
+        '<div class="khp-field"><label>' + T("القراءة الجديدة بعد التخفيف (اختياري)", "New diluted reading (opt.)") + '</label><input id="dlNew" type="number" step="any" placeholder="132"></div></div>' +
+        '<div id="dlOut"></div></div>';
+      const calc = () => {
+        const r = numVal("dlRead"), l = numVal("dlLin"), v = numVal("dlVol") || 200, nr = numVal("dlNew");
+        const out = document.getElementById("dlOut");
+        const res = planDilution(r, l, v);
+        if (!res) { out.innerHTML = ""; return; }
+        if (!res.needed) {
+          out.innerHTML = '<div class="khp-result ok"><span class="khp-result-big">1:1</span><p>' + T("القراءة جوه المدى الخطي — مش محتاج تخفيف.", "Within linearity range — no dilution needed.") + '</p></div>';
+          return;
+        }
+        const finalTxt = nr != null ? '<p><strong>' + T("النتيجة النهائية (بعد الضرب في " + res.factor + "): ", "Final result (×" + res.factor + "): ") + round(nr * res.factor, 2) + '</strong></p>' : '';
+        out.innerHTML =
+          '<div class="khp-result wn"><span class="khp-result-big">1 : ' + res.factor + '</span>' +
+          '<p>' + T("خد ", "Mix ") + '<b>' + res.sampleUl + ' µL</b> ' + T("عينة + ", "sample + ") + '<b>' + res.diluentUl + ' µL</b> ' + T("محلول تخفيف (نورمال سالين/حسب نشرة الكيت)، واقرأ ثم اضرب ×", "diluent, re-run and multiply ×") + res.factor + '.</p>' +
+          '<p>' + T("القراءة المتوقعة: ~", "Expected reading: ~") + res.estimatedReading + '</p>' + finalTxt + '</div>' +
+          '<div class="khp-tubes-viz">' + tubeVizSvg(res.sampleUl, res.diluentUl, res.factor) + '</div>';
+      };
+      ["dlRead", "dlLin", "dlVol", "dlNew"].forEach((id) => document.getElementById(id).oninput = calc);
+    } else if (activeTab === "ca") {
+      body.innerHTML =
+        '<div class="khp-card"><h3>' + T("الكالسيوم المصحح (Payne Formula)", "Corrected Calcium (Payne)") + '</h3>' +
+        '<p class="khp-sub">mg/dL: Ca + 0.8 × (4.0 − Albumin) · SI: Ca + 0.02 × (40 − Albumin)</p>' +
+        '<div class="khp-row c3"><div class="khp-field"><label>' + T("الوحدة", "Unit") + '</label><select id="caU"><option value="conv">mg/dL &amp; g/dL</option><option value="si">mmol/L &amp; g/L</option></select></div>' +
+        '<div class="khp-field"><label>Calcium</label><input id="caV" type="number" step="any" placeholder="8.2"></div>' +
+        '<div class="khp-field"><label>Albumin</label><input id="caA" type="number" step="any" placeholder="2.8"></div></div><div id="caOut"></div></div>';
+      const calc = () => {
+        const res = correctedCalcium(numVal("caV"), numVal("caA"), document.getElementById("caU").value);
+        const out = document.getElementById("caOut");
+        if (!res) { out.innerHTML = ""; return; }
+        const cls = res.status === "ok" ? "ok" : "hi";
+        const msg = res.status === "low" ? T("منخفض (Hypocalcemia)", "Low (Hypocalcemia)") : res.status === "high" ? T("مرتفع (Hypercalcemia)", "High (Hypercalcemia)") : T("داخل المدى الطبيعي المرجعي", "Within reference range");
+        out.innerHTML = '<div class="khp-result ' + cls + '"><span class="khp-result-big">' + res.value + ' ' + res.unit + '</span><p>' + msg + '</p></div>';
+      };
+      ["caU", "caV", "caA"].forEach((id) => document.getElementById(id).oninput = calc);
+    } else if (activeTab === "egfr") {
+      body.innerHTML =
+        '<div class="khp-card"><h3>eGFR — CKD-EPI 2021 (Race-Free)</h3>' +
+        '<p class="khp-sub">' + T("أحدث معادلة قياسية لتقدير معدل الترشيح الكبيبي بدون عامل العِرق (البالغين).", "Latest standard race-free eGFR equation for adults.") + '</p>' +
+        '<div class="khp-row c3"><div class="khp-field"><label>Creatinine (mg/dL)</label><input id="egCr" type="number" step="any" placeholder="1.2"></div>' +
+        '<div class="khp-field"><label>' + T("السن", "Age") + '</label><input id="egAge" type="number" step="1" placeholder="45"></div>' +
+        '<div class="khp-field"><label>' + T("النوع", "Sex") + '</label><select id="egSex"><option value="m">' + T("ذكر", "Male") + '</option><option value="f">' + T("أنثى", "Female") + '</option></select></div></div><div id="egOut"></div></div>';
+      const calc = () => {
+        const res = egfr2021(numVal("egCr"), numVal("egAge"), document.getElementById("egSex").value);
+        const out = document.getElementById("egOut");
+        if (!res) { out.innerHTML = ""; return; }
+        const cls = res.value >= 60 ? "ok" : res.value >= 30 ? "wn" : "hi";
+        out.innerHTML = '<div class="khp-result ' + cls + '"><span class="khp-result-big">' + res.value + ' mL/min/1.73m²</span><p>KDIGO Stage: <b>' + res.stage + '</b></p></div>';
+      };
+      ["egCr", "egAge", "egSex"].forEach((id) => document.getElementById(id).oninput = calc);
+    } else if (activeTab === "homa") {
+      body.innerHTML =
+        '<div class="khp-card"><h3>HOMA-IR (' + T("مقاومة الإنسولين", "Insulin Resistance") + ')</h3>' +
+        '<p class="khp-sub">mg/dL: (Glucose × Insulin) / 405 · mmol/L: (Glucose × Insulin) / 22.5</p>' +
+        '<div class="khp-row c3"><div class="khp-field"><label>' + T("الوحدة", "Unit") + '</label><select id="hmU"><option value="conv">mg/dL</option><option value="si">mmol/L</option></select></div>' +
+        '<div class="khp-field"><label>' + T("سكر صائم", "Fasting Glucose") + '</label><input id="hmG" type="number" step="any" placeholder="100"></div>' +
+        '<div class="khp-field"><label>' + T("إنسولين صائم (µU/mL)", "Fasting Insulin") + '</label><input id="hmI" type="number" step="any" placeholder="12"></div></div><div id="hmOut"></div></div>';
+      const calc = () => {
+        const res = homaIR(numVal("hmG"), numVal("hmI"), document.getElementById("hmU").value);
+        const out = document.getElementById("hmOut");
+        if (!res) { out.innerHTML = ""; return; }
+        const cls = res.level === "ok" ? "ok" : res.level === "warn" ? "wn" : "hi";
+        const msg = res.level === "ok" ? T("حساسية طبيعية للإنسولين (< 1.9)", "Normal insulin sensitivity (< 1.9)") : res.level === "warn" ? T("مؤشر مبكر لمقاومة الإنسولين (1.9 – 2.89)", "Early insulin resistance (1.9 – 2.89)") : T("مقاومة إنسولين واضحة (≥ 2.9)", "Significant insulin resistance (≥ 2.9)");
+        out.innerHTML = '<div class="khp-result ' + cls + '"><span class="khp-result-big">' + res.value + '</span><p>' + msg + '</p></div>';
+      };
+      ["hmU", "hmG", "hmI"].forEach((id) => document.getElementById(id).oninput = calc);
+    } else if (activeTab === "osm") {
+      body.innerHTML =
+        '<div class="khp-card"><h3>' + T("الأسمولالية و Osmolal Gap", "Serum Osmolality & Osmolal Gap") + '</h3>' +
+        '<p class="khp-sub">2×Na + Glucose/18 + BUN/2.8 (+ Ethanol/4.6)</p>' +
+        '<div class="khp-row c3"><div class="khp-field"><label>Na⁺ (mEq/L)</label><input id="osNa" type="number" step="any" placeholder="140"></div>' +
+        '<div class="khp-field"><label>Glucose (mg/dL)</label><input id="osGl" type="number" step="any" placeholder="95"></div>' +
+        '<div class="khp-field"><label>BUN (mg/dL)</label><input id="osBun" type="number" step="any" placeholder="14"></div></div>' +
+        '<div class="khp-row"><div class="khp-field"><label>' + T("المقاسة (اختياري)", "Measured (optional)") + '</label><input id="osM" type="number" step="any" placeholder="290"></div>' +
+        '<div class="khp-field"><label>Ethanol mg/dL (' + T("اختياري", "opt.") + ')</label><input id="osEth" type="number" step="any" placeholder="0"></div></div><div id="osOut"></div></div>';
+      const calc = () => {
+        const res = osmolality(numVal("osNa"), numVal("osGl"), numVal("osBun"), numVal("osM"), numVal("osEth"));
+        const out = document.getElementById("osOut");
+        if (!res) { out.innerHTML = ""; return; }
+        const gapHtml = res.gap == null ? "" : '<p><b>Osmolal Gap: ' + res.gap + ' mOsm/kg</b> ' + (res.gap > 10 ? T("(فجوة مرتفعة > 10)", "(Elevated > 10)") : T("(طبيعية ≤ 10)", "(Normal ≤ 10)")) + '</p>';
+        out.innerHTML = '<div class="khp-result ' + res.status + '"><span class="khp-result-big">' + res.calc + ' mOsm/kg</span>' + gapHtml + '</div>';
+      };
+      ["osNa", "osGl", "osBun", "osM", "osEth"].forEach((id) => document.getElementById(id).oninput = calc);
+    } else if (activeTab === "ratios") {
+      body.innerHTML =
+        '<div class="khp-card"><h3>AST / ALT (De Ritis Ratio)</h3>' +
+        '<div class="khp-row"><div class="khp-field"><label>AST (U/L)</label><input id="rtAst" type="number" step="any" placeholder="80"></div>' +
+        '<div class="khp-field"><label>ALT (U/L)</label><input id="rtAlt" type="number" step="any" placeholder="40"></div></div><div id="rtAstOut"></div></div>' +
+        '<div class="khp-card"><h3>BUN / Creatinine Ratio</h3>' +
+        '<div class="khp-row"><div class="khp-field"><label>BUN (mg/dL)</label><input id="rtBun" type="number" step="any" placeholder="28"></div>' +
+        '<div class="khp-field"><label>Creatinine (mg/dL)</label><input id="rtCr" type="number" step="any" placeholder="1.2"></div></div><div id="rtBunOut"></div></div>' +
+        '<div class="khp-card"><h3>' + T("البروتين: Globulin و A/G Ratio", "Globulin & A/G Ratio") + '</h3>' +
+        '<div class="khp-row"><div class="khp-field"><label>Total Protein (g/dL)</label><input id="rtTp" type="number" step="any" placeholder="7.2"></div>' +
+        '<div class="khp-field"><label>Albumin (g/dL)</label><input id="rtAlb" type="number" step="any" placeholder="4.2"></div></div><div id="rtAgOut"></div></div>' +
+        '<div class="khp-card"><h3>' + T("البيليروبين غير المباشر (Indirect)", "Indirect Bilirubin") + '</h3>' +
+        '<div class="khp-row"><div class="khp-field"><label>Total Bilirubin</label><input id="rtTb" type="number" step="any" placeholder="2.4"></div>' +
+        '<div class="khp-field"><label>Direct Bilirubin</label><input id="rtDb" type="number" step="any" placeholder="0.6"></div></div><div id="rtBiOut"></div></div>';
+      const wire = (ids, fn) => ids.forEach((id) => document.getElementById(id).oninput = fn);
+      wire(["rtAst", "rtAlt"], () => {
+        const r = deRitis(numVal("rtAst"), numVal("rtAlt"));
+        document.getElementById("rtAstOut").innerHTML = r ? '<div class="khp-result ' + (r.note === "alc" ? "hi" : r.note === "elevated" ? "wn" : "ok") + '"><span class="khp-result-big">' + r.value + '</span><p>' + (r.note === "alc" ? T("≥ 2.0 — يُشتبه في إصابة كحولية أو تليف متقدم (راجع الطبيب)", "≥ 2.0 — consider alcoholic/advanced injury") : r.note === "elevated" ? T("> 1.0 — ارتفاع أعلى في AST", "> 1.0 — AST predominant") : T("≤ 1.0 — النمط الشائع في التهاب الكبد الفيروسي/الدهني", "≤ 1.0 — typical ALT predominant")) + '</p></div>' : "";
+      });
+      wire(["rtBun", "rtCr"], () => {
+        const r = bunCrRatio(numVal("rtBun"), numVal("rtCr"));
+        document.getElementById("rtBunOut").innerHTML = r ? '<div class="khp-result ' + (r.cat === "normal" ? "ok" : "wn") + '"><span class="khp-result-big">' + r.value + ' : 1</span><p>' + (r.cat === "high" ? T("> 20 — مؤشر ما قبل الكلى (Pre-renal) مثل الجفاف أو نزيف هضمي", "> 20 — suggests pre-renal cause / dehydration") : r.cat === "low" ? T("< 10 — قد يحدث مع سوء التغذية أو ضعف الكبد", "< 10 — low protein / liver disease") : T("10–20 — نسبة طبيعية", "10–20 — normal ratio")) + '</p></div>' : "";
+      });
+      wire(["rtTp", "rtAlb"], () => {
+        const r = agRatio(numVal("rtTp"), numVal("rtAlb"));
+        document.getElementById("rtAgOut").innerHTML = r ? '<div class="khp-result ' + r.status + '"><span class="khp-result-big">A/G ' + (r.ratio ?? "—") + '</span><p>Globulin: <b>' + r.globulin + ' g/dL</b></p></div>' : "";
+      });
+      wire(["rtTb", "rtDb"], () => {
+        const r = indirectBili(numVal("rtTb"), numVal("rtDb"));
+        document.getElementById("rtBiOut").innerHTML = r ? '<div class="khp-result nt"><span class="khp-result-big">' + r.indirect + '</span><p>' + T("Indirect Bilirubin (بنفس وحدة الإدخال)", "Indirect Bilirubin (same unit)") + '</p></div>' : "";
+      });
+    } else if (activeTab === "delta") {
+      body.innerHTML =
+        '<div class="khp-card"><h3>Delta Check (' + T("مقارنة نتيجة حالية بقديمة", "Previous vs Current Result") + ')</h3>' +
+        '<p class="khp-sub">' + T("أداة سريعة لكشف أخطاء التبديل أو التخفيف أو التغيرات الحادة غير المتوقعة في المريض.", "Quickly detect specimen mix-ups, dilution errors, or acute patient shifts.") + '</p>' +
+        '<div class="khp-row c3"><div class="khp-field"><label>' + T("النتيجة السابقة", "Previous") + '</label><input id="dcP" type="number" step="any" placeholder="120"></div>' +
+        '<div class="khp-field"><label>' + T("النتيجة الحالية", "Current") + '</label><input id="dcC" type="number" step="any" placeholder="210"></div>' +
+        '<div class="khp-field"><label>' + T("حد التنبيه (%)", "Alert %") + '</label><input id="dcT" type="number" step="any" value="30"></div></div><div id="dcOut"></div></div>';
+      const calc = () => {
+        const r = deltaCheck(numVal("dcP"), numVal("dcC"), numVal("dcT"));
+        const out = document.getElementById("dcOut");
+        if (!r) { out.innerHTML = ""; return; }
+        out.innerHTML = '<div class="khp-result ' + (r.flagged ? "hi" : "ok") + '"><span class="khp-result-big">' + (r.pct != null ? (r.pct > 0 ? "+" : "") + r.pct + "%" : r.diff) + '</span>' +
+          '<p>' + T("الفرق المطلق: ", "Absolute diff: ") + '<b>' + (r.diff > 0 ? "+" : "") + r.diff + '</b> — ' +
+          (r.flagged ? T("⚠️ تجاوز حد الـ Delta (" + r.threshold + "%): راجع هوية العينة، الانحلال، أو أعد التشغيل.", "⚠️ Exceeds delta limit (" + r.threshold + "%): verify ID, hemolysis, or rerun.") : T("ضمن الحد المقبول.", "Within acceptable limit.")) + '</p></div>';
+      };
+      ["dcP", "dcC", "dcT"].forEach((id) => document.getElementById(id).oninput = calc);
+    }
+  }
+
+  return {
+    correctedCalcium, homaIR, osmolality, deRitis, bunCrRatio, agRatio,
+    indirectBili, egfr2021, planDilution, deltaCheck, screen
+  };
+})();
+
+
+/* --- qc.js --- */
+/* ================= خطوة برو — QC / Levey-Jennings / Westgard & Session Archive ================= */
+const KhotwaQC = (function () {
+  let selDefId = null;
+
+  /* ---------- Westgard Multi-Rules Engine ---------- */
+  function evaluateWestgard(values, mean, sd) {
+    if (!Array.isArray(values) || !(sd > 0)) return [];
+    const z = values.map((v) => (v - mean) / sd);
+    return z.map((zi, idx) => {
+      const rules = [];
+      let status = "ok"; // ok | warn | reject
+      const absZ = Math.abs(zi);
+      if (absZ >= 3) { rules.push("1-3s"); status = "reject"; }
+      else if (absZ >= 2) { rules.push("1-2s"); if (status === "ok") status = "warn"; }
+
+      if (idx >= 1) {
+        const zp = z[idx - 1];
+        if ((zi >= 2 && zp >= 2) || (zi <= -2 && zp <= -2)) {
+          rules.push("2-2s"); status = "reject";
+        }
+        if ((zi >= 2 && zp <= -2) || (zi <= -2 && zp >= 2)) {
+          rules.push("R-4s"); status = "reject";
+        }
+      }
+      if (idx >= 3) {
+        const last4 = z.slice(idx - 3, idx + 1);
+        if (last4.every((x) => x >= 1) || last4.every((x) => x <= -1)) {
+          rules.push("4-1s"); status = "reject";
+        }
+      }
+      if (idx >= 9) {
+        const last10 = z.slice(idx - 9, idx + 1);
+        if (last10.every((x) => x > 0) || last10.every((x) => x < 0)) {
+          rules.push("10-x"); status = "reject";
+        }
+      }
+      return { idx, value: values[idx], z: Math.round(zi * 100) / 100, rules, status };
+    });
+  }
+
+  function calcStats(values, targetMean) {
+    if (!values.length) return { n: 0, mean: 0, sd: 0, cv: 0, bias: 0 };
+    const n = values.length;
+    const mean = values.reduce((a, b) => a + b, 0) / n;
+    const variance = n > 1 ? values.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (n - 1) : 0;
+    const sd = Math.sqrt(variance);
+    const cv = mean !== 0 ? (sd / Math.abs(mean)) * 100 : 0;
+    const bias = targetMean ? ((mean - targetMean) / Math.abs(targetMean)) * 100 : 0;
+    const r = (x) => Math.round(x * 100) / 100;
+    return { n, mean: r(mean), sd: r(sd), cv: r(cv), bias: r(bias) };
+  }
+
+  function buildLJChartSvg(runs, def) {
+    const W = 560, H = 260, ML = 48, MR = 18, MT = 20, MB = 34;
+    const pw = W - ML - MR, ph = H - MT - MB;
+    const mean = def.mean, sd = def.sd;
+    const yOf = (zVal) => {
+      const clamped = Math.max(-3.6, Math.min(3.6, zVal));
+      return MT + ((3.6 - clamped) / 7.2) * ph;
+    };
+    const vals = runs.map((r) => r.value);
+    const evals = evaluateWestgard(vals, mean, sd);
+    const xOf = (i) => runs.length === 1 ? ML + pw / 2 : ML + (i / (runs.length - 1)) * pw;
+
+    const lines = [
+      { z: 3, col: "var(--high)", dash: "4 3", lbl: "+3SD" },
+      { z: 2, col: "var(--warn)", dash: "5 4", lbl: "+2SD" },
+      { z: 1, col: "var(--line2)", dash: "3 4", lbl: "+1SD" },
+      { z: 0, col: "var(--ok)", dash: "", lbl: "Mean" },
+      { z: -1, col: "var(--line2)", dash: "3 4", lbl: "-1SD" },
+      { z: -2, col: "var(--warn)", dash: "5 4", lbl: "-2SD" },
+      { z: -3, col: "var(--high)", dash: "4 3", lbl: "-3SD" }
+    ];
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Levey-Jennings Chart">';
+    // Background zone shading (±2SD safe tint)
+    svg += '<rect x="' + ML + '" y="' + yOf(2) + '" width="' + pw + '" height="' + (yOf(-2) - yOf(2)) + '" fill="var(--okbg)" opacity="0.35"/>';
+    lines.forEach((l) => {
+      const y = yOf(l.z);
+      svg += '<line x1="' + ML + '" y1="' + y + '" x2="' + (W - MR) + '" y2="' + y + '" stroke="' + l.col + '" stroke-width="' + (l.z === 0 ? 1.8 : 1) + '"' + (l.dash ? ' stroke-dasharray="' + l.dash + '"' : '') + '/>';
+      svg += '<text x="' + (ML - 6) + '" y="' + (y + 3.5) + '" text-anchor="end" font-size="10" fill="var(--mut)" font-family="ui-monospace,monospace">' + l.lbl + '</text>';
+    });
+
+    if (runs.length > 1) {
+      const pts = evals.map((ev, i) => xOf(i).toFixed(1) + "," + yOf(ev.z).toFixed(1)).join(" ");
+      svg += '<polyline fill="none" stroke="var(--brand)" stroke-width="2" points="' + pts + '"/>';
+    }
+    evals.forEach((ev, i) => {
+      const cx = xOf(i), cy = yOf(ev.z);
+      const fill = ev.status === "reject" ? "var(--high)" : ev.status === "warn" ? "var(--warn)" : "var(--brand)";
+      svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.8" fill="' + fill + '" stroke="var(--surface)" stroke-width="1.5">' +
+        '<title>#' + (i + 1) + ': ' + ev.value + ' (z=' + ev.z + ')' + (ev.rules.length ? ' · ' + ev.rules.join(',') : '') + '</title></circle>';
+    });
+    if (runs.length) {
+      const firstD = runs[0].date || "";
+      const lastD = runs[runs.length - 1].date || "";
+      svg += '<text x="' + ML + '" y="' + (H - 10) + '" font-size="10" fill="var(--mut)">' + E(firstD) + '</text>';
+      if (runs.length > 1) svg += '<text x="' + (W - MR) + '" y="' + (H - 10) + '" text-anchor="end" font-size="10" fill="var(--mut)">' + E(lastD) + '</text>';
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+  /* ---------- Export CSV ---------- */
+  function exportCsv(def, runs) {
+    const evals = evaluateWestgard(runs.map((r) => r.value), def.mean, def.sd);
+    const lines = ["Date,Analyte,Level,Lot,Value,Z-Score,Status,Westgard_Rules,Note"];
+    runs.forEach((r, i) => {
+      const ev = evals[i];
+      const safe = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+      lines.push([r.date, def.analyte, def.level, def.lot, r.value, ev.z, ev.status, ev.rules.join("|"), r.note || ""].map(safe).join(","));
+    });
+    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "khotwa-qc-" + (def.analyte || "control").replace(/\s+/g, "_") + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+    toast(T("تم تصدير ملف CSV للـ QC", "QC CSV exported"));
+  }
+
+  /* ---------- QC Screen ---------- */
+  async function qcScreen() {
+    const defs = (await KhotwaDB.getAll("qc_defs")).sort((a, b) => (a.analyte || "").localeCompare(b.analyte || ""));
+    if (!selDefId && defs.length) selDefId = defs[0].id;
+    const active = defs.find((d) => d.id === selDefId) || null;
+    const allRuns = active ? (await KhotwaDB.getAll("qc_runs")).filter((r) => r.defId === active.id).sort((a, b) => (a.ts || 0) - (b.ts || 0)) : [];
+    const stats = active ? calcStats(allRuns.map((r) => r.value), active.mean) : null;
+    const evals = active ? evaluateWestgard(allRuns.map((r) => r.value), active.mean, active.sd) : [];
+    const latest = evals.length ? evals[evals.length - 1] : null;
+    const testNames = [...new Set(D.map((r) => r.test_name))].sort();
+
+    app.innerHTML =
+      ihead({ title: T("ضبط الجودة (QC)", "Quality Control (QC)"), sub: T("Levey-Jennings + قواعد Westgard", "Levey-Jennings + Westgard Rules") }) +
+      '<div class="khp-wrap">' +
+      '<div class="khp-card"><h3>' + T("إضافة كنترول / تحليل جديد", "Add Control Definition") + '</h3>' +
+      '<div class="khp-row"><div class="khp-field"><label>' + T("التحليل", "Analyte") + '</label>' +
+      '<input id="qcAn" list="qcAnList" placeholder="Glucose"><datalist id="qcAnList">' +
+      testNames.map((n) => '<option value="' + E(n) + '">').join("") + '</datalist></div>' +
+      '<div class="khp-field"><label>' + T("المستوى (Level)", "Level") + '</label><select id="qcLv"><option value="L1">Normal (L1)</option><option value="L2">Pathologic High (L2)</option><option value="L3">Low (L3)</option></select></div></div>' +
+      '<div class="khp-row c3"><div class="khp-field"><label>Target Mean</label><input id="qcMean" type="number" step="any" placeholder="100"></div>' +
+      '<div class="khp-field"><label>Target SD</label><input id="qcSd" type="number" step="any" placeholder="3.5"></div>' +
+      '<div class="khp-field"><label>' + T("الوحدة", "Unit") + '</label><input id="qcUnit" placeholder="mg/dL"></div></div>' +
+      '<div class="khp-row"><div class="khp-field"><label>Lot #</label><input id="qcLot" placeholder="LOT-2027A"></div>' +
+      '<div class="khp-field"><label>' + T("البراند / الجهاز", "Brand / Analyzer") + '</label><input id="qcBr" placeholder="Mindray / Spectrum"></div></div>' +
+      '<div class="khp-actions"><button class="khp-btn pri" id="qcAddDef">' + ic("plus") + ' ' + T("حفظ الكنترول", "Save Control") + '</button></div></div>' +
+
+      (defs.length
+        ? '<div class="khp-card"><h3>' + T("مخطط Levey-Jennings", "Levey-Jennings Chart") + '</h3>' +
+          '<div class="khp-row c1"><div class="khp-field"><label>' + T("اختر الكنترول", "Select control") + '</label><select id="qcSel">' +
+          defs.map((d) => '<option value="' + E(d.id) + '"' + (active && d.id === active.id ? " selected" : "") + '>' + E(d.analyte) + ' · ' + E(d.level) + (d.lot ? ' · ' + E(d.lot) : '') + ' (Mean ' + d.mean + ' ± ' + d.sd + ')</option>').join("") +
+          '</select></div></div>' +
+          (active ? (
+            '<div class="khp-row c3"><div class="khp-field"><label>' + T("قراءة اليوم", "Today's reading") + '</label><input id="qcVal" type="number" step="any" placeholder="' + active.mean + '"></div>' +
+            '<div class="khp-field"><label>' + T("التاريخ", "Date") + '</label><input id="qcDate" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></div>' +
+            '<div class="khp-field"><label>' + T("ملاحظة", "Note") + '</label><input id="qcNote" placeholder="opt."></div></div>' +
+            '<div class="khp-actions">' +
+            '<button class="khp-btn pri" id="qcAddRun">' + ic("plus") + ' ' + T("سجّل القراءة", "Log Reading") + '</button>' +
+            '<button class="khp-btn" id="qcCsv">' + ic("download") + ' CSV</button>' +
+            '<button class="khp-btn acc" id="qcPdf">' + ic("share") + ' PDF</button>' +
+            '<button class="khp-btn dan sm" id="qcDelDef">' + ic("trash") + ' ' + T("حذف الكنترول", "Delete Control") + '</button></div>' +
+            (latest ? '<div class="khp-result ' + (latest.status === "reject" ? "hi" : latest.status === "warn" ? "wn" : "ok") + '">' +
+              '<b>' + (latest.status === "reject" ? T("⛔ رفض — Westgard: ", "⛔ Reject — Westgard: ") : latest.status === "warn" ? T("⚠️ تحذير — Westgard: ", "⚠️ Warning — Westgard: ") : T("✅ مقبول (In Control)", "✅ Accepted (In Control)")) +
+              (latest.rules.length ? latest.rules.join(" · ") : "") + '</b>' +
+              '<p>' + T("آخر قراءة: ", "Last: ") + latest.value + ' ' + E(active.unit || "") + ' (Z = ' + latest.z + ' SD)</p></div>' : '') +
+            '<div class="khp-statgrid">' +
+            '<div class="khp-stat"><b>' + stats.n + '</b><small>N</small></div>' +
+            '<div class="khp-stat"><b>' + stats.mean + '</b><small>' + T("المتوسط", "Mean") + '</small></div>' +
+            '<div class="khp-stat"><b>' + stats.cv + '%</b><small>CV%</small></div>' +
+            '<div class="khp-stat"><b>' + (stats.bias > 0 ? "+" : "") + stats.bias + '%</b><small>Bias%</small></div></div>' +
+            '<div class="khp-lj-wrap">' + buildLJChartSvg(allRuns, active) + '</div>' +
+            '<div class="khp-list" style="margin-top:10px">' +
+            (allRuns.length ? allRuns.slice().reverse().slice(0, 25).map((r) => {
+              const i = allRuns.indexOf(r);
+              const ev = evals[i];
+              const pCls = ev.status === "reject" ? "hi" : ev.status === "warn" ? "wn" : "ok";
+              return '<div class="khp-item"><div class="khp-item-top"><div><span class="khp-item-title" dir="ltr">' + r.value + ' ' + E(active.unit || "") + '</span> ' +
+                '<span class="khp-pill ' + pCls + '">' + (ev.rules.length ? ev.rules.join(", ") : "OK") + '</span></div>' +
+                '<button class="khp-btn dan sm" data-delrun="' + E(r.id) + '">' + ic("trash") + '</button></div>' +
+                '<div class="khp-item-meta">' + E(r.date) + ' · Z=' + ev.z + (r.note ? ' · ' + E(r.note) : '') + '</div></div>';
+            }).join("") : '<div class="khp-empty">' + T("لسه مفيش قراءات — أدخل أول قراءة فوق عشان يظهر مخطط Levey-Jennings.", "No readings yet — log the first point above.") + '</div>') +
+            '</div>'
+          ) : '') +
+          '</div>'
+        : '<div class="khp-empty">' + T("ابدأ بإضافة أول كنترول (مثلًا Glucose L1) لتتبع الجودة ومخطط Levey-Jennings.", "Add your first control above to start tracking QC & Levey-Jennings.") + '</div>') +
+      '</div>' + nav("home");
+
+    document.getElementById("back").onclick = () => home();
+    document.getElementById("qcAddDef").onclick = async () => {
+      const analyte = document.getElementById("qcAn").value.trim();
+      const mean = parseFloat(document.getElementById("qcMean").value);
+      const sd = parseFloat(document.getElementById("qcSd").value);
+      if (!analyte || !isFinite(mean) || !(sd > 0)) return toast(T("أدخل اسم التحليل و Mean و SD صحيح.", "Enter valid analyte, Mean, and SD."));
+      const id = "qcd_" + Date.now();
+      await KhotwaDB.put("qc_defs", {
+        id, analyte, level: document.getElementById("qcLv").value,
+        mean, sd, unit: document.getElementById("qcUnit").value.trim(),
+        lot: document.getElementById("qcLot").value.trim(),
+        brand: document.getElementById("qcBr").value.trim(),
+        ts: Date.now()
+      });
+      selDefId = id;
+      toast(T("اتحفظ الكنترول ✅", "Control saved ✅"));
+      qcScreen();
+    };
+    const sel = document.getElementById("qcSel");
+    if (sel) sel.onchange = () => { selDefId = sel.value; qcScreen(); };
+    const addRunBtn = document.getElementById("qcAddRun");
+    if (addRunBtn && active) addRunBtn.onclick = async () => {
+      const v = parseFloat(document.getElementById("qcVal").value);
+      if (!isFinite(v)) return toast(T("أدخل رقم قراءة صحيح.", "Enter a valid number."));
+      const date = document.getElementById("qcDate").value || new Date().toISOString().slice(0, 10);
+      await KhotwaDB.put("qc_runs", {
+        id: "qcr_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+        defId: active.id, value: v, date, note: document.getElementById("qcNote").value.trim(), ts: Date.now()
+      });
+      toast(T("اتسجّلت القراءة", "Reading logged"));
+      qcScreen();
+    };
+    const csvBtn = document.getElementById("qcCsv");
+    if (csvBtn && active) csvBtn.onclick = () => exportCsv(active, allRuns);
+    const pdfBtn = document.getElementById("qcPdf");
+    if (pdfBtn && active) pdfBtn.onclick = () => {
+      if (typeof KhotwaProfilePDF !== "undefined") KhotwaProfilePDF.exportQcPdf(active, allRuns, stats, evals);
+    };
+    const delDef = document.getElementById("qcDelDef");
+    if (delDef && active) delDef.onclick = async () => {
+      if (!confirm(T("تحذف الكنترول ده وكل قراءاته؟", "Delete this control and all its readings?"))) return;
+      for (const r of allRuns) await KhotwaDB.del("qc_runs", r.id);
+      await KhotwaDB.del("qc_defs", active.id);
+      selDefId = null;
+      qcScreen();
+    };
+    app.querySelectorAll("[data-delrun]").forEach((b) => {
+      b.onclick = async () => { await KhotwaDB.del("qc_runs", b.dataset.delrun); qcScreen(); };
+    });
+    scrollTo(0, 0);
+  }
+
+  /* ---------- Session Archive ---------- */
+  async function archiveSession(s) {
+    if (!s || !s.tests || !s.tests.length) return false;
+    const entry = JSON.parse(JSON.stringify(s));
+    entry.id = s.id || ("arc_" + Date.now());
+    entry.archivedAt = Date.now();
+    return KhotwaDB.put("archive", entry);
+  }
+
+  async function archiveScreen() {
+    const items = (await KhotwaDB.getAll("archive")).sort((a, b) => (b.closedAt || b.archivedAt || 0) - (a.closedAt || a.archivedAt || 0));
+    app.innerHTML =
+      ihead({ title: T("أرشيف الجلسات", "Session Archive"), sub: items.length + T(" جلسة محفوظة", " saved") }) +
+      '<div class="khp-wrap">' +
+      '<div class="khp-card"><div class="khp-field"><label>' + T("بحث في الأرشيف", "Search archive") + '</label><input id="arcQ" type="search" placeholder="' + T("اسم الجلسة أو تحليل...", "Session or test name...") + '"></div></div>' +
+      '<div class="khp-list" id="arcList"></div></div>' + nav("home");
+    document.getElementById("back").onclick = () => home();
+
+    const paint = (q) => {
+      const ql = (q || "").trim().toLowerCase();
+      const filtered = ql
+        ? items.filter((s) => (s.name || "").toLowerCase().includes(ql) || (s.tests || []).some((t) => (t.n || "").toLowerCase().includes(ql) || AROF(t.n).includes(ql)))
+        : items;
+      const el = document.getElementById("arcList");
+      if (!filtered.length) {
+        el.innerHTML = '<div class="khp-empty">' + T("مفيش جلسات مؤرشفة هنا. لما تقفل أي جلسة شغل هتتحفظ تلقائيًا في الأرشيف.", "No archived sessions yet. Closed sessions are saved here automatically.") + '</div>';
+        return;
+      }
+      el.innerHTML = filtered.map((s) => {
+        const dt = new Date(s.closedAt || s.archivedAt || Date.now()).toLocaleString(LANG === "en" ? "en-GB" : "ar-EG");
+        const critCount = (s.tests || []).filter((t) => {
+          const v = s.res && s.res[t.n] != null ? s.res[t.n].v : null;
+          const f = v != null && typeof ssFlag === "function" ? ssFlag(t.n, v) : null;
+          return f && f.k === "crit";
+        }).length;
+        return '<div class="khp-item"><div class="khp-item-top"><div><div class="khp-item-title">' + E(s.name || T("جلسة", "Session")) + '</div>' +
+          '<div class="khp-item-meta">' + E(dt) + ' · ' + (s.tests || []).length + T(" تحليل", " tests") + '</div></div>' +
+          (critCount ? '<span class="khp-pill hi">' + critCount + ' ' + T("حرج", "Critical") + '</span>' : '<span class="khp-pill ok">' + T("مغلقة", "Closed") + '</span>') +
+          '</div><div class="khp-actions">' +
+          '<button class="khp-btn pri sm" data-arcv="' + E(s.id) + '">' + T("عرض الملخص", "View Summary") + '</button>' +
+          '<button class="khp-btn sm" data-arcpdf="' + E(s.id) + '">PDF</button>' +
+          '<button class="khp-btn dan sm" data-arcdel="' + E(s.id) + '">' + ic("trash") + '</button></div></div>';
+      }).join("");
+      el.querySelectorAll("[data-arcv]").forEach((b) => {
+        b.onclick = () => { const s = items.find((x) => x.id === b.dataset.arcv); if (s && typeof sessSummary === "function") sessSummary(s); };
+      });
+      el.querySelectorAll("[data-arcpdf]").forEach((b) => {
+        b.onclick = () => { const s = items.find((x) => x.id === b.dataset.arcpdf); if (s && typeof ssPdf === "function") ssPdf(s); };
+      });
+      el.querySelectorAll("[data-arcdel]").forEach((b) => {
+        b.onclick = async () => {
+          if (!confirm(T("تحذف الجلسة من الأرشيف؟", "Delete from archive?"))) return;
+          await KhotwaDB.del("archive", b.dataset.arcdel);
+          archiveScreen();
+        };
+      });
+    };
+    document.getElementById("arcQ").oninput = (e) => paint(e.target.value);
+    paint("");
+    scrollTo(0, 0);
+  }
+
+  return { evaluateWestgard, calcStats, buildLJChartSvg, qcScreen, archiveSession, archiveScreen };
+})();
+
+
+/* --- lot.js --- */
+/* ================= خطوة برو — Kit Lot & Expiry Inventory Tracker ================= */
+const KhotwaLot = (function () {
+  let filter = "all";
+
+  function daysLeft(dateStr) {
+    if (!dateStr) return null;
+    const t = new Date(dateStr + "T00:00:00").getTime();
+    if (!isFinite(t)) return null;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    return Math.round((t - today.getTime()) / 86400000);
+  }
+
+  function statusOf(lot) {
+    const dExp = daysLeft(lot.expiry);
+    const dCal = daysLeft(lot.calDue);
+    if (dExp != null && dExp < 0) return { code: "expired", cls: "hi", label: T("منتهي الصلاحية", "Expired"), days: dExp };
+    if (dExp != null && dExp <= 30) return { code: "soon", cls: "wn", label: T("ينتهي خلال " + dExp + " يوم", "Expires in " + dExp + "d"), days: dExp };
+    if (dCal != null && dCal <= 0) return { code: "cal", cls: "wn", label: T("معايرة مستحقة", "Calibration due"), days: dCal };
+    if (lot.qty != null && lot.qty !== "" && Number(lot.qty) <= 10) return { code: "low", cls: "wn", label: T("رصيد منخفض", "Low stock"), days: dExp };
+    return { code: "ok", cls: "ok", label: T("سليم", "Valid"), days: dExp };
+  }
+
+  async function alertCount() {
+    const lots = await KhotwaDB.getAll("lots");
+    return lots.filter((l) => statusOf(l).code !== "ok").length;
+  }
+
+  async function scheduleReminder(lot) {
+    try {
+      const LNPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+      if (!LNPlugin || !lot.expiry) return;
+      const d = new Date(lot.expiry + "T09:00:00");
+      d.setDate(d.getDate() - 7); // تذكير قبل الانتهاء بـ 7 أيام
+      if (d.getTime() <= Date.now()) return;
+      await LNPlugin.schedule({
+        notifications: [{
+          id: Math.floor(Math.random() * 900000) + 10000,
+          title: T("خطوة — تنبيه صلاحية كيت", "Khotwa — Kit Expiry Alert"),
+          body: (lot.test || "") + " (" + (lot.brand || "") + " · Lot " + (lot.lot || "-") + ") " + T("ينتهي يوم ", "expires on ") + lot.expiry,
+          schedule: { at: d }
+        }]
+      });
+    } catch (e) {}
+  }
+
+  async function screen() {
+    const lots = (await KhotwaDB.getAll("lots")).sort((a, b) => (daysLeft(a.expiry) ?? 9999) - (daysLeft(b.expiry) ?? 9999));
+    const tests = [...new Set(D.map((r) => r.test_name))].sort();
+    const brands = [...new Set(D.map((r) => r.brand).filter(Boolean))].sort();
+
+    app.innerHTML =
+      ihead({ title: T("متابعة الكيتات والصلاحية", "Kit Lot & Expiry"), sub: lots.length + T(" علبة مسجّلة", " kits tracked") }) +
+      '<div class="khp-wrap">' +
+      '<div class="khp-card"><h3>' + T("إضافة علبة كيت جديدة", "Add Kit Lot") + '</h3>' +
+      '<div class="khp-row"><div class="khp-field"><label>' + T("التحليل", "Test") + '</label><input id="ltTest" list="ltTestList" placeholder="Creatinine">' +
+      '<datalist id="ltTestList">' + tests.map((n) => '<option value="' + E(n) + '">').join("") + '</datalist></div>' +
+      '<div class="khp-field"><label>' + T("البراند", "Brand") + '</label><input id="ltBr" list="ltBrList" placeholder="Spectrum">' +
+      '<datalist id="ltBrList">' + brands.map((b) => '<option value="' + E(BROF(b)) + '">').join("") + '</datalist></div></div>' +
+      '<div class="khp-row c3"><div class="khp-field"><label>Lot #</label><input id="ltLot" placeholder="LOT-884"></div>' +
+      '<div class="khp-field"><label>' + T("تاريخ الانتهاء", "Expiry") + '</label><input id="ltExp" type="date"></div>' +
+      '<div class="khp-field"><label>' + T("عدد الاختبارات المتبقية", "Tests left") + '</label><input id="ltQty" type="number" step="1" placeholder="100"></div></div>' +
+      '<div class="khp-row c3"><div class="khp-field"><label>' + T("تاريخ الفتح", "Opened") + '</label><input id="ltOpen" type="date"></div>' +
+      '<div class="khp-field"><label>' + T("معايرة قادمة", "Cal Due") + '</label><input id="ltCal" type="date"></div>' +
+      '<div class="khp-field"><label>' + T("التخزين", "Storage") + '</label><input id="ltSto" placeholder="2–8°C"></div></div>' +
+      '<div class="khp-actions"><button class="khp-btn pri" id="ltSave">' + ic("plus") + ' ' + T("حفظ الكيت", "Save Kit") + '</button></div></div>' +
+
+      '<div class="khp-tabs" id="ltFilt">' +
+      [["all", T("الكل", "All")], ["alert", T("تنبيهات", "Alerts")], ["expired", T("منتهي", "Expired")], ["ok", T("سليم", "Valid")]]
+        .map((t) => '<button class="khp-tab" data-f="' + t[0] + '" aria-pressed="' + (filter === t[0]) + '">' + t[1] + '</button>').join("") +
+      '</div><div class="khp-list" id="ltList"></div></div>' + nav("home");
+
+    document.getElementById("back").onclick = () => home();
+    document.getElementById("ltSave").onclick = async () => {
+      const test = document.getElementById("ltTest").value.trim();
+      const expiry = document.getElementById("ltExp").value;
+      if (!test || !expiry) return toast(T("أدخل اسم التحليل وتاريخ الانتهاء.", "Enter test name and expiry date."));
+      const rec = {
+        id: "lot_" + Date.now(),
+        test,
+        brand: document.getElementById("ltBr").value.trim(),
+        lot: document.getElementById("ltLot").value.trim(),
+        expiry,
+        opened: document.getElementById("ltOpen").value,
+        calDue: document.getElementById("ltCal").value,
+        qty: document.getElementById("ltQty").value === "" ? null : parseInt(document.getElementById("ltQty").value, 10),
+        storage: document.getElementById("ltSto").value.trim(),
+        ts: Date.now()
+      };
+      await KhotwaDB.put("lots", rec);
+      scheduleReminder(rec);
+      toast(T("تم حفظ الكيت وتفعيل التذكير", "Kit saved & reminder set"));
+      screen();
+    };
+
+    const paint = () => {
+      const shown = lots.filter((l) => {
+        const st = statusOf(l);
+        if (filter === "all") return true;
+        if (filter === "alert") return st.code !== "ok";
+        if (filter === "expired") return st.code === "expired";
+        return st.code === "ok";
+      });
+      const el = document.getElementById("ltList");
+      if (!shown.length) {
+        el.innerHTML = '<div class="khp-empty">' + T("لا توجد علب مطابقة للتصفية الحالية.", "No kits match this filter.") + '</div>';
+        return;
+      }
+      el.innerHTML = shown.map((l) => {
+        const st = statusOf(l);
+        return '<div class="khp-item"><div class="khp-item-top"><div><div class="khp-item-title">' + E(l.test) + (l.brand ? ' · ' + E(l.brand) : '') + '</div>' +
+          '<div class="khp-item-meta">Lot: ' + E(l.lot || "—") + ' · ' + T("انتهاء: ", "Exp: ") + E(l.expiry || "—") +
+          (l.qty != null ? ' · ' + T("المتبقي: ", "Left: ") + l.qty : '') +
+          (l.calDue ? ' · ' + T("معايرة: ", "Cal: ") + E(l.calDue) : '') +
+          (l.storage ? ' · ' + E(l.storage) : '') + '</div></div>' +
+          '<span class="khp-pill ' + st.cls + '">' + E(st.label) + '</span></div>' +
+          '<div class="khp-actions">' +
+          (l.qty != null && l.qty > 0 ? '<button class="khp-btn sm" data-dec="' + E(l.id) + '">−1 ' + T("اختبار", "Test") + '</button>' : '') +
+          '<button class="khp-btn dan sm" data-del="' + E(l.id) + '">' + ic("trash") + '</button></div></div>';
+      }).join("");
+      el.querySelectorAll("[data-dec]").forEach((b) => {
+        b.onclick = async () => {
+          const rec = lots.find((x) => x.id === b.dataset.dec);
+          if (rec && rec.qty > 0) { rec.qty -= 1; await KhotwaDB.put("lots", rec); screen(); }
+        };
+      });
+      el.querySelectorAll("[data-del]").forEach((b) => {
+        b.onclick = async () => {
+          if (!confirm(T("حذف الكيت ده؟", "Delete this kit?"))) return;
+          await KhotwaDB.del("lots", b.dataset.del);
+          screen();
+        };
+      });
+    };
+
+    document.getElementById("ltFilt").onclick = (e) => {
+      const b = e.target.closest("[data-f]");
+      if (!b) return;
+      filter = b.dataset.f;
+      app.querySelectorAll("#ltFilt .khp-tab").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      paint();
+    };
+    paint();
+    scrollTo(0, 0);
+  }
+
+  return { daysLeft, statusOf, alertCount, screen };
+})();
+
+
+/* --- compare.js --- */
+/* ================= خطوة برو — Side-by-Side Brand Compare ================= */
+const KhotwaCompare = (function () {
+  const FIELDS = [
+    ["method", "الطريقة", "Method"],
+    ["specimen", "العينة", "Specimen"],
+    ["wavelength", "الطول الموجي", "Wavelength"],
+    ["temperature", "الحرارة", "Temperature"],
+    ["ratio", "نسبة الخلط", "Ratio"],
+    ["sample_volume", "حجم العينة", "Sample vol."],
+    ["reagent_volume", "حجم الكاشف", "Reagent vol."],
+    ["incubation", "التحضين", "Incubation"],
+    ["linearity", "المدى الخطي", "Linearity"],
+    ["storage", "التخزين", "Storage"],
+    ["ref", "المدى المرجعي", "Ref. range"]
+  ];
+
+  function multiBrandTests() {
+    const map = {};
+    D.forEach((r, idx) => {
+      if (!map[r.test_name]) map[r.test_name] = [];
+      map[r.test_name].push({ idx, r });
+    });
+    return Object.keys(map).filter((k) => map[k].length >= 2).sort();
+  }
+
+  function diffFields(rows) {
+    const diffs = [];
+    FIELDS.forEach(([key]) => {
+      const vals = rows.map((r) => String(r[key] || "").trim().toLowerCase());
+      if (new Set(vals).size > 1) diffs.push(key);
+    });
+    return diffs;
+  }
+
+  function screen(preTest) {
+    const tests = multiBrandTests();
+    let selTest = preTest && tests.includes(preTest) ? preTest : tests[0];
+    let diffOnly = false;
+    let selA = 0, selB = 1, selC = -1;
+
+    function render() {
+      const rows = D.filter((r) => r.test_name === selTest);
+      if (selA >= rows.length) selA = 0;
+      if (selB >= rows.length || selB === selA) selB = rows.length > 1 ? (selA === 0 ? 1 : 0) : 0;
+      const chosen = [rows[selA], rows[selB]];
+      if (selC >= 0 && selC < rows.length && selC !== selA && selC !== selB) chosen.push(rows[selC]);
+      const diffs = diffFields(chosen);
+      const shownFields = diffOnly ? FIELDS.filter(([k]) => diffs.includes(k)) : FIELDS;
+
+      const optList = (activeIdx, allowNone) =>
+        (allowNone ? '<option value="-1">' + T("— بدون ثالث —", "— None —") + '</option>' : '') +
+        rows.map((r, i) => '<option value="' + i + '"' + (i === activeIdx ? " selected" : "") + '>' + E(BROF(r.brand)) + ' — ' + E(r.kit_title || r.method || ("#" + (i + 1))) + '</option>').join("");
+
+      app.innerHTML =
+        ihead({ title: T("مقارنة البراندات", "Compare Brands"), sub: T("اكشف الفروق فورًا قبل تغيير الكيت", "Spot differences before switching kits") }) +
+        '<div class="khp-wrap">' +
+        '<div class="khp-card">' +
+        '<div class="khp-row c1"><div class="khp-field"><label>' + T("التحليل", "Test") + '</label><select id="cmpTest">' +
+        tests.map((n) => '<option value="' + E(n) + '"' + (n === selTest ? " selected" : "") + '>' + E(AROF(n)) + ' (' + E(n) + ')</option>').join("") + '</select></div></div>' +
+        '<div class="khp-row"><div class="khp-field"><label>' + T("الكيت الأول (A)", "Kit A") + '</label><select id="cmpA">' + optList(selA, false) + '</select></div>' +
+        '<div class="khp-field"><label>' + T("الكيت الثاني (B)", "Kit B") + '</label><select id="cmpB">' + optList(selB, false) + '</select></div></div>' +
+        (rows.length >= 3 ? '<div class="khp-row c1"><div class="khp-field"><label>' + T("كيت ثالث (اختياري)", "Kit C (optional)") + '</label><select id="cmpC">' + optList(selC, true) + '</select></div></div>' : '') +
+        '<div class="khp-actions"><button class="khp-btn ' + (diffOnly ? "pri" : "") + '" id="cmpDiff">' + T("الفروقات فقط", "Differences only") + ' (' + diffs.length + ')</button>' +
+        '<button class="khp-btn" id="cmpOpen">' + T("افتح صفحة التحليل", "Open Test") + '</button></div></div>' +
+        '<div class="khp-card"><div class="khp-cmp-wrap"><table class="khp-cmp"><thead><tr><th>' + T("البند", "Field") + '</th>' +
+        chosen.map((r, i) => '<th>' + E(BROF(r.brand)) + '<div style="font-size:11px;font-weight:400;color:var(--mut)">' + E(r.kit_title || ("#" + (i + 1))) + '</div></th>').join("") +
+        '</tr></thead><tbody>' +
+        (shownFields.length ? shownFields.map(([k, ar, en]) => {
+          const isD = diffs.includes(k);
+          return '<tr' + (isD ? ' class="diff"' : '') + '><td class="lbl">' + E(T(ar, en)) + (isD ? ' ⚡' : '') + '</td>' +
+            chosen.map((r) => '<td>' + E(r[k] || "—") + '</td>').join("") + '</tr>';
+        }).join("") : '<tr><td colspan="' + (chosen.length + 1) + '" style="text-align:center;padding:18px;color:var(--ok)">' + T("متطابقين في كل البنود الأساسية ✅", "Identical across all core fields ✅") + '</td></tr>') +
+        '</tbody></table></div></div></div>' + nav("home");
+
+      document.getElementById("back").onclick = () => home();
+      document.getElementById("cmpTest").onchange = (e) => { selTest = e.target.value; selA = 0; selB = 1; selC = -1; render(); };
+      document.getElementById("cmpA").onchange = (e) => { selA = +e.target.value; render(); };
+      document.getElementById("cmpB").onchange = (e) => { selB = +e.target.value; render(); };
+      const cEl = document.getElementById("cmpC");
+      if (cEl) cEl.onchange = (e) => { selC = +e.target.value; render(); };
+      document.getElementById("cmpDiff").onclick = () => { diffOnly = !diffOnly; render(); };
+      document.getElementById("cmpOpen").onclick = () => { if (typeof show === "function") show(selTest); };
+    }
+    render();
+    scrollTo(0, 0);
+  }
+
+  return { multiBrandTests, diffFields, screen };
+})();
+
+
+/* --- troubleshoot.js --- */
+/* ================= خطوة برو — Interactive Lab Troubleshooting Wizard ================= */
+const KhotwaTroubleshoot = (function () {
+  const TREES = [
+    {
+      id: "lin",
+      ar: "النتيجة أعلى من الـ Linearity / Over-range",
+      en: "Result above Linearity / Over-range",
+      badge: "hi",
+      steps: [
+        ["1. تأكد من عدم وجود فقاعة هواء أو عكارة في الـ Cuvette", "Check for bubbles or turbidity in the cuvette and re-read optically.", "تأكد إن الجهاز ما قرأش إيرور لمبة أو عينة غير كافية."],
+        ["2. اعمل تخفيف (Dilution) بمحلول الكيت أو نورمال سالين 0.9%", "Dilute the sample using kit diluent or 0.9% normal saline.", "استخدم حاسبة تجاوز الـ Linearity لحساب أقل معامل تخفيف آمن والكميات بالميكروليتر."],
+        ["3. أعد القياس واضرب النتيجة × معامل التخفيف", "Re-run the diluted sample and multiply by the dilution factor.", "لو النتيجة لسه فوق الـ Linearity زوّد التخفيف (مثلاً 1:5 أو 1:10)."],
+        ["4. وثّق معامل التخفيف في ورقة الجلسة والملف", "Document the dilution factor in the session sheet & report.", "يفضّل مقارنة النتيجة بـ Delta Check لو للمريض قراءة سابقة."]
+      ],
+      action: { labelAr: "افتح حاسبة التخفيف", labelEn: "Open Dilution Planner", fn: () => KhotwaCalcPro.screen("dil") }
+    },
+    {
+      id: "hl",
+      ar: "عينة Hemolyzed أو Lipemic أو Icteric",
+      en: "Hemolyzed / Lipemic / Icteric Specimen",
+      badge: "wn",
+      steps: [
+        ["Hemolysis (احمرار السيرم — تحلل كرات الدم)", "Hemolysis impacts K+, AST, LDH, CK, Iron, Phosphate, Bilirubin.", "بيرفع البوتاسيوم K+ والـ AST والـ LDH والـ Phosphate والحديد بشكل كاذب، وممكن يكسر الإنسولين. لو الانحلال متوسط/شديد اطلب عينة جديدة."],
+        ["Lipemia (تعكير أبيض / حليبي — دهون عالية)", "Lipemia interferes with photometric reads, Na+, Total Protein, Hb.", "بيشتّت الضوء في القياسات الطيفية ويرفع الـ Turbidity وبيعمل Pseudohyponatremia. اعمل High-speed centrifugation أو Blank مناسب أو اطلب صيام."],
+        ["Icterus (اصفرار شديد — بيليروبين عالي)", "Icterus interferes with Creatinine (Jaffé), Cholesterol, Triglycerides, Uric Acid.", "البيليروبين يتداخل كيميائيًا وضوئيًا خاصة مع Creatinine (Jaffé). دوّن درجة الاصفرار أو استخدم طريقة Enzymatic لو متاحة."]
+      ],
+      action: { labelAr: "افتح أسباب رفض العينة", labelEn: "View Rejection Criteria", fn: () => { if (typeof rejScreen === "function") rejScreen(); } }
+    },
+    {
+      id: "qc",
+      ar: "الـ QC خرج بره الحدود (Westgard Reject)",
+      en: "QC Out of Control (Westgard Reject)",
+      badge: "hi",
+      steps: [
+        ["1. وقف تسليم نتائج المرضى فورًا", "Hold patient reporting immediately.", "ما تطلعش أي نتيجة لنفس التحليل قبل ما تفهم السبب."],
+        ["2. فرّق بين خطأ عشوائي (Random) وخطأ منهجي (Systematic)", "Differentiate random (1-3s / R-4s) vs systematic (2-2s / 4-1s / 10-x).", "لو 1-3s أو R-4s: غالبًا فقاعة، عينة قليلة، أو خطأ Pipette. لو 2-2s أو 4-1s أو 10-x: غالبًا Reagent خرب، Calibrator، أو درجة حرارة."],
+        ["3. أعد تشغيل كنترول طازج (Fresh aliquot)", "Re-run with a fresh control aliquot.", "لو رجع In Control كان خطأ تحضير/عشوائي. لو لسه بره → الخطوة التالية."],
+        ["4. افحص الكاشف، تاريخ الصلاحية، الماء المقطر، وحرارة الحضانة", "Inspect reagent expiry, DI water, pipette tips, and incubator temp.", "اعمل Recalibration بكالبراتور سليم، وبعدها أعد تشغيل الكنترول."],
+        ["5. وثّق الإجراء التصحيحي (Corrective Action)", "Document the corrective action in QC log.", "سجّل الملاحظة جنب القراءة في سجل ضبط الجودة."]
+      ],
+      action: { labelAr: "افتح ضبط الجودة (QC)", labelEn: "Open QC Chart", fn: () => KhotwaQC.qcScreen() }
+    },
+    {
+      id: "blank",
+      ar: "قراءة الـ Blank عالية أو الكيرف واقع",
+      en: "High Reagent Blank / Failed Calibration",
+      badge: "wn",
+      steps: [
+        ["1. راجع درجة حرارة الحفظ والصلاحية للكاشف", "Check reagent storage temp and expiration.", "التعرض للضوء أو الحرارة بيرفع امتصاص الـ Blank (خاصة الكيتات الإنزيمية والـ Glucose/Cholesterol)."],
+        ["2. تأكد من نقاء الماء المقطر (Deionized Water) ونظافة الـ Cuvette", "Verify DI water purity and cuvette cleanliness.", "غيّر الكوفيت أو اعمل Water Blank جديد للتأكد من لمبة الجهاز."],
+        ["3. راجع الفلتر / الطول الموجي ونسبة الخلط", "Confirm wavelength filter and mixing ratio.", "كتير من أخطاء الفشل بتكون طول موجي غلط أو خلط حجم كاشف مختلف عن نشرة البراند."],
+        ["4. راجع مقارنة البراندات لو غيّرت الشركة قريب", "Compare brand inserts if you recently switched kits.", "استخدم أداة مقارنة البراندات للتأكد من الفروق."]
+      ],
+      action: { labelAr: "افتح مقارنة البراندات", labelEn: "Open Brand Compare", fn: () => KhotwaCompare.screen() }
+    }
+  ];
+
+  let openId = "lin";
+
+  function screen(id) {
+    if (id && TREES.some((t) => t.id === id)) openId = id;
+    const t = TREES.find((x) => x.id === openId) || TREES[0];
+    app.innerHTML =
+      ihead({ title: T("معالج حل المشاكل", "Troubleshooting Wizard"), sub: T("خطوات تشخيصية فورية جوه المعمل", "Rapid benchside diagnostics") }) +
+      '<div class="khp-wrap">' +
+      '<div class="khp-tabs" id="trTabs">' +
+      TREES.map((x) => '<button class="khp-tab" data-id="' + x.id + '" aria-pressed="' + (x.id === openId) + '">' + E(T(x.ar, x.en).split("—")[0].slice(0, 26)) + '</button>').join("") +
+      '</div>' +
+      '<div class="khp-card"><h3>' + ic("alert") + ' ' + E(T(t.ar, t.en)) + '</h3>' +
+      t.steps.map((s) => '<div class="khp-tree-step"><b>' + E(T(s[0], s[1])) + '</b><p>' + E(s[2]) + '</p></div>').join("") +
+      '<div class="khp-actions"><button class="khp-btn pri" id="trAct">' + E(T(t.action.labelAr, t.action.labelEn)) + '</button></div></div></div>' + nav("home");
+    document.getElementById("back").onclick = () => home();
+    document.getElementById("trTabs").onclick = (e) => {
+      const b = e.target.closest("[data-id]");
+      if (!b) return;
+      screen(b.dataset.id);
+    };
+    document.getElementById("trAct").onclick = () => t.action.fn();
+    scrollTo(0, 0);
+  }
+
+  return { TREES, screen };
+})();
+
+
+/* --- profile_pdf.js --- */
+/* ================= خطوة برو — Lab Profile & Upgraded PDF Delivery ================= */
+const KhotwaProfilePDF = (function () {
+  const DEF_PROFILE = {
+    id: "lab_profile",
+    name: "",
+    branch: "",
+    phone: "",
+    address: "",
+    tech: "",
+    footer: "تُراجع النتائج مع التاريخ المرضي والطبيب المعالج.",
+    logo: ""
+  };
+
+  async function getProfile() {
+    const rec = await KhotwaDB.get("meta", "lab_profile");
+    return Object.assign({}, DEF_PROFILE, rec || {});
+  }
+
+  async function saveProfile(p) {
+    return KhotwaDB.put("meta", Object.assign({}, DEF_PROFILE, p, { id: "lab_profile", ts: Date.now() }));
+  }
+
+  /* مشاركة / حفظ الملف عبر Capacitor Filesystem+Share إن وُجدا، ثم Web Share API، ثم Download */
+  async function deliverFile(blob, filename, title) {
+    try {
+      const cap = window.Capacitor && window.Capacitor.Plugins;
+      if (cap && cap.Filesystem && cap.Share) {
+        const b64 = await new Promise((res, rej) => {
+          const fr = new FileReader();
+          fr.onload = () => res(String(fr.result).split(",")[1] || "");
+          fr.onerror = rej;
+          fr.readAsDataURL(blob);
+        });
+        const wr = await cap.Filesystem.writeFile({
+          path: filename,
+          data: b64,
+          directory: "CACHE"
+        });
+        await cap.Share.share({ title: title || filename, url: wr.uri });
+        toast(T("تم فتح قائمة المشاركة", "Share sheet opened"));
+        return true;
+      }
+    } catch (e) {}
+
+    try {
+      const file = new File([blob], filename, { type: blob.type || "application/pdf" });
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: title || filename });
+        toast(T("تم تجهيز الملف للمشاركة", "File ready to share"));
+        return true;
+      }
+    } catch (e) {
+      if (e && e.name === "AbortError") return true;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 25000);
+    toast(T("تم تنزيل الملف: ", "Downloaded: ") + filename);
+    return true;
+  }
+
+  /* توليد تقرير PDF لـ Levey-Jennings مع بيانات المعمل واللوجو */
+  async function exportQcPdf(def, runs, stats, evals) {
+    try {
+      if (typeof pdfNewPage !== "function" || typeof pdfBuild !== "function") {
+        return toast(T("محرك PDF غير متاح حاليًا.", "PDF engine unavailable."));
+      }
+      const prof = await getProfile();
+      const pages = [];
+      let p = pdfNewPage(pages);
+      const x = p.x;
+      let y = 76;
+
+      // Lab Profile Header
+      x.direction = "rtl";
+      x.textAlign = "right";
+      if (prof.logo) {
+        try {
+          const im = await new Promise((res) => {
+            const img = new Image();
+            img.onload = () => res(img);
+            img.onerror = () => res(null);
+            img.src = prof.logo;
+          });
+          if (im) x.drawImage(im, 64, 56, 86, 86);
+        } catch (e) {}
+      }
+      x.fillStyle = "#0E6B5C";
+      x.font = pdfFont(700, 34);
+      x.fillText(prof.name || T("تقرير ضبط الجودة — خطوة", "QC Report — Khotwa"), PDF_CW - PDF_MG, y);
+      y += 38;
+      x.fillStyle = "#42524E";
+      x.font = pdfFont(400, 20);
+      const metaLine = [prof.branch, prof.phone, prof.address].filter(Boolean).join(" · ");
+      if (metaLine) { x.fillText(metaLine, PDF_CW - PDF_MG, y); y += 28; }
+      x.fillText(T("تقرير Levey-Jennings — ", "Levey-Jennings Report — ") + def.analyte + " (" + def.level + ")", PDF_CW - PDF_MG, y);
+      y += 30;
+      x.fillStyle = "#111C1A";
+      x.font = pdfFont(600, 20);
+      x.fillText("Lot: " + (def.lot || "—") + "  |  Target Mean: " + def.mean + "  |  SD: " + def.sd + "  |  N=" + stats.n + "  CV=" + stats.cv + "%  Bias=" + stats.bias + "%", PDF_CW - PDF_MG, y);
+      y += 28;
+      if (prof.tech) { x.fillText(T("الفني / المشرف: ", "Analyst: ") + prof.tech, PDF_CW - PDF_MG, y); y += 26; }
+
+      // Divider
+      x.strokeStyle = "#0E6B5C";
+      x.lineWidth = 3;
+      x.beginPath(); x.moveTo(PDF_MG, y); x.lineTo(PDF_CW - PDF_MG, y); x.stroke();
+      y += 36;
+
+      // Draw LJ Chart directly on canvas
+      const cx0 = 96, cy0 = y, cw = PDF_CW - 160, ch = 360;
+      const yOf = (zVal) => cy0 + ((3.6 - Math.max(-3.6, Math.min(3.6, zVal))) / 7.2) * ch;
+      x.fillStyle = "#FAF8F2";
+      x.fillRect(cx0, cy0, cw, ch);
+      x.fillStyle = "rgba(23,122,85,0.08)";
+      x.fillRect(cx0, yOf(2), cw, yOf(-2) - yOf(2));
+      x.direction = "ltr";
+      x.textAlign = "right";
+      [
+        [3, "#B02A1E", "+3SD"], [2, "#8F5600", "+2SD"], [1, "#CFC7B6", "+1SD"],
+        [0, "#177A55", "Mean"], [-1, "#CFC7B6", "-1SD"], [-2, "#8F5600", "-2SD"], [-3, "#B02A1E", "-3SD"]
+      ].forEach(([z, col, lbl]) => {
+        const ly = yOf(z);
+        x.strokeStyle = col; x.lineWidth = z === 0 ? 2.5 : 1.5;
+        x.beginPath(); x.moveTo(cx0, ly); x.lineTo(cx0 + cw, ly); x.stroke();
+        x.fillStyle = "#42524E"; x.font = pdfFont(600, 16);
+        x.fillText(lbl, cx0 - 8, ly + 6);
+      });
+      if (runs.length > 0) {
+        const xOf = (i) => runs.length === 1 ? cx0 + cw / 2 : cx0 + (i / (runs.length - 1)) * cw;
+        if (runs.length > 1) {
+          x.strokeStyle = "#0E6B5C"; x.lineWidth = 3;
+          x.beginPath();
+          evals.forEach((ev, i) => {
+            if (i === 0) x.moveTo(xOf(i), yOf(ev.z));
+            else x.lineTo(xOf(i), yOf(ev.z));
+          });
+          x.stroke();
+        }
+        evals.forEach((ev, i) => {
+          x.fillStyle = ev.status === "reject" ? "#B02A1E" : ev.status === "warn" ? "#8F5600" : "#0E6B5C";
+          x.beginPath(); x.arc(xOf(i), yOf(ev.z), 7, 0, Math.PI * 2); x.fill();
+        });
+      }
+      y += ch + 46;
+
+      // Readings Table
+      x.direction = "rtl";
+      x.textAlign = "right";
+      x.fillStyle = "#111C1A";
+      x.font = pdfFont(700, 22);
+      x.fillText(T("آخر القراءات (Westgard Evaluation)", "Recent Readings (Westgard Evaluation)"), PDF_CW - PDF_MG, y);
+      y += 32;
+      x.font = pdfFont(400, 18);
+      runs.slice().reverse().slice(0, 24).forEach((r) => {
+        if (y > PDF_CH - 110) { p = pdfNewPage(pages); y = 76; }
+        const idx = runs.indexOf(r);
+        const ev = evals[idx];
+        p.x.fillStyle = ev.status === "reject" ? "#B02A1E" : ev.status === "warn" ? "#8F5600" : "#111C1A";
+        p.x.direction = "rtl";
+        p.x.textAlign = "right";
+        p.x.font = pdfFont(ev.status === "ok" ? 400 : 700, 18);
+        const line = r.date + "  |  " + r.value + " " + (def.unit || "") + "  |  Z=" + ev.z + "  |  " + (ev.rules.length ? ev.rules.join(", ") : "OK") + (r.note ? "  (" + r.note + ")" : "");
+        p.x.fillText(line, PDF_CW - PDF_MG, y);
+        y += 28;
+      });
+
+      // Footer
+      p.x.fillStyle = "#5E6C68";
+      p.x.font = pdfFont(400, 16);
+      p.x.fillText((prof.footer || "") + " — " + new Date().toLocaleDateString("ar-EG"), PDF_CW - PDF_MG, PDF_CH - 42);
+
+      pages.forEach((pg) => {
+        if (!pg.jpeg) pg.jpeg = pg.c.toDataURL("image/jpeg", 0.88).split(",")[1];
+      });
+      const blob = new Blob([pdfBuild(pages)], { type: "application/pdf" });
+      await deliverFile(blob, "khotwa-qc-" + (def.analyte || "report").replace(/\s+/g, "_") + ".pdf", "QC Report");
+    } catch (e) {
+      toast(T("تعذّر توليد تقرير PDF.", "Failed to generate QC PDF."));
+    }
+  }
+
+  function compressLogo(file) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onerror = rej;
+      fr.onload = () => {
+        const im = new Image();
+        im.onerror = rej;
+        im.onload = () => {
+          const max = 256;
+          const sc = Math.min(1, max / Math.max(im.width, im.height));
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(im.width * sc));
+          c.height = Math.max(1, Math.round(im.height * sc));
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL("image/png"));
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  async function screen() {
+    const prof = await getProfile();
+    app.innerHTML =
+      ihead({ title: T("بروفايل المعمل والـ PDF", "Lab Profile & PDF"), sub: T("يظهر تلقائيًا في تقارير PDF", "Stamped onto PDF reports") }) +
+      '<div class="khp-wrap">' +
+      '<div class="khp-card"><h3>' + T("بيانات المعمل", "Lab Identity") + '</h3>' +
+      '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">' +
+      '<div class="khp-logo-prev" id="lpPrev">' + (prof.logo ? '<img src="' + prof.logo + '" alt="logo">' : ic("flask")) + '</div>' +
+      '<div><input type="file" id="lpFile" accept="image/*" hidden>' +
+      '<button class="khp-btn sm pri" id="lpUp">' + ic("camera") + ' ' + T("رفع لوجو", "Upload Logo") + '</button> ' +
+      (prof.logo ? '<button class="khp-btn sm dan" id="lpRm">' + ic("trash") + '</button>' : '') +
+      '<div class="khp-note">' + T("يتصغّر تلقائيًا ويُحفظ محليًا في IndexedDB.", "Auto-resized and saved locally in IndexedDB.") + '</div></div></div>' +
+      '<div class="khp-row"><div class="khp-field"><label>' + T("اسم المعمل", "Lab Name") + '</label><input id="lpName" value="' + E(prof.name) + '" placeholder="معمل النور للتحاليل"></div>' +
+      '<div class="khp-field"><label>' + T("الفرع / القسم", "Branch / Dept") + '</label><input id="lpBr" value="' + E(prof.branch) + '" placeholder="Chemistry"></div></div>' +
+      '<div class="khp-row"><div class="khp-field"><label>' + T("التليفون", "Phone") + '</label><input id="lpPh" value="' + E(prof.phone) + '" placeholder="010..."></div>' +
+      '<div class="khp-field"><label>' + T("اسم الفني / المشرف", "Technician / Supervisor") + '</label><input id="lpTech" value="' + E(prof.tech) + '"></div></div>' +
+      '<div class="khp-row c1"><div class="khp-field"><label>' + T("العنوان", "Address") + '</label><input id="lpAddr" value="' + E(prof.address) + '"></div></div>' +
+      '<div class="khp-row c1"><div class="khp-field"><label>' + T("تذييل التقرير", "Report Footer") + '</label><textarea id="lpFoot">' + E(prof.footer) + '</textarea></div></div>' +
+      '<div class="khp-actions"><button class="khp-btn pri" id="lpSave">' + ic("check") + ' ' + T("حفظ البروفايل", "Save Profile") + '</button></div></div>' +
+      '<div class="khp-card"><h3>' + T("ملاحظة مشاركة الـ PDF على أندرويد", "Android PDF Share Note") + '</h3>' +
+      '<p class="khp-sub">' + T("المحرك يدعم تلقائيًا @capacitor/filesystem + @capacitor/share عند توفرهم في الـ APK، ويرجع تلقائيًا لـ Web Share API أو التنزيل المباشر.", "Automatically uses @capacitor/filesystem + @capacitor/share when installed, falling back to Web Share API or direct download.") + '</p></div></div>' + nav("set");
+    document.getElementById("back").onclick = () => settingsScreen();
+    let logoData = prof.logo;
+    document.getElementById("lpUp").onclick = () => document.getElementById("lpFile").click();
+    document.getElementById("lpFile").onchange = async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        logoData = await compressLogo(f);
+        document.getElementById("lpPrev").innerHTML = '<img src="' + logoData + '" alt="logo">';
+      } catch (err) { toast(T("تعذّر قراءة الصورة", "Failed to read image")); }
+    };
+    const rm = document.getElementById("lpRm");
+    if (rm) rm.onclick = () => { logoData = ""; document.getElementById("lpPrev").innerHTML = ic("flask"); };
+    document.getElementById("lpSave").onclick = async () => {
+      await saveProfile({
+        name: document.getElementById("lpName").value.trim(),
+        branch: document.getElementById("lpBr").value.trim(),
+        phone: document.getElementById("lpPh").value.trim(),
+        tech: document.getElementById("lpTech").value.trim(),
+        address: document.getElementById("lpAddr").value.trim(),
+        footer: document.getElementById("lpFoot").value.trim(),
+        logo: logoData
+      });
+      toast(T("اتحفظ بروفايل المعمل ✅", "Lab profile saved ✅"));
+    };
+    scrollTo(0, 0);
+  }
+
+  return { getProfile, saveProfile, deliverFile, exportQcPdf, screen };
+})();
+
+
+/* --- handsfree.js --- */
+/* ================= خطوة برو — Hands-Free / Glove Mode ================= */
+const KhotwaGlove = (function () {
+  let activeEl = null;
+  let rec = null;
+  let voiceOn = false;
+  let wake = null;
+  let tick = null;
+
+  async function lockScreen() {
+    try {
+      if ("wakeLock" in navigator) wake = await navigator.wakeLock.request("screen");
+    } catch (e) {}
+  }
+  function unlockScreen() {
+    try { if (wake) { wake.release(); wake = null; } } catch (e) {}
+  }
+
+  function stopVoice() {
+    voiceOn = false;
+    try { if (rec) { rec.onend = null; rec.stop(); rec = null; } } catch (e) {}
+  }
+
+  function close() {
+    stopVoice();
+    unlockScreen();
+    clearInterval(tick); tick = null;
+    if (activeEl) { activeEl.remove(); activeEl = null; }
+  }
+
+  function openFromWM() {
+    if (typeof WM === "undefined" || !WM || !WM.steps || !WM.steps.length) {
+      return toast(T("افتح طريقة عمل تحليل الأول لتشغيل وضع الجلافز.", "Open a test Work Mode first to launch Glove Mode."));
+    }
+    close();
+    lockScreen();
+    const div = document.createElement("div");
+    div.className = "khp-glove";
+    activeEl = div;
+    document.body.appendChild(div);
+
+    const draw = () => {
+      if (!activeEl || !WM) return close();
+      const st = WM.steps[WM.i];
+      const n = WM.steps.length;
+      const d = typeof durOf === "function" ? durOf(st.text) : null;
+      const tmClk = document.getElementById("wmclock");
+      const clkTxt = d ? (tmClk ? tmClk.textContent : clockT(d.secs)) : "";
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      div.innerHTML =
+        '<div class="khp-glove-top"><div><div class="khp-glove-step">' + E(WM.title) + ' — ' + T("خطوة ", "Step ") + (WM.i + 1) + ' / ' + n + '</div></div>' +
+        '<button class="khp-btn" id="glClose" style="background:rgba(255,255,255,.15);color:#fff;border:0">' + ic("close") + ' ' + T("خروج", "Exit") + '</button></div>' +
+        '<div class="khp-glove-txt"><div>' + E(st.text || "") + '</div>' +
+        (clkTxt ? '<div class="khp-glove-timer" id="glClk">' + E(clkTxt) + '</div>' : '') + '</div>' +
+        '<div class="khp-glove-bar">' +
+        '<button class="khp-gbtn" id="glPrev"' + (WM.i <= 0 ? ' disabled' : '') + '>→ ' + T("السابق", "Prev") + '</button>' +
+        '<button class="khp-gbtn pri" id="glNext"' + (WM.i >= n - 1 ? ' disabled' : '') + '>' + T("التالي", "Next") + ' ←</button>' +
+        '<button class="khp-gbtn acc" id="glRead">' + ic("speak") + ' ' + T("اقرأ الخطوة", "Read") + '</button>' +
+        (d ? '<button class="khp-gbtn" id="glTim">' + ic("timer") + ' ' + T("ابدأ / وقف", "Start / Pause") + '</button>' : '<button class="khp-gbtn" disabled>' + T("بدون مؤقت", "No timer") + '</button>') +
+        (SR ? '<button class="khp-gbtn full voice' + (voiceOn ? ' on' : '') + '" id="glVoice">' + ic("speak") + ' ' + (voiceOn ? T("جارٍ الاستماع: قل «التالي / السابق / اقرأ / ابدأ»", "Listening: say Next / Prev / Read / Start") : T("تفعيل الأوامر الصوتية", "Enable Voice Commands")) + '</button>' : '') +
+        '</div>';
+
+      div.querySelector("#glClose").onclick = close;
+      div.querySelector("#glPrev").onclick = () => { if (WM.i > 0) { goStep(WM.i - 1); draw(); } };
+      div.querySelector("#glNext").onclick = () => { if (WM.i < WM.steps.length - 1) { goStep(WM.i + 1); draw(); } };
+      div.querySelector("#glRead").onclick = () => {
+        if (typeof ttsSay === "function") ttsSay(WM.title + ". " + (st.text || ""), true);
+      };
+      const tbtn = div.querySelector("#glTim");
+      if (tbtn && d) tbtn.onclick = () => {
+        if (typeof TM !== "undefined" && TM.run) {
+          tPause();
+        } else {
+          if (typeof TM !== "undefined" && TM.total <= 0) {
+            TM.total = d.secs;
+            TM.left = d.secs;
+          }
+          tStart();
+        }
+      };
+      const vbtn = div.querySelector("#glVoice");
+      if (vbtn && SR) vbtn.onclick = () => {
+        if (voiceOn) { stopVoice(); draw(); return; }
+        try {
+          rec = new SR();
+          rec.lang = LANG === "en" ? "en-US" : "ar-EG";
+          rec.continuous = true;
+          rec.interimResults = false;
+          voiceOn = true;
+          rec.onresult = (e) => {
+            const phrase = String(e.results[e.results.length - 1][0].transcript || "").toLowerCase();
+            if (/التالي|بعده|next/.test(phrase) && WM.i < WM.steps.length - 1) { goStep(WM.i + 1); draw(); }
+            else if (/السابق|رجوع|prev|back/.test(phrase) && WM.i > 0) { goStep(WM.i - 1); draw(); }
+            else if (/اقرا|اقرأ|read|صوت/.test(phrase)) { if (typeof ttsSay === "function") ttsSay(WM.title + ". " + (WM.steps[WM.i].text || ""), true); }
+            else if (/ابدا|ابدأ|شغل|start/.test(phrase) && d) {
+              if (typeof TM !== "undefined" && TM.total <= 0) { TM.total = d.secs; TM.left = d.secs; }
+              tStart();
+            }
+            else if (/وقف|استوب|pause|stop/.test(phrase)) tPause();
+          };
+          rec.onend = () => { if (voiceOn) { try { rec.start(); } catch (err) {} } };
+          rec.start();
+          draw();
+        } catch (err) {
+          stopVoice();
+          toast(T("الأوامر الصوتية غير متاحة على هذا الجهاز.", "Voice commands unavailable on this device."));
+          draw();
+        }
+      };
+    };
+
+    draw();
+    tick = setInterval(() => {
+      const glClk = activeEl && activeEl.querySelector("#glClk");
+      const wmClk = document.getElementById("wmclock");
+      if (glClk && wmClk) glClk.textContent = wmClk.textContent;
+    }, 350);
+  }
+
+  return { openFromWM, close };
+})();
+
+
+/* --- backup_pro.js --- */
+/* ================= خطوة برو — Unified Backup & Restore ================= */
+const KhotwaBackup = (function () {
+  const LS_KEYS = [
+    "khotwa.user.v1", "khotwa.recent", "khotwa.theme", "khotwa.lang",
+    "khotwa.session.v1", "khotwa.tts.v1", "fav"
+  ];
+
+  async function buildPayload() {
+    const ls = {};
+    LS_KEYS.forEach((k) => {
+      try { const v = localStorage.getItem(k); if (v != null) ls[k] = v; } catch (e) {}
+    });
+    const db = {};
+    for (const s of KhotwaDB.STORES) {
+      db[s] = await KhotwaDB.getAll(s);
+    }
+    return {
+      app: "khotwa",
+      kind: "full-backup",
+      version: typeof APP_VER === "string" ? APP_VER : "1.21.0",
+      exportedAt: new Date().toISOString(),
+      ls,
+      db
+    };
+  }
+
+  function validatePayload(data) {
+    if (!data || typeof data !== "object") return false;
+    if (data.app !== "khotwa" || data.kind !== "full-backup") return false;
+    if (!data.db || typeof data.db !== "object") return false;
+    return true;
+  }
+
+  async function restorePayload(data, mode) {
+    if (!validatePayload(data)) throw new Error("invalid backup file");
+    if (data.ls && typeof data.ls === "object") {
+      Object.keys(data.ls).forEach((k) => {
+        if (LS_KEYS.includes(k)) {
+          try { localStorage.setItem(k, String(data.ls[k])); } catch (e) {}
+        }
+      });
+    }
+    for (const s of KhotwaDB.STORES) {
+      if (mode === "replace") await KhotwaDB.clear(s);
+      const rows = Array.isArray(data.db[s]) ? data.db[s] : [];
+      for (const r of rows) {
+        if (r && r.id != null) await KhotwaDB.put(s, r);
+      }
+    }
+    try { if (typeof loadUser === "function") loadUser(); } catch (e) {}
+    try { if (typeof reindex === "function") reindex(); } catch (e) {}
+    return true;
+  }
+
+  async function screen() {
+    const st = await KhotwaDB.stats();
+    const kb = Math.round(st.estimateBytes / 1024);
+    app.innerHTML =
+      ihead({ title: T("النسخ الاحتياطي والتخزين", "Backup & Storage"), sub: st.engine + " · ~" + kb + " KB" }) +
+      '<div class="khp-wrap">' +
+      '<div class="khp-card"><h3>' + T("حالة التخزين المحلي (بدون سيرفر)", "Local Storage Status") + '</h3>' +
+      '<div class="khp-statgrid">' +
+      '<div class="khp-stat"><b>' + (st.counts.archive || 0) + '</b><small>' + T("جلسات", "Archive") + '</small></div>' +
+      '<div class="khp-stat"><b>' + (st.counts.qc_defs || 0) + '</b><small>QC Defs</small></div>' +
+      '<div class="khp-stat"><b>' + (st.counts.qc_runs || 0) + '</b><small>QC Runs</small></div>' +
+      '<div class="khp-stat"><b>' + (st.counts.lots || 0) + '</b><small>' + T("كيتات", "Kits") + '</small></div></div>' +
+      '<p class="khp-sub">' + T("المحرك الفعّال: ", "Active engine: ") + '<b>' + E(st.engine) + '</b> · ' + T("الصور المرحّلة: ", "Migrated photos: ") + (st.counts.photos || 0) + '</p>' +
+      '<div class="khp-actions"><button class="khp-btn sm" id="bkMig">' + T("ترحيل الصور إلى IndexedDB", "Migrate Photos to IndexedDB") + '</button></div></div>' +
+
+      '<div class="khp-card"><h3>' + T("تصدير نسخة احتياطية شاملة", "Export Full Backup") + '</h3>' +
+      '<p class="khp-sub">' + T("يجمع كل بياناتك (إضافاتك، المثبتات، أرشيف الجلسات، ضبط الجودة QC، سجل الصلاحية، وبروفايل المعمل) في ملف JSON واحد.", "Bundles user tests, pins, session archive, QC definitions & readings, kit expiry tracker, and lab profile into one JSON file.") + '</p>' +
+      '<div class="khp-actions"><button class="khp-btn pri" id="bkExp">' + ic("download") + ' ' + T("تصدير النسخة", "Export Backup") + '</button></div></div>' +
+
+      '<div class="khp-card"><h3>' + T("استيراد نسخة احتياطية", "Import Backup") + '</h3>' +
+      '<div class="khp-row c1"><div class="khp-field"><label>' + T("وضع الاستيراد", "Import Mode") + '</label><select id="bkMode">' +
+      '<option value="merge">' + T("دمج مع البيانات الحالية (آمن)", "Merge with current data (Safe)") + '</option>' +
+      '<option value="replace">' + T("استبدال كامل للبيانات", "Replace all data") + '</option></select></div></div>' +
+      '<input type="file" id="bkFile" accept="application/json,.json" hidden>' +
+      '<div class="khp-actions"><button class="khp-btn acc" id="bkImp">' + ic("plus") + ' ' + T("اختر ملف النسخة", "Choose Backup File") + '</button></div></div></div>' + nav("set");
+
+    document.getElementById("back").onclick = () => settingsScreen();
+    document.getElementById("bkMig").onclick = async () => {
+      const n = await KhotwaDB.migratePhotos();
+      toast(n ? T("تم ترحيل " + n + " صورة بنجاح", "Migrated " + n + " photo(s)") : T("كل الصور مرحّلة بالفعل أو لا توجد صور قديمة.", "No new photos to migrate."));
+      screen();
+    };
+    document.getElementById("bkExp").onclick = async () => {
+      const payload = await buildPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const fname = "khotwa-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      await KhotwaProfilePDF.deliverFile(blob, fname, "Khotwa Backup");
+    };
+    document.getElementById("bkImp").onclick = () => document.getElementById("bkFile").click();
+    document.getElementById("bkFile").onchange = async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        const text = await f.text();
+        const data = JSON.parse(text);
+        if (!validatePayload(data)) return toast(T("ملف غير صالح.", "Invalid backup file."));
+        const mode = document.getElementById("bkMode").value;
+        if (mode === "replace" && !confirm(T("سيتم استبدال كل البيانات الحالية. متأكد؟", "All current data will be replaced. Continue?"))) return;
+        await restorePayload(data, mode);
+        toast(T("تم استرجاع النسخة الاحتياطية ✅", "Backup restored ✅"));
+        screen();
+      } catch (err) {
+        toast(T("فشل استيراد الملف — تأكد إنه JSON صحيح.", "Import failed — check JSON file."));
+      }
+    };
+    scrollTo(0, 0);
+  }
+
+  return { buildPayload, validatePayload, restorePayload, screen };
+})();
+
+
+/* --- hub.js --- */
+/* ================= خطوة برو — Hub & Seamless UI Integration ================= */
+(function () {
+  /* 1) Auto-archive closed sessions into IndexedDB */
+  if (typeof ssClose === "function" && !window.__khpSsCloseWrapped) {
+    window.__khpSsCloseWrapped = true;
+    const origSsClose = ssClose;
+    window.ssClose = function (s) {
+      const wasClosed = s && s.closed;
+      const ret = origSsClose.apply(this, arguments);
+      if (s && s.closed && !wasClosed) {
+        KhotwaQC.archiveSession(s).catch(() => {});
+      }
+      return ret;
+    };
+  }
+
+  /* 2) Inject Pro Tools grid seamlessly on Home screen */
+  function mountHomePro() {
+    const hb = document.getElementById("homebar");
+    if (!hb || document.getElementById("khpHomeSec")) return;
+    const sec = document.createElement("div");
+    sec.id = "khpHomeSec";
+    sec.innerHTML =
+      '<div class="sect"><h2>' + T("خطوة برو — أدوات المعمل", "Khotwa Pro — Lab Tools") + '</h2><span class="rule"></span></div>' +
+      '<div class="khp-grid">' +
+      '<button class="khp-tile" data-khp="qc"><span class="khp-tile-ic ok">' + ic("target") + '</span><span class="khp-tile-tx"><b>' + T("ضبط الجودة (QC)", "QC & Levey-Jennings") + '</b><small>Westgard &amp; CV%</small></span></button>' +
+      '<button class="khp-tile" data-khp="lot"><span class="khp-tile-ic wn">' + ic("clock") + '</span><span class="khp-tile-tx"><b>' + T("صلاحية الكيتات", "Lot & Expiry") + '</b><small>' + T("متابعة وتشغيلات", "Track lots & stock") + '</small></span><span class="khp-badge wn" id="khpLotB" hidden>0</span></button>' +
+      '<button class="khp-tile" data-khp="cmp"><span class="khp-tile-ic">' + ic("list") + '</span><span class="khp-tile-tx"><b>' + T("مقارنة البراندات", "Compare Brands") + '</b><small>' + T("فروق الكيتات فورًا", "Side-by-side diffs") + '</small></span></button>' +
+      '<button class="khp-tile" data-khp="calc"><span class="khp-tile-ic ac">' + ic("calc") + '</span><span class="khp-tile-tx"><b>' + T("الحاسبات المتقدمة", "Pro Calculators") + '</b><small>Linearity · eGFR · Ca</small></span></button>' +
+      '<button class="khp-tile" data-khp="trb"><span class="khp-tile-ic hi">' + ic("alert") + '</span><span class="khp-tile-tx"><b>' + T("حل المشاكل", "Troubleshooting") + '</b><small>' + T("انحلال · QC · Linearity", "Hemolysis · QC") + '</small></span></button>' +
+      '<button class="khp-tile" data-khp="arc"><span class="khp-tile-ic">' + ic("book") + '</span><span class="khp-tile-tx"><b>' + T("أرشيف الجلسات", "Session Archive") + '</b><small>' + T("سجل كامل وبحث", "Full IndexedDB log") + '</small></span></button>' +
+      '</div>';
+    hb.parentNode.insertBefore(sec, hb);
+    sec.querySelectorAll("[data-khp]").forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.khp;
+        if (k === "qc") KhotwaQC.qcScreen();
+        else if (k === "lot") KhotwaLot.screen();
+        else if (k === "cmp") KhotwaCompare.screen();
+        else if (k === "calc") KhotwaCalcPro.screen();
+        else if (k === "trb") KhotwaTroubleshoot.screen();
+        else if (k === "arc") KhotwaQC.archiveScreen();
+      };
+    });
+    KhotwaLot.alertCount().then((n) => {
+      const badge = document.getElementById("khpLotB");
+      if (badge && n > 0) { badge.textContent = n; badge.hidden = false; }
+    }).catch(() => {});
+  }
+
+  /* 3) Inject Pro card into Settings screen */
+  function mountSettingsPro() {
+    const foot = app.querySelector(".verfoot");
+    if (!foot || document.getElementById("khpSetCard")) return;
+    const card = document.createElement("section");
+    card.id = "khpSetCard";
+    card.className = "setc";
+    card.innerHTML =
+      '<div class="seth">' + T("خطوة برو — المعمل والتخزين", "Khotwa Pro — Lab & Storage") + '</div>' +
+      setRow({ ic: "flask", t: T("بروفايل المعمل والـ PDF", "Lab Profile & PDF"), h: T("اسم المعمل واللوجو والتذييل لتقارير PDF.", "Lab name, logo & footer for PDF reports."), k: "khp_prof" }) +
+      setRow({ ic: "download", t: T("النسخ الاحتياطي والتخزين", "Backup & IndexedDB"), h: T("نسخ/استرجاع شامل لكل بيانات التطبيق والـ QC.", "Export/import all data, QC, lots & archive."), k: "khp_bk" }) +
+      setRow({ ic: "target", t: T("ضبط الجودة (QC)", "Quality Control (QC)"), h: T("Levey-Jennings + Westgard Rules", "Levey-Jennings + Westgard Rules"), k: "khp_qc" });
+    foot.parentNode.insertBefore(card, foot);
+    card.querySelectorAll("[data-set]").forEach((bt) => {
+      bt.onclick = () => {
+        const k = bt.dataset.set;
+        if (k === "khp_prof") KhotwaProfilePDF.screen();
+        else if (k === "khp_bk") KhotwaBackup.screen();
+        else if (k === "khp_qc") KhotwaQC.qcScreen();
+      };
+    });
+  }
+
+  /* 4) Inject "Compare Brands" button on multi-brand test detail screen */
+  function mountCompareBtn() {
+    const ihh = app.querySelector(".ihh");
+    const enEl = app.querySelector(".dhead h1 .en");
+    if (!ihh || !enEl || document.getElementById("khpCmpBtn")) return;
+    const testName = enEl.textContent.trim();
+    const rows = D.filter((r) => r.test_name === testName);
+    if (rows.length < 2) return;
+    const b = document.createElement("button");
+    b.id = "khpCmpBtn";
+    b.className = "btn";
+    b.innerHTML = ic("list") + " " + T("قارن البراندات (" + rows.length + ")", "Compare (" + rows.length + ")");
+    b.onclick = () => KhotwaCompare.screen(testName);
+    ihh.appendChild(b);
+  }
+
+  /* 5) Inject "Glove Mode" button inside active Work Mode (#wm) */
+  function mountGloveBtn() {
+    const wm = document.getElementById("wm");
+    const top = wm && wm.querySelector(".wm-top");
+    if (!top || top.querySelector("#khpGlBtn")) return;
+    const b = document.createElement("button");
+    b.id = "khpGlBtn";
+    b.className = "wm-close";
+    b.style.marginInlineStart = "6px";
+    b.textContent = "🧤 " + T("وضع الجلافز", "Glove Mode");
+    b.onclick = () => KhotwaGlove.openFromWM();
+    top.appendChild(b);
+  }
+
+  /* Wrap screen functions safely */
+  const origHome = window.home;
+  if (typeof origHome === "function") {
+    window.home = function () {
+      const r = origHome.apply(this, arguments);
+      mountHomePro();
+      return r;
+    };
+  }
+  const origSettings = window.settingsScreen;
+  if (typeof origSettings === "function") {
+    window.settingsScreen = function () {
+      const r = origSettings.apply(this, arguments);
+      mountSettingsPro();
+      return r;
+    };
+  }
+  const origShow = window.show;
+  if (typeof origShow === "function") {
+    window.show = function () {
+      const r = origShow.apply(this, arguments);
+      mountCompareBtn();
+      return r;
+    };
+  }
+  const origRenderWM = window.renderWM;
+  if (typeof origRenderWM === "function") {
+    window.renderWM = function () {
+      const r = origRenderWM.apply(this, arguments);
+      mountGloveBtn();
+      return r;
+    };
+  }
+
+  /* Initialize IndexedDB & migrate legacy photos silently */
+  KhotwaDB.open().then(() => KhotwaDB.migratePhotos()).catch(() => {});
+
+  /* Mount immediately if Home is already rendered */
+  mountHomePro();
+  mountSettingsPro();
+  mountCompareBtn();
+  mountGloveBtn();
+
+  /* Public API for inspection & automated tests */
+  window.KhotwaPro = {
+    version: "1.21.0",
+    DB: KhotwaDB,
+    Calc: KhotwaCalcPro,
+    QC: KhotwaQC,
+    Lot: KhotwaLot,
+    Compare: KhotwaCompare,
+    Troubleshoot: KhotwaTroubleshoot,
+    ProfilePDF: KhotwaProfilePDF,
+    Glove: KhotwaGlove,
+    Backup: KhotwaBackup
+  };
+})();
+
+</script>
+<!-- KHOTWA_PRO_END -->
+</body></html>
