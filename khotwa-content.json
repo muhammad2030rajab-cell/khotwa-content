@@ -2,5 +2,7 @@
   "app": "khotwa",
   "kind": "content-pack",
   "version": "1.2.3",
-  "entries": []
+  "entries": [],
+  "web_version": "1.11.0",
+  "web_url": "https://raw.githubusercontent.com/muhammad2030rajab-cell/khotwa-content/main/app-1.11.0.zip"
 }
