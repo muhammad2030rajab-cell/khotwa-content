@@ -1205,7 +1205,8 @@ function contact(){
 document.addEventListener('click',e=>{if(e.target.closest('.ctb'))contact()});
 
 </script>
-<main><div id="app"></div></main>
+<main><div id="splash" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 16h24M52 16v24L35 68a7 7 0 0 0 6 11h38a7 7 0 0 0 6-11L68 40V16"/><path fill="#3fd0e0" stroke="none" d="M44 60h32l7 12c1 2 0 4-3 4H40c-3 0-4-2-3-4z"/><path stroke="#3fd0e0" d="M14 86c17-5 34-3 46 8 12-11 29-13 46-8M14 97c17-5 34-3 46 8 12-11 29-13 46-8"/></svg><b>خطوة</b><span>Khotwa</span><p>دليلك العملي في المعمل، خطوة بخطوة</p><small>Your practical lab guide, step by step</small><i></i></div>
+<div id="app"></div></main>
 <script>
 const D = [
   {
@@ -10069,14 +10070,14 @@ function card(r, idx) {
     (wk ? '<div class="wbox">' + ic("alert") + "<span>" + T("مصدر الأرقام دي: " + SROF(r.source_type) + " — مش من نشرة الشركة، راجع النشرة الأصلية قبل ما تعتمد عليها.",
       "These numbers come from: " + EN_SRC(r.source_type) + " — not from the manufacturer's leaflet. Check the original leaflet before relying on them.") + "</span></div>" : "") +
     (gp ? '<div class="tags"><i class="gap">' + T(r.method ? "ناقص طول موجي" : "ناقص طريقة وطول موجي", r.method ? "missing wavelength" : "missing method and wavelength") + "</i></div>" : "") +
-    refViz(r.test_name) +
-    '<p class="rail-h">' + T("طريقة العمل خطوة بخطوة", "Step-by-step procedure") + '</p><ol class="rail" data-ar data-arsrc>' +
+    '<div class="tb tb-ref">' + (refViz(r.test_name) || '<p class="empty">' + T("مفيش قيمة مرجعية مسجلة.", "No reference value recorded.") + "</p>") + "</div>" +
+    '<div class="tb tb-proc"><p class="rail-h">' + T("طريقة العمل خطوة بخطوة", "Step-by-step procedure") + '</p><ol class="rail" data-ar data-arsrc>' +
     st.map((seg, k) => '<li><span class="rn">' + (k + 1) + '</span><span class="rx">' + SG(seg) + "</span></li>").join("") +
-    '</ol><details><summary>' + T("البيانات الخام زي ما هي في الجدول", "Raw data as stored in the table") + "</summary><dl>" +
+    '</ol></div><div class="tb tb-info"><details open><summary>' + T("البيانات الخام زي ما هي في الجدول", "Raw data as stored in the table") + "</summary><dl>" +
     F.map(([k, t]) => "<dt>" + t + "</dt><dd>" + E(r[k] || "راجع النشرة") + "</dd>").join("") +
     "</dl></details>" + table(r) + extras(r) +
     '<span class="src">' + SROF(r.source_type) +
-    (r.url ? ' · <a href="' + E(r.url) + '" target="_blank" rel="noopener">افتح النشرة</a>' : "") + "</span>" +
+    (r.url ? ' · <a href="' + E(r.url) + '" target="_blank" rel="noopener">افتح النشرة</a>' : "") + "</span></div>" +
     '<div class="pt-act"><button class="btn solid wmopen" data-k="' + idx + '">' + ic("play") + " وضع الشغل</button>" +
     '<button class="btn" data-share="' + idx + '">' + ic("share") + " شارك</button></div></section>";
 }
@@ -10151,7 +10152,16 @@ function show(n) {
     '<div class="ihh"><button class="btn" id="fv" aria-pressed="' + on + '">' + ic("star") +
     (on ? " مثبت" : " ثبّت التحليل") + "</button></div>" +
     '<p class="warnline">' + ic("alert") + "<span>راجع نشرة العلبة اللي في إيدك قبل الشغل.</span></p>" +
-    (rows.map((r) => card(r, D.indexOf(r))).join("") || '<p class="empty">مفيش صفوف ناقصة هنا.</p>');
+    '<div class="dtabs">' + [["proc", T("طريقة العمل", "Procedure")], ["ref", T("القيم المرجعية", "Ranges")], ["info", T("البيانات والمصدر", "Data & source")]]
+      .map((x, k) => '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + !k + '">' + x[1] + "</button>").join("") + "</div>" +
+    '<div class="tabbed" data-on="proc">' +
+    (rows.map((r) => card(r, D.indexOf(r))).join("") || '<p class="empty">مفيش صفوف ناقصة هنا.</p>') + "</div>";
+  app.querySelectorAll(".dtabs button").forEach((t) => {
+    t.onclick = () => {
+      app.querySelector(".tabbed").dataset.on = t.dataset.tab;
+      app.querySelectorAll(".dtabs button").forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+    };
+  });
   document.getElementById("back").onclick = () => { list(); scrollTo(0, y); };
   document.getElementById("fv").onclick = () => {
     fav = fav.includes(n) ? fav.filter((x) => x != n) : [...fav, n];
@@ -11095,16 +11105,82 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.9.7";
+const APP_VER = "1.9.8";
+/* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
+let OTA_BUSY = false;
+const otaPlugin = () =>
+  window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorUpdater;
+async function otaUpdate(pack) {
+  const U = otaPlugin(),
+    url = String(pack.web_url || ""),
+    version = String(pack.web_version || "");
+  if (!U || OTA_BUSY || !version || !/^https:\/\//i.test(url)) return;
+  if (cmpVer(version, APP_VER) <= 0) return;
+  OTA_BUSY = true;
+  try {
+    const b = await U.download({ url: url, version: version });
+    await U.next({ id: b.id });
+    toast("فيه تحديث اتنزّل — هيشتغل لما تفتح التطبيق تاني");
+  } catch (err) {
+    OTA_BUSY = false;
+  }
+}
+/* رسالة "فيه نسخة جديدة" — app_version و apk_url من حزمة المحتوى */
+function appNotice(pack) {
+  const url = String(pack.apk_url || "");
+  if (!pack.app_version || !/^https:\/\//i.test(url)) return;
+  if (cmpVer(pack.app_version, APP_VER) <= 0 || document.getElementById("newapk")) return;
+  const d = document.createElement("div");
+  d.id = "newapk";
+  d.style.cssText = "position:fixed;top:12px;left:12px;right:12px;z-index:9999;padding:14px;border-radius:16px;background:#0f6b5c;color:#fff;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+  const t = document.createElement("span");
+  t.style.flex = "1";
+  t.textContent = "فيه نسخة جديدة " + pack.app_version;
+  const a = document.createElement("a");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = "تحميل";
+  a.style.cssText = "background:#fff;color:#0f6b5c;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:700";
+  const x = document.createElement("button");
+  x.textContent = "✕";
+  x.setAttribute("aria-label", "إغلاق");
+  x.style.cssText = "background:none;border:0;color:#fff;font-size:18px";
+  x.onclick = () => d.remove();
+  d.append(t, a, x);
+  document.body.appendChild(d);
+}
 const CVER = "1.2.2"; /* إصدار المحتوى المدمج */
 const num = (v) => {
-  const x = parseFloat(
-    String(v == null ? "" : v)
-      .replace(/[٠-٩]/g, (d) => String(AR_D.indexOf(d)))
-      .replace(",", "."),
-  );
+  let s = String(v == null ? "" : v)
+    .trim()
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+    .replace(/\u066B/g, ".");
+  /* 1,200 ممكن تكون 1200 أو 1.2 — نرفضها بدل ما نخمّن */
+  if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)) return null;
+  s = s.replace(",", ".");
+  if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(s)) return null;
+  const x = parseFloat(s);
   return isFinite(x) ? x : null;
 };
+/* تنبيه تحت أي خانة رقمية مكتوب فيها قيمة مش مفهومة */
+document.addEventListener("input", (ev) => {
+  const el = ev.target;
+  if (!el || el.id === "dr" || !el.matches || !el.matches('input[inputmode="decimal"]')) return;
+  const bad = el.value.trim() !== "" && num(el.value) === null;
+  let m = el.parentNode.querySelector(".numerr");
+  if (bad && !m) {
+    m = document.createElement("div");
+    m.className = "msg bad numerr";
+    el.parentNode.appendChild(m);
+  }
+  if (m) {
+    m.hidden = !bad;
+    m.textContent = T("الرقم مش واضح — اكتبه من غير فاصلة الآلاف (مثلًا 1200 أو 1.2).", "Unclear number — type it without a thousands separator (e.g. 1200 or 1.2).");
+  }
+  el.setAttribute("aria-invalid", bad);
+});
 const fx = (x, d) => {
   if (x == null || !isFinite(x)) return "—";
   const p = d == null ? 2 : d;
@@ -12407,12 +12483,10 @@ function pkSet(k, v) {
     return false;
   }
 }
+const PK_DEFAULT_URL =
+  "https://raw.githubusercontent.com/muhammad2030rajab-cell/khotwa-content/main/khotwa-content.json";
 function pkUrl() {
-  try {
-    return localStorage.getItem(PK_URL_KEY) || "";
-  } catch (err) {
-    return "";
-  }
+  return PK_DEFAULT_URL;
 }
 function pkUrlSet(u) {
   try {
@@ -12601,35 +12675,21 @@ async function pkCheck() {
       );
     if (!pack.version) throw new Error("الحزمة مفيهاش رقم إصدار");
     if (!Array.isArray(pack.entries)) throw new Error("الحزمة مفيهاش entries");
-    const cur = pkVersion();
-    if (cur && cmpVer(pack.version, cur) <= 0) {
-      pkMsg(
-        "مفيش إصدار أحدث. اللي عندك " +
-          cur +
-          " واللي على السيرفر " +
-          pack.version +
-          ".",
-        "ok",
-      );
+    appNotice(pack);
+    otaUpdate(pack);
+    const cur = pkVersion() || CVER;
+    const appNew = otaPlugin() && cmpVer(pack.web_version, APP_VER) > 0;
+    const done = () => {
       if (btn) {
         btn.disabled = false;
-        btn.textContent = "تحقق من التحديث";
+        btn.textContent = T("تحقق من التحديث", "Check for update");
       }
-      return;
-    }
-    if (!cur && cmpVer(pack.version, CVER) <= 0) {
-      pkMsg(
-        "مفيش إصدار أحدث. المحتوى المدمج " +
-          CVER +
-          " واللي على السيرفر " +
-          pack.version +
-          ".",
-        "ok",
-      );
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = "تحقق من التحديث";
-      }
+    };
+    if (cmpVer(pack.version, cur) <= 0) {
+      pkMsg(appNew
+        ? T("فيه إصدار " + pack.web_version + " — بيتنزّل، وهيشتغل لما تقفل التطبيق وتفتحه.", "Version " + pack.web_version + " is downloading; reopen the app to use it.")
+        : T("إنت على آخر إصدار " + APP_VER + ".", "You have the latest version " + APP_VER + "."), "ok");
+      done();
       return;
     }
     const old = pkGet(PK_KEY);
@@ -12676,16 +12736,11 @@ async function pkCheck() {
       "ok",
     );
     toast("المحتوى اتحدّث لـ " + pack.version);
-    settingsScreen(true);
+    if (document.getElementById("pkbtn")) settingsScreen(true);
   } catch (err) {
     if (to) clearTimeout(to);
     const m = String((err && err.message) || err);
-    pkMsg(
-      "التحديث ماحصلش: " +
-        (/abort/i.test(m) ? "الرد اتأخر (أكتر من 20 ثانية)" : m) +
-        ". التطبيق شغال على اللي عنده زي ما هو.",
-      "bad",
-    );
+    pkMsg(T("ماقدرناش نتحقق دلوقتي. اتأكد من النت وجرّب تاني.", "Could not check now. Make sure you are online and try again."), "bad");
     if (btn) {
       btn.disabled = false;
       btn.textContent = "تحقق من التحديث";
@@ -12745,63 +12800,30 @@ function settingsScreen(stay) {
   app.innerHTML =
     ihead({ title: T("الإعدادات", "Settings"), sub: "Khotwa" }) +
     '<p class="setintro">' + T("المظهر واللغة، تحديث المحتوى، وبياناتك.", "Appearance and language, content updates, and your data.") + "</p>" +
-    setCard(T("المظهر", "Appearance"),
-      setRow({ ic: "sun", t: T("المظهر", "Appearance"), h: T("تلقائي بيتبع إعدادات النظام.", "Auto follows your system setting."), v: thName }) +
-      seg("thseg", [["auto", T("تلقائي", "Auto")], ["light", T("فاتح", "Light")], ["dark", T("داكن", "Dark")]], th)) +
-    setCard(T("اللغة", "Language"),
-      setRow({ ic: "book", t: T("لغة التطبيق", "App language"), h: T("واجهة التطبيق كلها.", "The whole interface."), v: LANG === "en" ? "English" : "العربية" }) +
-      seg("lgseg", [["ar", "العربية"], ["en", "English"]], LANG) +
-      '<p class="setnote">' + T("خطوات التحاليل والملاحظات العلمية بتفضل بالعربي — دي نصوص بروتوكول، مش واجهة.", "Test steps and scientific notes stay in Arabic — they are protocol text, not interface.") + "</p>") +
-    setCard(T("المحتوى", "Content"),
-      setRow({ ic: "download", t: T("إصدار المحتوى", "Content version"), v: pkBadge() }) +
-      setRow({ ic: "info", t: T("حزمة المحتوى", "Content pack"), h: T("بتتطبق فوق المحتوى المدمج ومش بتمسح حاجة.", "Applies over the built-in content and deletes nothing."), v: url ? E(host(url)) : T("المدمج", "built-in") }) +
-      '<div class="setpad">' +
-      '<label class="sr-lbl" for="pkurl">' + T("رابط حزمة المحتوى (JSON)", "Content pack link (JSON)") + "</label>" +
-      '<input class="inp" id="pkurl" dir="ltr" placeholder="https://…/khotwa-content.json" value="' + E(url) + '" autocomplete="off">' +
-      '<div class="cbtns">' +
-      '<button class="btn" id="pksave">' + T("حفظ الرابط", "Save link") + "</button>" +
-      '<button class="btn solid" id="pkbtn"' + (url ? "" : " disabled") + ">" + T("تحقق من التحديث", "Check for update") + "</button>" +
-      '<button class="btn" id="pkroll"' + (prev ? "" : " disabled") + ">" + T("رجّع الحزمة اللي قبلها", "Restore previous pack") + "</button>" +
-      "</div>" +
-      (url ? "" : '<div class="msg warn">' + T("الرابط فاضي — التطبيق شغال على المحتوى المدمج، ومفيش أي نت.", "The link is empty — the app runs on the built-in content, no network needed.") + "</div>") +
-      '<div class="msg' + (PK_NOTICE ? " " + PK_NOTICE.kind : "") + '" id="pkmsg"' + (PK_NOTICE ? "" : " hidden") + ">" + E(PK_NOTICE ? PK_NOTICE.txt : "") + "</div>" +
-      "</div>" +
-      '<details class="setdet"><summary>' + T("شكل حزمة المحتوى (للمطور)", "Content pack format (for the developer)") + '</summary><div class="setpad">' +
-      '<p class="hint">' + bidi(T("ملف JSON فيه kind = content-pack، وversion، وentries: كل عنصر فيه test_name وbrand (اختياري) وpatch فيه الخانات اللي هتتغير (method، specimen، wavelength، temperature، ratio، sample_volume، reagent_volume، incubation، linearity، storage، ref).",
-        "A JSON file with kind = content-pack, version, and entries: each entry has test_name, optional brand, and a patch holding the fields to change (method, specimen, wavelength, temperature, ratio, sample_volume, reagent_volume, incubation, linearity, storage, ref).")) + "</p>" +
-      '<textarea class="ta mono" readonly rows="9">' + E(T('{\n  "app": "khotwa",\n  "kind": "content-pack",\n  "version": "1.2.3",\n  "notes": "تكميل بيانات الكيتات",\n  "entries": [\n    { "test_name": "Glucose", "brand": "spectrum",\n      "patch": { "wavelength": "505 nm", "incubation": "10 min" } }\n  ]\n}', '{\n  "app": "khotwa",\n  "kind": "content-pack",\n  "version": "1.2.3",\n  "notes": "filling in kit data",\n  "entries": [\n    { "test_name": "Glucose", "brand": "spectrum",\n      "patch": { "wavelength": "505 nm", "incubation": "10 min" } }\n  ]\n}')) + "</textarea></div></details>") +
+    setCard(T("المظهر واللغة", "Appearance and language"),
+      setRow({ ic: "sun", t: T("المظهر", "Appearance"), v: thName }) +
+      seg("thseg", [["auto", T("تلقائي", "Auto")], ["light", T("فاتح", "Light")], ["dark", T("داكن", "Dark")]], th) +
+      setRow({ ic: "book", t: T("لغة التطبيق", "App language"), h: T("خطوات التحاليل بتفضل بالعربي.", "Test steps stay in Arabic."), v: LANG === "en" ? "English" : "العربية" }) +
+      seg("lgseg", [["ar", "العربية"], ["en", "English"]], LANG)) +
+    setCard(T("التحديثات", "Updates"),
+      setRow({ ic: "info", t: T("رقم الإصدار", "Version"), v: APP_VER }) +
+      '<div class="setpad"><div class="cbtns"><button class="btn solid" id="pkbtn">' + T("تحقق من التحديث", "Check for update") + "</button></div>" +
+      '<div class="msg' + (PK_NOTICE ? " " + PK_NOTICE.kind : "") + '" id="pkmsg"' + (PK_NOTICE ? "" : " hidden") + ">" + E(PK_NOTICE ? PK_NOTICE.txt : "") + "</div></div>") +
     setCard(T("بياناتك", "Your data"),
       setRow({ ic: "edit", t: T("إضافاتك", "Your additions"), h: T("التحاليل اللي ضفتها بنفسك.", "Tests you added yourself."), v: USER.length ? String(USER.length) : T("مفيش", "none"), k: "data" }) +
       setRow({ ic: "star", t: T("المثبتة", "Pinned"), h: T("التحاليل اللي في «شغلي دلوقتي».", "Tests shown in My work now."), v: String(fav.length), k: "fav" })) +
-    setCard(T("عن التطبيق", "About"),
-      setRow({ ic: "info", t: T("الإصدار", "Version"), v: APP_VER }) +
-      setRow({ ic: "download", t: T("المحتوى", "Content"), v: v ? T("حزمة ", "Pack ") + E(v) : T("المدمج ", "built-in ") + CVER }) +
-      setRow({ ic: "shield", t: T("العمل أوفلاين", "Offline"), v: T("شغال", "On") }) +
-      '<p class="setnote">' + T("مفيش أي طلب نت غير لما تضغط «تحقق من التحديث». البيانات الأصلية " + D.length + " كيت + موضوعات بنك الدم والأقسام الثلاثة محفوظة زي ما هي؛ الحزمة بتعدّل فوقها بس ومش بتمسح حاجة.",
-        "No network request unless you tap Check for update. The source data (" + D.length + " kits, plus the blood-bank and the three section topics) stays as it is; a pack only edits on top of it and never deletes.") + "</p>") +
     '<section class="setc plain" style="margin-bottom:6px">' +
     setRow({ ic: "close", t: T("تسجيل الخروج", "Log out"), h: T("بترجع لشاشة الدخول، وبياناتك بتفضل على الجهاز.", "Returns to the login screen; your data stays on this device."), k: "logout", danger: true }) +
     "</section>" +
-    '<div class="verfoot">' + T("خطوة ", "Khotwa ") + APP_VER + "</div>";
-  document.getElementById("back").onclick = () => { list(); scrollTo(0, y); };
+    '<div class="verfoot">' + T("خطوة ", "Khotwa ") + APP_VER + "</div>" + nav("set");
+  document.getElementById("back").onclick = () => home();
   const segGo = (id, fn) => {
     const el = document.getElementById(id);
     if (el) el.onclick = (e) => { const bt = e.target.closest("button[data-v]"); if (bt) fn(bt.dataset.v); };
   };
   segGo("thseg", (x) => { themeSet(x); settingsScreen(true); });
   segGo("lgseg", (x) => { if (x === LANG) return; langSet(x); settingsScreen(true); });
-  document.getElementById("pksave").onclick = () => {
-    const u = document.getElementById("pkurl").value.trim();
-    if (u && !/^https?:\/\//i.test(u)) {
-      pkMsg("الرابط لازم يبدأ بـ http:// أو https://", "bad");
-      return;
-    }
-    pkUrlSet(u);
-    settingsScreen(true);
-    pkMsg(u ? "اتحفظ الرابط. اضغط «تحقق من التحديث»." : "الرابط اتشال — التطبيق رجع للمحتوى المدمج.", u ? "ok" : "warn");
-  };
   document.getElementById("pkbtn").onclick = pkCheck;
-  document.getElementById("pkroll").onclick = pkRollback;
   app.querySelectorAll("[data-set]").forEach((bt) => {
     bt.onclick = () => {
       const k = bt.dataset.set;
@@ -15754,6 +15776,7 @@ const nav = (active) =>
   '<button data-go="home"' + (active === "home" ? ' aria-current="page"' : "") + ">" + ic("home") + "الرئيسية</button>" +
   '<button data-go="spec"' + (active === "spec" ? ' aria-current="page"' : "") + ">" + ic("grid") + "الأقسام</button>" +
   '<button data-go="fav"' + (active === "fav" ? ' aria-current="page"' : "") + ">" + ic("star") + "المثبتة</button>" +
+  '<button data-go="set"' + (active === "set" ? ' aria-current="page"' : "") + ">" + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>' + "الإعدادات</button>" +
   '<button class="ctb">' + ic("phone") + "تواصل</button></nav>";
 function openList(s, f, text) {
   spec = s;
@@ -15773,6 +15796,18 @@ function wsRow(o) {
     '<span class="ws-go">' + ic("back") + "</span></button>"
   );
 }
+/* ===== واجهة التخصصات ===== */
+const SPI = ["<path d=\"M12 3s6 6.6 6 11a6 6 0 1 1-12 0c0-4.400 6-11 6-11z\"/>", "<path d=\"M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.800 3h10.400a2 2 0 0 0 1.800-3l-5-9V3M7.500 15h9\"/>", "<path d=\"M12 3l7 3v5c0 5-3 8.500-7 10-4-1.500-7-5-7-10V6zM9 12l2 2 4-4\"/>", "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.900 2.900M15.500 15.500l2.900 2.900M18.400 5.600l-2.900 2.900M8.500 15.500l-2.900 2.900\"/>", "<path d=\"M4 17c3 4 6 0 5-4s2-8 6-7 5 5 2 7-1 6 3 5\"/>", "<path d=\"M6 21h12M9 17h6M10 4l4 2-4 8-4-2zM13 7c5 1 6 7 2 10\"/>", "<path d=\"M7 3c0 7 10 11 10 18M17 3c0 7-10 11-10 18M8.500 7h7M8.500 17h7\"/>", "<path d=\"M7 7h10l-1.500 13a1.500 1.500 0 0 1-1.500 1h-4a1.500 1.500 0 0 1-1.500-1zM6 4h12v3H6zM8 13h8\"/>"];
+const SPC = ["#d9414e","#1d74d8","#1597a8","#149c7a","#d99a12","#a9479e","#2f7fd0","#c9860f"];
+const spIcon = (en, i) => {
+  const keys = ["Hematology", "Clinical Chemistry", "Immunology", "Microbiology", "Parasitology", "Histopathology", "Molecular", "Urine"];
+  let k = keys.findIndex((x) => en.indexOf(x) === 0 || en.indexOf(x) >= 0);
+  if (k < 0) k = /Blood bank/i.test(en) ? 0 : /Urin/i.test(en) ? 7 : i % 8;
+  return '<span class="spi" style="--sp:' + SPC[k] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SPI[k] + "</svg></span>";
+};
+const spCount = (s, counts) => (s[3] || []).reduce((a, c) => a + (counts[c] || 0), 0);
+const HERO_ART = '<svg class="hx-art" viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 20v55a9 9 0 0 0 18 0V20M15 20h28"/><path d="M52 10v65a9 9 0 0 0 18 0V10M47 10h28"/><path d="M84 28v47a9 9 0 0 0 18 0V28M79 28h28"/></g><g opacity=".85"><path fill="#e0525e" d="M22 52h14v23a7 7 0 0 1-14 0z"/><path fill="#3fd0e0" d="M54 38h14v37a7 7 0 0 1-14 0z"/><path fill="#ffd06b" d="M86 60h14v15a7 7 0 0 1-14 0z"/></g></svg>';
+
 function home() {
   clearInterval(timer);
   const tests = new Set(D.map((r) => r.test_name)).size;
@@ -15797,9 +15832,14 @@ function home() {
     ? ws.map(wsRow).join("")
     : '<div class="ws-empty">' + ic("info") + "<span>لسه مفتحتش حاجة. ابحث فوق أو افتح قسم من تحت — أول تحليل تفتحه هيقعد هنا.</span></div>";
   app.innerHTML =
-    '<div class="hp"><span class="hp-mk">' + MARK + '</span><span class="hp-nm">خطوة</span>' +
-    '<span class="hp-st">' + D.length + T(" كيت", " kits") + " · " + tests + T(" تحليل", " tests") + " · " + REF_N + T(" قيمة مرجعية", " reference values") + "</span></div>" +
+    '<div class="hp"><span class="hp-mk">' + MARK + '</span><span class="hp-nm">خطوة</span><small class="hp-en">Khotwa</small></div>' +
     '<div class="hsrch">' + ic("search") + '<input id="hq" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث: كرياتينين، سكر صائم، كروس ماتش"></div>' +
+    '<div class="hx">' + HERO_ART + '<div><b>' + T("معرفة أدق.. لعمل أفضل", "Better knowledge, better practice") + "</b>" +
+    "<small>" + D.length + T(" كيت", " kits") + " · " + tests + T(" تحليل", " tests") + " · " + REF_N + T(" قيمة مرجعية", " reference values") + "</small></div></div>" +
+    '<div class="sect"><h2>' + T("التخصصات المعملية", "Lab specialties") + '</h2><span class="rule"></span></div>' +
+    '<div class="spg">' + SPEC.slice(0, 8).map((s, i) =>
+      '<button data-go="s' + i + '"' + (s[3] ? "" : ' class="soon" disabled') + ">" + spIcon(s[1], i) +
+      "<b>" + E(LANG === "en" ? s[1] : s[0]) + "</b><small>" + (s[3] ? E(LANG === "en" ? s[0] : s[1]) : T("قريبًا", "Soon")) + "</small></button>").join("") + "</div>" +
     '<div class="sect"><h2>شغلي دلوقتي</h2><span class="rule"></span>' +
     (pins.length ? '<span class="more">' + pins.length + " مثبت</span>" : "") + "</div>" +
     '<div class="ws">' + wsHTML + "</div>" +
@@ -15831,13 +15871,12 @@ function specs() {
   app.innerHTML =
     ihead({ title: "التخصصات", sub: "Specialties" }) +
     '<div class="dhead"><h1>التخصصات المعملية</h1><p class="meta">كل تخصص بيفتح أقسامه في القائمة.</p></div>' +
-    '<div class="idx">' +
+    '<div class="spl">' +
     SPEC.map((s, i) => {
-      const n = (s[3] || []).reduce((a, c) => a + (counts[c] || 0), 0);
-      return '<button class="ix c-misc" data-go="s' + i + '"' + (s[3] ? "" : " disabled") + ">" +
-        '<span class="ix-ic">' + ic(EMO[s[2]] || "flask") + "</span>" +
-        '<span class="ix-nm">' + E(s[0]) + "</span>" +
-        '<span class="ix-ct">' + (s[3] ? (n ? n : "—") : "قريبًا") + "</span></button>";
+      const n = spCount(s, counts);
+      return '<button data-go="s' + i + '"' + (s[3] ? "" : " disabled") + ">" + spIcon(s[1], i) +
+        '<span class="nm"><b>' + E(s[0]) + "</b><small>" + E(s[1]) + "</small></span>" +
+        '<span class="ct">' + (s[3] ? (n || "—") : "قريبًا") + "</span></button>";
     }).join("") + "</div>" + nav("spec");
   document.getElementById("back").onclick = () => { home(); };
   scrollTo(0, 0);
@@ -15850,6 +15889,7 @@ app.addEventListener("click", (e) => {
   if (k === "home") home();
   else if (k === "spec") specs();
   else if (k === "all") openList();
+  else if (k === "set") settingsScreen();
   else if (k === "fav") openList(null, favOnly ? 0 : 1);
   else if (k === "bb") openList(["بنك الدم"]);
   else if (k === "samp") sampling();
@@ -15873,6 +15913,10 @@ if (AP)
     else home();
   });
 home();
+/* لازم يتنادى مع كل فتح، وإلا الإضافة ترجع للنسخة اللي قبلها */
+if (otaPlugin()) otaPlugin().notifyAppReady();
+/* تحقق تلقائي من حزمة المحتوى عند الفتح */
+if (pkUrl()) pkCheck();
 
 </script>
 <script>
@@ -15912,4 +15956,107 @@ if(!ok)welcome();
 })();
 
 </script>
+<style id="skin">
+/* تصميم Microscopic */
+:root,html:root{--paper:#f2f5fa;--paper2:#e8edf5;--surface:#ffffff;--surface2:#f8fafd;--elev:#ffffff;
+--ink:#0b2240;--ink2:#12335c;--soft:#3a4b5e;--mut:#5f6b7a;--line:#e1e7f0;--line2:#c1cad9;
+--brand:#2f6fed;--brand2:#1a46a8;--onbrand:#ffffff;--accent:#19b5c8;
+--ok:#137a40;--okbg:#e5f7ec;--warn:#9a5208;--warnbg:#fdf1e3;--high:#c9271b;--highbg:#fdeceb;--rowalt:#f8fafd;
+--brandt:rgba(47,111,237,.09);--brandt2:rgba(47,111,237,.16);--acct:rgba(25,181,200,.12);
+--r-xs:8px;--r-sm:12px;--r-md:18px;--r-lg:18px;--r-xl:28px;
+--sh-2:0 1px 2px rgba(11,34,64,.05),0 10px 28px -16px rgba(11,34,64,.28);
+--ff-d:'Segoe UI','Noto Sans Arabic','Noto Naskh Arabic',system-ui,Tahoma,sans-serif;--ff-b:var(--ff-d);}
+html[data-theme=dark]:root{--paper:#081a33;--paper2:#0a2447;--surface:#0f2c57;--surface2:#0d274d;--elev:#0f3368;
+--ink:#eaf2ff;--ink2:#d6e4fb;--soft:#c5d6f0;--mut:#93abcf;--line:#1f4474;--line2:#2f5f9e;
+--brand:#7aadff;--brand2:#a6c8ff;--onbrand:#06152c;--accent:#3fd0e0;
+--ok:#7be0a0;--okbg:#123f2a;--warn:#ffd06b;--warnbg:#3d3214;--high:#ffa197;--highbg:#4a1b24;--rowalt:#0d274d;
+--brandt:rgba(122,173,255,.13);--brandt2:rgba(122,173,255,.22);--acct:rgba(63,208,224,.14);}
+@media (prefers-color-scheme:dark){html:root:not([data-theme=light]):not([data-theme=dark]){--paper:#081a33;--paper2:#0a2447;--surface:#0f2c57;--surface2:#0d274d;--elev:#0f3368;
+--ink:#eaf2ff;--ink2:#d6e4fb;--soft:#c5d6f0;--mut:#93abcf;--line:#1f4474;--line2:#2f5f9e;
+--brand:#7aadff;--brand2:#a6c8ff;--onbrand:#06152c;--accent:#3fd0e0;
+--ok:#7be0a0;--okbg:#123f2a;--warn:#ffd06b;--warnbg:#3d3214;--high:#ffa197;--highbg:#4a1b24;--rowalt:#0d274d;
+--brandt:rgba(122,173,255,.13);--brandt2:rgba(122,173,255,.22);--acct:rgba(63,208,224,.14);}}
+html body{background:radial-gradient(700px 360px at 100% -5%,rgba(47,111,237,.10),transparent 60%) fixed,var(--paper)}
+
+/* رأس الرئيسية = الـ hero */
+body .hp{background:radial-gradient(420px 220px at 100% 0%,rgba(25,181,200,.32),transparent 65%),radial-gradient(400px 240px at 0% 100%,rgba(47,111,237,.45),transparent 70%),linear-gradient(135deg,#0b2240 0%,#12335c 55%,#1a46a8 100%);color:#fff;border-radius:18px;padding:18px 16px;margin-bottom:12px;flex-wrap:wrap;gap:10px;
+box-shadow:0 24px 50px -28px rgba(11,34,64,.7),inset 0 0 0 1px rgba(255,255,255,.08)}
+body .hp .hp-nm{color:#fff;font-size:22px}
+body .hp .hp-st{color:rgba(255,255,255,.78);flex-basis:100%;margin:0;text-align:start}
+body .hp .hp-mk,body #wl .wmark{background:linear-gradient(135deg,#2f6fed,#19b5c8);color:#fff;border-radius:12px;box-shadow:0 8px 20px -8px rgba(25,181,200,.8)}
+
+/* عناوين الأقسام */
+body .sect h2{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+body .sect h2::before{content:"";width:4px;height:17px;border-radius:9px;background:linear-gradient(180deg,#2f6fed,#19b5c8)}
+body .sect .rule{visibility:hidden}
+
+/* الكروت */
+body .ix,body .card,body .row,body .ws-empty,body .hsrch,body .homebar button{border-radius:18px;border-color:var(--line);box-shadow:var(--sh-2)}
+body .ix,body .row{background:var(--surface);border-inline-start-width:1px;border-inline-start-color:var(--line)}
+body .ix{min-height:54px}
+body .ix .ix-ic{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:var(--brandt)}
+body .card{border-inline-start-width:4px}
+
+/* الأزرار */
+body .homebar button:first-child,body .fab{background:#2f6fed;color:#fff;border-color:#2f6fed;box-shadow:0 10px 20px -12px rgba(47,111,237,.9)}
+body .homebar button:first-child svg{color:#fff}
+body .btn.primary,body .chip[aria-pressed=true]{border-radius:12px}
+
+/* الشريط السفلي */
+body .nav{box-shadow:none;border-top:1px solid var(--line);padding-inline:0}
+body .nav button[aria-current=page]{background:transparent;color:var(--brand)}
+
+/* شاشة الترحيب */
+body #wl{background:radial-gradient(520px 320px at 100% 0%,rgba(25,181,200,.14),transparent 65%),radial-gradient(520px 360px at 0% 100%,rgba(47,111,237,.16),transparent 70%),var(--paper);color:var(--ink)}
+body #wl :is(h1,.tag,.kicker,footer,footer b,p){color:var(--ink)}
+body #wl button:not(.ctb){background:#2f6fed;color:#fff;border-radius:18px;box-shadow:0 10px 24px -10px rgba(47,111,237,.6)}
+body #wl .ctb{color:var(--brand)}
+body #wl button,body #lg form button:not(.eye){display:flex;justify-content:center;align-items:center;gap:8px}
+body .idx button .ix-nm{white-space:normal!important;line-height:1.35;overflow:visible}
+body #lg .ctb{color:#bcd3ff}
+body #lg .ic{color:#fff;background:linear-gradient(135deg,#2f6fed,#19b5c8)}
+body #lg .ic svg,body #lg .ic svg *{stroke:#fff}
+body #lg{background:radial-gradient(420px 220px at 100% 0%,rgba(25,181,200,.32),transparent 65%),radial-gradient(400px 240px at 0% 100%,rgba(47,111,237,.45),transparent 70%),linear-gradient(135deg,#0b2240 0%,#12335c 55%,#1a46a8 100%)}
+/* صفحة الإعدادات */
+body .setc{border-radius:18px;box-shadow:var(--sh-2);margin-bottom:14px;overflow:hidden}
+body .setc .setrow{border:0;border-radius:0;box-shadow:none;background:transparent}
+body .setc .setseg{margin:0 12px 12px}
+body .nav button{min-width:0;padding-inline:0}
+/* تصميم الموك أب */
+body .hp{justify-content:center;flex-direction:column;align-items:center;gap:2px;padding:14px}
+body .hp .hp-mk{display:none}
+body .hp .hp-en{color:rgba(255,255,255,.85);font-weight:700}
+body .hx{display:flex;align-items:center;gap:12px;margin:12px 0;padding:16px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#0b2f66,#1568c4 70%,#19b5c8)}
+body .hx b{display:block;font-size:17px;line-height:1.5}
+body .hx small{display:block;font-size:11px;opacity:.85;margin-top:4px}
+body .hx svg.hx-art{width:96px!important;height:80px!important;flex:0 0 96px}
+body .spg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+body .spg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-2);color:var(--ink);font-family:var(--ff-b)}
+body .spg b{font-size:10.5px;line-height:1.35;text-align:center}
+body .spg small{font-size:8.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .spg button:disabled,body .spl button:disabled{opacity:.55}
+body .spi{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--sp);color:#fff}
+body .spi svg{width:23px;height:23px}
+body .spl{display:flex;flex-direction:column;gap:8px}
+body .spl button{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-2);color:var(--ink);font-family:var(--ff-b);text-align:start}
+body .spl .nm{flex:1;min-width:0}
+body .spl b{display:block;font-size:14px}
+body .spl small{display:block;font-size:11.5px;color:var(--mut)}
+body .spl .ct{min-width:44px;padding:6px 10px;border-radius:99px;background:var(--brandt);color:var(--brand);font-weight:800;font-size:12.5px;text-align:center}
+body .dtabs{display:flex;gap:4px;margin:0 0 10px;padding:4px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+body .dtabs button{flex:1;min-height:40px;border-radius:10px;font-family:var(--ff-b);font-size:12px;font-weight:700;color:var(--mut)}
+body .dtabs button[aria-pressed=true]{background:var(--brand);color:var(--onbrand)}
+body .tabbed[data-on=proc] :is(.tb-ref,.tb-info),body .tabbed[data-on=ref] :is(.tb-proc,.tb-info),body .tabbed[data-on=info] :is(.tb-proc,.tb-ref){display:none}
+/* شاشة البداية */
+#splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:24px;
+background:radial-gradient(420px 300px at 80% 10%,rgba(25,181,200,.35),transparent 70%),linear-gradient(160deg,#0b2a5c,#0d4a94 55%,#08224a);animation:splash .4s ease 1.8s forwards}
+#splash svg{width:132px;height:132px}
+#splash b{font-size:46px;line-height:1.25}
+#splash p{margin:14px 0 0;font-size:15px;line-height:1.8}
+#splash small{opacity:.8;font-size:12.5px;direction:ltr}
+#splash i{width:160px;height:5px;margin-top:26px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+#splash i::after{content:"";display:block;height:100%;background:#3fd0e0;animation:load 1.7s ease-out forwards}
+@keyframes load{from{width:0}to{width:100%}}
+@keyframes splash{to{opacity:0;visibility:hidden}}
+</style>
 </body></html>
