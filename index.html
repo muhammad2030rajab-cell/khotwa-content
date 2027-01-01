@@ -11461,13 +11461,12 @@ const TM = {
   wl: null,
   ls: "",
 };
-function chime(name) {
-  /* الرنين بقى جملة منطوقة، والجرس احتياطي لو مفيش صوت عربي */
+function chime() {
+  /* نغمة وهزاز. والشاشة مقفولة التنبيه الأصلي في أندرويد هو اللي بيرن */
   const v = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KhotwaVoice;
-  /* لو الشاشة مقفولة، التنبيه الأصلي في أندرويد هو اللي بينطق */
   if (v && document.hidden) return;
-  if (v) v.say({ text: "يا دكتور، يلا شوف " + (name || "العينة") }).catch(beep);
-  else beep();
+  try { navigator.vibrate([600, 250, 600, 250, 600]); } catch (e) {}
+  beep();
 }
 function beep() {
   try {
@@ -12330,7 +12329,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.21.20";
+const APP_VER = "1.21.21";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
