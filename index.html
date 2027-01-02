@@ -11839,39 +11839,99 @@ const TM = {
   wl: null,
   ls: "",
 };
-function chime() {
+function alNotify(name) {
+  const body = "خلص وقت: " + (typeof name === "string" && name ? name : "المؤقت");
+  const old = document.getElementById("albar");
+  if (old) old.remove();
+  const b = document.createElement("div");
+  b.id = "albar";
+  b.setAttribute("role", "alert");
+  b.textContent = "⏰ " + body;
+  b.style.cssText = "position:fixed;z-index:10001;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;max-width:520px;margin:auto;padding:16px;border-radius:14px;background:#0d4a94;color:#fff;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35)";
+  b.onclick = () => b.remove();
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 15000);
+  nRun(async (n) => {
+    const q = await n.checkPermissions();
+    if (q.display !== "granted") return;
+    await n.createChannel({ id: "timer-top", name: "انتهاء المؤقت", importance: 4, visibility: 1, vibration: false });
+    await n.schedule({ notifications: [{ id: 900, channelId: "timer-top", title: "خطوة", body }] });
+  });
+}
+function chime(name) {
   /* نغمة وهزاز. والشاشة مقفولة التنبيه الأصلي في أندرويد هو اللي بيرن */
   const v = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KhotwaVoice;
   if (v && document.hidden) return;
-  try { navigator.vibrate([600, 250, 600, 250, 600]); } catch (e) {}
   beep();
+  alNotify(name);
 }
+/* إعدادات تنبيه المؤقت: كل مستخدم بتتحفظ على جهازه */
+const TN = { classic: ["sine", [660, 880], 0.17, 0.75], bell: ["triangle", [1047, 784], 0.3, 1], digital: ["square", [1400, 1400, 1400], 0.12, 0.7], alarm: ["sawtooth", [900, 650, 900, 650], 0.2, 0.9] };
+const al = (k, d) => { try { return localStorage.getItem("khotwa.al." + k) || d; } catch (e) { return d; } };
+const alSet = (k, v) => { try { localStorage.setItem("khotwa.al." + k, v); return true; } catch (e) { return false; } };
+let alNodes = [], alRun = 0;
+function alStop() {
+  alRun++;
+  alNodes.forEach((n) => { try { n.stop(); } catch (e) {} });
+  alNodes = [];
+  try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {}
+}
+document.addEventListener("pointerdown", alStop, true);
 function beep() {
+  alStop();
+  const run = alRun;
+  try { if (al("vib", "1") === "1" && navigator.vibrate) navigator.vibrate(Array.from({ length: 35 }, (_, i) => (i % 2 ? 250 : 600))); } catch (e) {}
+  const s = al("tone", "classic");
+  if (s === "off") return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     if (AC.state === "suspended") AC.resume();
-    const t0 = AC.currentTime + 0.03;
-    for (let k = 0; k < 3; k++) {
-      const base = t0 + k * 0.75;
-      [660, 880].forEach((f, j) => {
-        const o = AC.createOscillator(),
-          g = AC.createGain(),
-          t = base + j * 0.17;
-        o.type = "sine";
-        o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(0.5, t + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
-        o.connect(g);
-        g.connect(AC.destination);
-        o.start(t);
-        o.stop(t + 0.6);
-      });
+    const file = al("file", "");
+    if (s === "file" && file) {
+      const bin = atob(file.split(",")[1]), u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      AC.decodeAudioData(u.buffer, (buf) => {
+        if (run !== alRun) return;
+        const x = AC.createBufferSource();
+        x.buffer = buf; x.loop = true; x.connect(AC.destination); x.start(); x.stop(AC.currentTime + 15);
+        alNodes.push(x);
+      }, () => toast("ملف الصوت مش مدعوم، اختار ملف تاني"));
+      return;
     }
+    const [type, notes, step, gap] = TN[s] || TN.classic, t0 = AC.currentTime + 0.03;
+    for (let k = 0; k * gap < 15; k++) notes.forEach((f, j) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t = t0 + k * gap + j * step;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.4, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + step * 1.6);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t); o.stop(t + step * 1.7);
+      alNodes.push(o);
+    });
   } catch (err) {}
-  try {
-    if (navigator.vibrate) navigator.vibrate([220, 140, 220, 140, 320]);
-  } catch (err) {}
+}
+function alBind(d) {
+  const sel = d.querySelector("#altone"), file = d.querySelector("#alfile"), vib = d.querySelector("#alvib");
+  sel.value = al("tone", "classic");
+  vib.checked = al("vib", "1") === "1";
+  sel.onchange = () => {
+    alSet("tone", sel.value);
+    if (sel.value === "file" && !al("file", "")) file.click(); else beep();
+  };
+  vib.onchange = () => { alSet("vib", vib.checked ? "1" : "0"); toast("هيتطبق على المؤقتات اللي هتبدأها بعد كده"); };
+  file.onchange = () => {
+    const f = file.files[0];
+    if (!f) return;
+    if (f.size > 1048576) return toast("اختار ملف أصغر من 1 ميجا");
+    const r = new FileReader();
+    r.onload = () => {
+      if (!alSet("file", r.result)) return toast("مفيش مساحة كفاية لحفظ الملف");
+      alSet("tone", "file"); sel.value = "file"; beep();
+    };
+    r.readAsDataURL(f);
+  };
+  d.querySelector("#altest").onclick = beep;
 }
 function wlOn() {
   try {
@@ -11979,21 +12039,21 @@ function nSchedule(
       return;
     }
     await n.createChannel({
-      id: "timer",
-      name: "جرس العدّاد",
+      id: al("vib", "1") === "1" ? "timer" : "timer-novib",
+      name: al("vib", "1") === "1" ? "جرس العدّاد" : "جرس العدّاد بدون اهتزاز",
       importance: 5,
       visibility: 1,
-      vibration: true,
+      vibration: al("vib", "1") === "1",
     });
     await n.cancel({ notifications: [{ id }] });
-    if (ok() && at > Date.now() && VX())
-      await VX().schedule({ id, at, start: at - total * 1000, name: body.replace(/^[^:]*: /, "") });
+    if (ok() && at > Date.now() && VX() && al("vib", "1") === "1")
+      await VX().schedule({ id, at, start: at - total * 1000, sound: al("tone", "classic"), vibrate: true, name: body.replace(/^[^:]*: /, "") });
     else if (ok() && at > Date.now())
       await n.schedule({
         notifications: [
           {
             id,
-            channelId: "timer",
+            channelId: al("vib", "1") === "1" ? "timer" : "timer-novib",
             title: "خطوة",
             body,
             schedule: { at: new Date(at), allowWhileIdle: true },
@@ -12738,7 +12798,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.26.11";
+const APP_VER = "1.26.12";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -13990,9 +14050,15 @@ function tmSheet() {
       .map((m) => '<button data-q="' + m + '">' + m + " د</button>")
       .join("") +
     "</div>" +
-    '<div class="cbtns"><button class="btn solid" id="tadd">ابدأ مؤقت جديد</button></div></div></div>';
+    '<div class="cbtns"><button class="btn solid" id="tadd">ابدأ مؤقت جديد</button></div></div>' +
+    '<div class="tmnew"><div class="fld wide"><label for="altone">صوت التنبيه</label><select class="inp" id="altone">' +
+    '<option value="classic">كلاسيك</option><option value="bell">جرس</option><option value="digital">رقمي</option><option value="alarm">إنذار</option><option value="file">ملف من موبايلك</option><option value="off">من غير صوت</option></select></div>' +
+    '<input type="file" id="alfile" accept="audio/*" hidden>' +
+    '<label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="alvib" style="width:22px;height:22px"> الاهتزاز</label>' +
+    '<div class="cbtns"><button class="btn" id="altest">جرّب التنبيه</button><button class="btn" onclick="document.getElementById(\'alfile\').click()">غيّر ملف الصوت</button></div></div></div>';
   document.body.appendChild(d);
   document.getElementById("tmx").onclick = tmClose;
+  alBind(d);
   d.onclick = (e) => {
     if (e.target === d) tmClose();
   };
@@ -16043,6 +16109,52 @@ function setCard(title, inner, plain) {
   return '<section class="setc' + (plain ? " plain" : "") + '">' +
     (title ? '<p class="stitle">' + E(title) + "</p>" : "") + inner + "</section>";
 }
+/* ===== التذكيرات اليومية: دورة 20 يوم ===== */
+const RM = [[["إيماني","ابدأ يومك بحمد الله، واستحضر نعمه قبل أن تنشغل بما ينقصك.","Begin your day by praising God and remembering your blessings before focusing on what you lack."],["علمي","خصص اليوم وقتًا لتعلّم معلومة جديدة، ولو كانت صغيرة.","Set aside time today to learn something new, even if it is small."],["مهني","راجع عملك قبل تسليمه؛ فالدقة جزء من الأمانة المهنية.","Review your work before submitting it; accuracy is part of professional integrity."]],[["إيماني","اجعل لسانك عامرًا بالذكر، ولو بكلمات قليلة تتكرر بإخلاص.","Keep your tongue mindful with remembrance, even through a few sincere repeated words."],["علمي","لا تكتفِ بقراءة المعلومة؛ حاول أن تفهم سببها وكيف تُستخدم.","Do not merely read a fact; understand why it is true and how it is used."],["مهني","تعامل مع كل عينة وكل نتيجة باهتمام؛ وراء كل حالة إنسان ينتظر إجابة.","Treat every sample and result with care; behind each case is a person waiting for an answer."]],[["إيماني","افعل خيرًا لا تنتظر عليه شكرًا؛ فالأثر الطيب لا يضيع.","Do a good deed without waiting for thanks; a good impact is never wasted."],["علمي","اسأل عندما لا تفهم؛ السؤال طريق للفهم وليس علامة ضعف.","Ask when you do not understand; asking is a path to knowledge, not a sign of weakness."],["مهني","حافظ على سرية بيانات المرضى؛ الخصوصية مسؤولية لا تقبل التهاون.","Protect patient information; confidentiality is a responsibility that must never be neglected."]],[["إيماني","ابدأ أعمالك بنية صالحة، واجعل نفع الناس جزءًا من مقصدك.","Begin your work with a sincere intention, and make benefiting others part of your purpose."],["علمي","راجع ما تعلمته بالأمس؛ فالمراجعة تثبّت المعرفة.","Review what you learned yesterday; revision strengthens knowledge."],["مهني","إذا شككت في نتيجة أو إجراء، تحقّق واتبع بروتوكول المعمل ولا تتعجل.","If you are unsure about a result or procedure, verify it and follow the laboratory protocol—do not rush."]],[["إيماني","الكلمة الطيبة صدقة؛ اختر اليوم كلمة ترفع بها معنويات شخص.","A kind word is charity; choose a word today that lifts someone's spirits."],["علمي","اربط المعلومة الجديدة بما تعرفه؛ فالربط يساعدك على الفهم والتذكر.","Connect new information to what you already know; linking ideas supports understanding and recall."],["مهني","نظافة مكان العمل وسلامة الأدوات مسؤولية تبدأ منك.","Workplace cleanliness and equipment safety begin with you."]],[["إيماني","سامح قدر استطاعتك، ولا تجعل الخصام يسرق سلام قلبك.","Forgive where you can, and do not let conflict steal your peace."],["علمي","اقرأ من مصدر موثوق، وتحقق من المعلومة قبل أن تنقلها.","Learn from a reliable source, and verify information before sharing it."],["مهني","التزم بإجراءات ضبط الجودة؛ فالنتيجة الموثوقة تبدأ من عملية منضبطة.","Follow quality-control procedures; reliable results begin with a controlled process."]],[["إيماني","تفقّد من حولك؛ ربما يحتاج أحدهم إلى مساعدة بسيطة منك.","Check on the people around you; someone may need a small act of help."],["علمي","حوّل ما تتعلمه إلى ملاحظات مختصرة ترجع إليها وقت الحاجة.","Turn what you learn into concise notes you can revisit when needed."],["مهني","اعترف بالخطأ مبكرًا، وصححه وفق النظام؛ إخفاؤه قد يضاعف أثره.","Acknowledge mistakes early and correct them through the proper process; hiding them can make the impact worse."]],[["إيماني","لا تؤجل عمل الخير؛ فرصة اليوم قد لا تتكرر غدًا.","Do not postpone doing good; today's opportunity may not return tomorrow."],["علمي","درّب نفسك على شرح المعلومة ببساطة؛ الشرح يكشف مدى فهمك.","Practice explaining information simply; teaching reveals how well you understand it."],["مهني","اسأل زميلًا ذا خبرة عندما تحتاج؛ التعاون يرفع جودة العمل.","Seek guidance from an experienced colleague when needed; teamwork improves quality."]],[["إيماني","اجعل الامتنان عادة؛ اشكر الله على النعم الصغيرة قبل الكبيرة.","Make gratitude a habit; thank God for small blessings as well as great ones."],["علمي","لا تحفظ دون فهم؛ ابحث عن الفكرة الأساسية ثم التفاصيل.","Do not memorize without understanding; find the core idea before the details."],["مهني","احترم وقت المريض وزملائك؛ التنظيم يقلل التأخير والارتباك.","Respect patients' and colleagues' time; organization reduces delays and confusion."]],[["إيماني","أحسن إلى الناس في السر والعلن، فالأخلاق تظهر في التفاصيل.","Treat people well in private and in public; character shows in the details."],["علمي","خصص دقائق للتعلّم المستمر؛ التقدم المنتظم أفضل من الانقطاع الطويل.","Set aside a few minutes for continuous learning; steady progress is better than long gaps."],["مهني","لا تتجاوز حدود صلاحياتك؛ ارجع للمسؤول المختص عند الحاجة.","Do not work beyond your authorized scope; consult the appropriate supervisor when needed."]],[["إيماني","ابدأ من جديد مهما تعثرت؛ باب التوبة والإصلاح مفتوح.","Begin again no matter how many times you stumble; the door to repentance and improvement remains open."],["علمي","قارن بين المصادر الموثوقة عند اختلاف المعلومات، ولا تتسرع في الحكم.","Compare reliable sources when information differs, and avoid rushing to conclusions."],["مهني","تأكد من تعريف العينة ومطابقة بياناتها قبل بدء التحليل.","Verify sample identification and match its details before beginning analysis."]],[["إيماني","ادعُ لغيرك بظهر الغيب؛ وتمنَّ للناس الخير كما تتمناه لنفسك.","Pray for others in their absence, and wish them good as you wish it for yourself."],["علمي","احتفظ بقائمة للأسئلة التي تحتاج إلى إجابة، وابحث عنها تدريجيًا.","Keep a list of questions you need answered, and research them step by step."],["مهني","التزم بمعدات الوقاية المناسبة وتعليمات السلامة في كل مرة.","Use the appropriate protective equipment and follow safety instructions every time."]],[["إيماني","لا تحتقر معروفًا؛ قد يكون الفعل الصغير كبير الأثر.","Never dismiss a good deed; a small act can have a great impact."],["علمي","تعلّم من ملاحظات الآخرين، وراجع أفكارك عندما يظهر دليل أقوى.","Learn from others' feedback, and reconsider your ideas when stronger evidence appears."],["مهني","وثّق الإجراءات والنتائج بدقة؛ التوثيق يدعم التتبّع والمراجعة.","Document procedures and results accurately; documentation supports traceability and review."]],[["إيماني","اجعل الصبر رفيقك، وخذ بالأسباب مع حسن التوكل على الله.","Let patience accompany you, take the necessary steps, and place your trust in God."],["علمي","اختر موضوعًا واحدًا اليوم وتعمق فيه بدل التنقل بين موضوعات كثيرة.","Choose one topic today and explore it deeply instead of jumping between many topics."],["مهني","حافظ على معايرة الأجهزة وصيانتها وفق تعليمات الشركة وسياسة المعمل.","Maintain and calibrate equipment according to the manufacturer's instructions and laboratory policy."]],[["إيماني","أصلح نيتك من وقت لآخر؛ فالقيمة ليست في كثرة العمل وحدها.","Renew your intention from time to time; value is not measured by the amount of work alone."],["علمي","ميّز بين الحقيقة والرأي، وبين الدليل القوي والادعاء غير الموثق.","Distinguish fact from opinion, and strong evidence from unsupported claims."],["مهني","تواصل بوضوح واحترام؛ نقل المعلومة الصحيحة جزء من سلامة العمل.","Communicate clearly and respectfully; accurate information-sharing is part of safe practice."]],[["إيماني","اترك أثرًا طيبًا في المكان الذي تمر به، ولو بابتسامة أو مساعدة.","Leave a positive mark wherever you go, even through a smile or a helping hand."],["علمي","احتفل بتقدمك الصغير، ثم واصل التعلّم دون توقف.","Recognize your small progress, then keep learning without stopping."],["مهني","ضع سلامة المريض وجودة الخدمة في مقدمة قراراتك المهنية.","Put patient safety and service quality at the center of your professional decisions."]],[["إيماني","اجمع بين حسن الظن بالله والعمل الصالح والسعي النافع.","Combine good expectations of God with righteous deeds and purposeful effort."],["علمي","اجعل العلم وسيلة للنفع؛ فالمعرفة تزداد قيمة عندما تُستخدم بمسؤولية.","Make knowledge a means of benefit; it gains value when used responsibly."],["مهني","كن أمينًا في نقل النتائج، ولا تغيّر أو تتجاوز إجراءً دون مسوغ معتمد.","Be honest when reporting results, and never alter or bypass a procedure without an approved justification."]],[["إيماني","لا تجعل انشغالك يمنعك من برّ والديك وصلة رحمك.","Do not let busyness keep you from honoring your parents and maintaining family ties."],["علمي","اسعَ إلى الفهم العميق، ولا تجعل هدفك جمع المعلومات فقط.","Seek deep understanding; do not make collecting information your only goal."],["مهني","استقبل الملاحظات المهنية بعقل منفتح، واستخدمها لتحسين أدائك.","Receive professional feedback with an open mind and use it to improve your performance."]],[["مهني","طوّر نفسك باستمرار، فالمهارة المهنية مسؤولية تتجدد مع الوقت.","Keep developing yourself; professional competence is an ongoing responsibility."],["علمي","دوّن أهم فكرة تعلمتها اليوم، وحدد خطوة صغيرة لتطبيقها.","Write down the most important idea you learned today and choose one small step to apply it."],["إيماني","اختم يومك بمراجعة ما قدمت، واستغفر الله، واعزم على الخير.","End your day by reflecting on what you have done, seeking God's forgiveness, and resolving to do good."]],[["إيماني","كن نافعًا حيثما كنت؛ فالأثر الطيب قد يستمر بعد غيابك.","Be useful wherever you are; a positive impact can remain long after you are gone."],["علمي","لا تتوقف عن طلب العلم؛ كل يوم يحمل فرصة لفهم أفضل.","Never stop seeking knowledge; every day brings an opportunity for better understanding."],["مهني","اجعل الأمانة والدقة والرحمة مبادئ ثابتة في تعاملك مع كل إنسان.","Make integrity, accuracy, and compassion constant principles in dealing with every person."]]];
+const RM_EN = { "إيماني": "Faith Reminder", "علمي": "Learning Reminder", "مهني": "Professional Reminder" };
+const rmGet = (k, d) => { try { return localStorage.getItem("khotwa.rm." + k) || d; } catch (e) { return d; } };
+const rmSet = (k, v) => { try { localStorage.setItem("khotwa.rm." + k, v); } catch (e) {} };
+const rmTimes = () => [rmGet("t0", "09:00"), rmGet("t1", "14:00"), rmGet("t2", "19:00")];
+function rmSync(ask) {
+  nRun(async (n) => {
+    await n.cancel({ notifications: Array.from({ length: 90 }, (_, i) => ({ id: 2000 + i })) });
+    if (rmGet("on", "1") !== "1") return;
+    let q = await n.checkPermissions();
+    if (q.display !== "granted" && (ask || !rmGet("asked", ""))) { rmSet("asked", "1"); q = await n.requestPermissions(); }
+    if (q.display !== "granted") { if (ask) toast("فعّل إشعارات التطبيق من إعدادات الموبايل"); return; }
+    await n.createChannel({ id: "daily", name: "التذكيرات اليومية", importance: 4, visibility: 1 });
+    let start = Number(rmGet("start", ""));
+    if (!start) { start = new Date().setHours(0, 0, 0, 0); rmSet("start", String(start)); }
+    const list = [], en = LANG === "en";
+    for (let d = 0; d < 30; d++) {
+      const day = new Date(); day.setHours(0, 0, 0, 0); day.setDate(day.getDate() + d);
+      const idx = ((Math.round((day - start) / 86400000) % 20) + 20) % 20;
+      rmTimes().forEach((tm, j) => {
+        const at = new Date(day), [h, m] = tm.split(":").map(Number), r = RM[idx][j];
+        at.setHours(h, m, 0, 0);
+        if (at > Date.now()) list.push({ id: 2000 + d * 3 + j, channelId: "daily", title: en ? RM_EN[r[0]] : "تذكير " + r[0], body: en ? r[2] : r[1], schedule: { at, allowWhileIdle: true } });
+      });
+    }
+    await n.schedule({ notifications: list });
+  });
+}
+setTimeout(() => rmSync(false), 4000);
+function rmCard() {
+  const on = rmGet("on", "1") === "1";
+  return setCard(T("التذكيرات اليومية", "Daily reminders"), '<div class="setpad" id="rmbox">' +
+    '<label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="rmon" style="width:22px;height:22px"' + (on ? " checked" : "") + "> " + T("تشغيل التذكيرات", "Enable reminders") + "</label>" +
+    rmTimes().map((v, i) => '<label style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0">' + T("التذكير ", "Reminder ") + (i + 1) + '<input class="inp" style="width:150px" type="time" data-rm="' + i + '" value="' + E(v) + '"></label>').join("") + "</div>");
+}
+function rmBind() {
+  const box = document.getElementById("rmbox");
+  if (box) box.onchange = (e) => {
+    const x = e.target;
+    if (x.id === "rmon") rmSet("on", x.checked ? "1" : "0");
+    else if (x.value) rmSet("t" + x.dataset.rm, x.value);
+    rmSync(true);
+    toast(T("اتحفظ", "Saved"));
+  };
+}
 function settingsScreen(stay) {
   const url = pkUrl(), v = pkVersion(), prev = pkPrev();
   const th = themeGet();
@@ -16068,6 +16180,7 @@ function settingsScreen(stay) {
       setRow({ ic: "speak", t: T("قراءة الخطوات بالصوت", "Read steps aloud"), h: T("بصوت عربي من الموبايل — من غير نت.", "Arabic system voice — no internet."), v: TTSON ? T("مفتوح", "On") : T("مقفول", "Off"), k: "tts" }) +
       '<div class="setpad"><div class="cbtns"><button class="btn" id="ttstest" type="button">' + ic("speak") + " " + T("اسمع تجربة", "Hear a sample") + "</button></div>" +
       '<p class="setnote" id="ttsv" style="padding:0"></p></div>') +
+    rmCard() +
     setCard(T("بياناتك", "Your data"),
       setRow({ ic: "star", t: T("المثبتة", "Pinned"), h: T("التحاليل اللي في «شغلي دلوقتي».", "Tests shown in My work now."), v: String(fav.length), k: "fav" })) +
     '<section class="setc plain" style="margin-bottom:6px">' +
@@ -16075,12 +16188,13 @@ function settingsScreen(stay) {
     "</section>" +
     '<div class="verfoot">' + T("خطوة ", "Khotwa ") + APP_VER + "<br>" + T("التطبيق مجاني بالكامل، ومعمول ابتغاء مرضاة الله 🤍", "Completely free, made seeking God's pleasure 🤍") + "</div>" + nav("set");
   document.getElementById("back").onclick = () => home();
+  rmBind();
   const segGo = (id, fn) => {
     const el = document.getElementById(id);
     if (el) el.onclick = (e) => { const bt = e.target.closest("button[data-v]"); if (bt) fn(bt.dataset.v); };
   };
   segGo("thseg", (x) => { themeSet(x); settingsScreen(true); });
-  segGo("lgseg", (x) => { if (x === LANG) return; langSet(x); settingsScreen(true); });
+  segGo("lgseg", (x) => { if (x === LANG) return; langSet(x); rmSync(false); settingsScreen(true); });
   document.getElementById("pkbtn").onclick = () => pkCheck(true);
   const pkr = document.getElementById("pkroll");
   if (pkr) pkr.onclick = pkRollback;
