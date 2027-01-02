@@ -3,8 +3,8 @@
   "kind": "content-pack",
   "version": "1.2.7",
   "notes": "استكمال بيانات كيتات Spectrum من نشرات الشركة",
-  "web_version": "1.21.21",
-  "web_url": "https://raw.githubusercontent.com/muhammad2030rajab-cell/khotwa-content/main/app-1.21.21.zip",
+  "web_version": "1.26.3",
+  "web_url": "https://raw.githubusercontent.com/muhammad2030rajab-cell/khotwa-content/main/app-1.26.3.zip",
   "entries": [
     {
       "test_name": "2h Postprandial",
@@ -2811,4 +2811,1672 @@
         "storage": "Store at 2-8°C",
         "ref": "3,5 – 5,1 mmol/L (13,7 – 19,9 mg/dL)",
         "category_ar": "وظائف الكلى",
-      
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/bsis93_k-lq-2019.pdf"
+      }
+    },
+    {
+      "test_name": "Potassium",
+      "brand": "vitro",
+      "kit_title": "Potassium",
+      "patch": {
+        "method": "Tetraphenylborate turbidimetric (no deproteinization)",
+        "specimen": "serum, plasma",
+        "wavelength": "500 nm",
+        "temperature": "20 – 25 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1.0 mL",
+        "incubation": "10 minutes",
+        "linearity": "2 – 7 mmol/L",
+        "storage": "2 - 8°C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Potassium.pdf"
+      }
+    },
+    {
+      "test_name": "PT",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "سيولة ودم",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "PT",
+      "brand": "spectrum",
+      "kit_title": "lyoplastin ISI 1.0 PT Reagent",
+      "patch": {
+        "method": "Human brain thromboplastin — clotting time (PT)",
+        "specimen": "plasma",
+        "temperature": "37 °C",
+        "ratio": "50 µL plasma : 100 µL reagent",
+        "sample_volume": "50 µL",
+        "reagent_volume": "100 µL",
+        "incubation": "incubate 1 – 2 minutes at 37 °C, then add reagent and time the clot",
+        "storage": "2 – 8 °C",
+        "category_ar": "سيولة ودم",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/lyoplastin-ISI-1.0-PT-Reagent.pdf"
+      }
+    },
+    {
+      "test_name": "PT",
+      "brand": "spectrum",
+      "kit_title": "Recoplastin ISI 1 PT Reagent",
+      "patch": {
+        "method": "Recombinant tissue factor thromboplastin — clotting time (PT)",
+        "specimen": "plasma",
+        "temperature": "37 °C",
+        "ratio": "50 µL plasma : 100 µL reagent",
+        "sample_volume": "50 ul",
+        "reagent_volume": "100 µL",
+        "incubation": "incubate 1 – 2 minutes at 37 °C, then add reagent and time the clot",
+        "storage": "2 – 8 °C",
+        "category_ar": "سيولة ودم",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Recoplastin-ISI-1-PT-Reagent.pdf"
+      }
+    },
+    {
+      "test_name": "PT",
+      "brand": "spectrum",
+      "kit_title": "Recoplastin PT isi1",
+      "patch": {
+        "method": "Recombinant tissue factor thromboplastin — clotting time (PT)",
+        "specimen": "plasma",
+        "temperature": "37 °C",
+        "ratio": "50 µL plasma : 100 µL reagent",
+        "sample_volume": "50 ul",
+        "reagent_volume": "100 µL",
+        "incubation": "incubate 1 – 2 minutes at 37 °C, then add reagent and time the clot",
+        "storage": "2 – 8 °C",
+        "category_ar": "سيولة ودم",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Recoplastin-PT-isi1.pdf"
+      }
+    },
+    {
+      "test_name": "PT",
+      "brand": "vitro",
+      "kit_title": "Prothrombin",
+      "patch": {
+        "method": "Thromboplastin (VITROPLASTIN) — clotting time (PT)",
+        "specimen": "plasma, whole blood",
+        "temperature": "37 °C",
+        "ratio": "0.1 mL plasma : 0.2 mL reagent",
+        "sample_volume": "0.1 mL plasma",
+        "reagent_volume": "0.2 mL reagent",
+        "incubation": "3 – 5 minutes at 37 °C prewarm, then read clotting time",
+        "storage": "2-8°C",
+        "category_ar": "سيولة ودم",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Prothrombin.pdf"
+      }
+    },
+    {
+      "test_name": "PTT",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "سيولة ودم",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "PTT",
+      "brand": "vitro",
+      "kit_title": "PTT",
+      "patch": {
+        "method": "Cephaloplastin APTT — clotting time",
+        "specimen": "plasma",
+        "temperature": "37 °C",
+        "ratio": "0.1 mL plasma : 0.1 mL APTT reagent : 0.1 mL CaCl2",
+        "sample_volume": "0.1 mL",
+        "reagent_volume": "0.1 mL APTT reagent + 0.1 mL calcium chloride",
+        "incubation": "3 – 5 minutes at 37 °C, then 20 s after adding calcium",
+        "storage": "2-8°C",
+        "category_ar": "سيولة ودم",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/PTT.pdf"
+      }
+    },
+    {
+      "test_name": "Random Glucose",
+      "brand": "agappe",
+      "kit_title": "Glucose (S.L)",
+      "patch": {
+        "method": "GOD-PAP, end point",
+        "specimen": "Serum / plasma (free of hemolysis) / CSF",
+        "wavelength": "505 nm (490 – 550 nm)",
+        "temperature": "37 °C",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1000 µL",
+        "linearity": "600 mg/dL",
+        "storage": "2 – 8 °C, protected from light",
+        "ref": "11406001, 11406002",
+        "category_ar": "سكر",
+        "source_type": "manufacturer",
+        "url": "https://www.agappe.com/media/catalog/product/file/11406001.pdf"
+      }
+    },
+    {
+      "test_name": "Random Glucose",
+      "brand": "biomed",
+      "kit_title": "BioMed-Glucose L.S - Egy Chem",
+      "patch": {
+        "specimen": "serum, plasma, urine, CSF",
+        "wavelength": "546 nm",
+        "temperature": "+37°C",
+        "ratio": "1/100",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1000 µL",
+        "incubation": "10 min at 37°C",
+        "linearity": "500 mg/dL",
+        "storage": "+2/8°C",
+        "ref": "GLU109480 (4 x 120 ml)",
+        "category_ar": "سكر",
+        "source_type": "third_party_copy",
+        "url": "https://www.yumpu.com/en/document/view/5807131/biomed-glucose-ls-egy-chem"
+      }
+    },
+    {
+      "test_name": "Random Glucose",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Glucose GOD-PAP",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Serum or plasma (heparin, EDTA or fluoride), urine and CSF",
+        "wavelength": "546 nm (492 – 550 nm)",
+        "temperature": "37 °C or 20 – 25 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "10 min at 37 °C or 20 min at 20 – 25 °C",
+        "linearity": "500 mg/dL (27.7 mmol/L)",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label",
+        "category_ar": "سكر",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/glucose-god-pap-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Random Glucose",
+      "brand": "spectrum",
+      "kit_title": "GLUCOSE",
+      "patch": {
+        "method": "GOD-PAP enzymtic colorimetric method",
+        "specimen": "serum, plasma, urine, CSF",
+        "wavelength": "546 nm (492 – 550 nm)",
+        "temperature": "37 °C or 20 – 25 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µl",
+        "reagent_volume": "1 ml",
+        "incubation": "20 minutes at 20 – 25 °C or 10 minutes at 37 °C",
+        "linearity": "500 mg/dL ( 27.7 mmol/L)",
+        "storage": "2 – 8 °C",
+        "ref": "250 001 (2 x 100 ml)",
+        "category_ar": "سكر",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/GLUCOSE.pdf"
+      }
+    },
+    {
+      "test_name": "Random Glucose",
+      "brand": "spinreact",
+      "kit_title": "",
+      "patch": {
+        "specimen": "Serum or plasma, free of hemolysis",
+        "wavelength": "505 nm",
+        "temperature": "37°C",
+        "storage": "Store at 2-8°C",
+        "category_ar": "سكر",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/glucose-lq.pdf"
+      }
+    },
+    {
+      "test_name": "Random Glucose",
+      "brand": "spinreact",
+      "kit_title": "Cont.",
+      "patch": {
+        "wavelength": "505 nm",
+        "temperature": "37°C",
+        "storage": "Store at 2-8°C",
+        "category_ar": "سكر",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/BSIS17_GLU_TR_02_2016.pdf"
+      }
+    },
+    {
+      "test_name": "Random Glucose",
+      "brand": "vitro",
+      "kit_title": "Glucose",
+      "patch": {
+        "method": "Enzymatic, colorimetric method (GOD/PAP) with glucose oxidase, and 4-aminoantipyrine",
+        "specimen": "serum, plasma, urine, CSF, whole blood",
+        "wavelength": "500 - 550 nm",
+        "temperature": "20-25 or 37 °C",
+        "incubation": "incubate for 10 minutes at 37 °C or 15 minutes at 20-25 °C",
+        "linearity": "500 mg/dl",
+        "category_ar": "سكر",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Glucose.pdf"
+      }
+    },
+    {
+      "test_name": "RF",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "التهابات وروماتيزم",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "RF",
+      "brand": "spectrum",
+      "kit_title": "RF Latex",
+      "patch": {
+        "method": "Latex slide agglutination",
+        "specimen": "serum, plasma",
+        "temperature": "room temperature",
+        "sample_volume": "50 µL",
+        "reagent_volume": "45 µL (one drop)",
+        "incubation": "about 2 minutes on rotator or by hand",
+        "storage": "2 – 8 °C",
+        "ref": "518 001 (50 test)",
+        "category_ar": "التهابات وروماتيزم",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/RF-Latex.pdf"
+      }
+    },
+    {
+      "test_name": "RF",
+      "brand": "spectrum",
+      "kit_title": "RF Turbilatex",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "650 nm (600 -650 nm)",
+        "temperature": "37 °C",
+        "storage": "2 - 8 °C",
+        "category_ar": "التهابات وروماتيزم",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/RF-Turbilatex.pdf"
+      }
+    },
+    {
+      "test_name": "RF",
+      "brand": "spectrum",
+      "kit_title": "Rheumatoid Factor RF",
+      "patch": {
+        "method": "Latex slide agglutination",
+        "specimen": "serum, plasma",
+        "temperature": "room temperature",
+        "sample_volume": "50 µL",
+        "reagent_volume": "45 µL (one drop)",
+        "incubation": "about 2 minutes on rotator or by hand",
+        "storage": "2 – 8 °C",
+        "category_ar": "التهابات وروماتيزم",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Rheumatoid-Factor-RF.pdf"
+      }
+    },
+    {
+      "test_name": "RF",
+      "brand": "spectrum",
+      "kit_title": "RHEUMATOID FACTOR RF ImmunoTurbidimetry 3rd Generation",
+      "patch": {
+        "specimen": "serum",
+        "wavelength": "340 nm",
+        "temperature": "37 °C",
+        "incubation": "2 minutes",
+        "storage": "2 - 8 °C",
+        "category_ar": "التهابات وروماتيزم",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/RHEUMATOID-FACTOR-RF-ImmunoTurbidimetry-3rd-Generation.pdf"
+      }
+    },
+    {
+      "test_name": "RF",
+      "brand": "vitro",
+      "kit_title": "Slide test for RF",
+      "patch": {
+        "method": "Latex slide agglutination",
+        "specimen": "serum, plasma",
+        "temperature": "room temperature",
+        "reagent_volume": "one drop of latex reagent",
+        "incubation": "2 minutes on rotator at 80 – 100 rpm",
+        "storage": "2-8°C",
+        "category_ar": "التهابات وروماتيزم",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Slide-test-for-RF.pdf"
+      }
+    },
+    {
+      "test_name": "SGOT (AST)",
+      "brand": "agappe",
+      "kit_title": "SGOT (S.L)",
+      "patch": {
+        "method": "Kinetic, IFCC recommended",
+        "specimen": "Serum / plasma (free of haemolysis)",
+        "wavelength": "340 nm",
+        "temperature": "37 °C",
+        "sample_volume": "100 µL",
+        "reagent_volume": "1000 µL",
+        "linearity": "350 U/L normal procedure; up to 1000 U/L with the high linearity procedure",
+        "storage": "2 – 8 °C, protected from light",
+        "ref": "11408005, 11408003, 11408007",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.agappe.com/media/catalog/product/file/11408003.pdf"
+      }
+    },
+    {
+      "test_name": "SGOT (AST)",
+      "brand": "biomed",
+      "kit_title": "AST / GOT-SL",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "340,334 or 365 nm",
+        "storage": "+2-8 °C",
+        "ref": "GOT111060 ( 10 x 6 ml )",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://egy-chem.com/pdf/Clinical%20Chemistry/Enzymes/BioMed-GOT-%20Kinetic%204+1.pdf"
+      }
+    },
+    {
+      "test_name": "SGOT (AST)",
+      "brand": "bioscien",
+      "kit_title": "Bioscien AST (GOT)",
+      "patch": {
+        "method": "Kinetic",
+        "specimen": "Serum or plasma",
+        "wavelength": "340 nm (334 – 365 nm)",
+        "temperature": "37 °C to 30 °C",
+        "ratio": "1 : 10",
+        "sample_volume": "100 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "Equilibration 60 s, read 1 – 3 min",
+        "linearity": "400 U/L",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label; working solution (4 R1 + 1 R2) stable 4 weeks at the specified temperature",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/aspartate-aminotransferase-ast-got-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "SGOT (AST)",
+      "brand": "spectrum",
+      "kit_title": "Asparte aminotransferase ASTGOT Ultimate Single Reagent",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "340 nm (334 – 365 nm)",
+        "temperature": "37 °C or 30 °C",
+        "ratio": "1 : 10",
+        "sample_volume": "100 µl",
+        "reagent_volume": "1 ml",
+        "linearity": "400 U/L",
+        "storage": "2-8 °C",
+        "ref": "261 001 ( 2 x 20 ml)",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Asparte-aminotransferase-ASTGOT-Ultimate-Single-Reagent.pdf"
+      }
+    },
+    {
+      "test_name": "SGOT (AST)",
+      "brand": "spinreact",
+      "kit_title": "GOT (AST)-LQ",
+      "patch": {
+        "specimen": "Serum or plasma",
+        "wavelength": "340 nm",
+        "temperature": "25°C",
+        "linearity": "up to 467 U/L",
+        "storage": "Store at 2-8°C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/beis46_gotast-lq-2022-noves-precaucions.pdf"
+      }
+    },
+    {
+      "test_name": "SGOT (AST)",
+      "brand": "spinreact",
+      "kit_title": "NADH. Kinetic UV. IFCC rec.",
+      "patch": {
+        "method": "NADH. Kinetic UV. IFCC rec.",
+        "specimen": "Serum or plasma",
+        "wavelength": "340 nm",
+        "temperature": "25°C",
+        "linearity": "up to 360 U/L",
+        "storage": "Store at 2-8°C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/BEIS09_GOT_2015.pdf"
+      }
+    },
+    {
+      "test_name": "SGOT (AST)",
+      "brand": "vitro",
+      "kit_title": "GOT color",
+      "patch": {
+        "method": "Colorimetric method according to Reitman and Frankel 1",
+        "specimen": "serum",
+        "wavelength": "546 nm (530 – 550)",
+        "temperature": "37 °C",
+        "incubation": "incubate for exactly 30 minutes at 37 | | 0C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/GOT-color.pdf"
+      }
+    },
+    {
+      "test_name": "SGOT (AST)",
+      "brand": "vitro",
+      "kit_title": "GOT Kin 41",
+      "patch": {
+        "method": "Kinetic UV method according to IFCC specifications",
+        "specimen": "serum, plasma",
+        "wavelength": "340,334,365 nm",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/GOT-Kin-41.pdf"
+      }
+    },
+    {
+      "test_name": "SGPT (ALT)",
+      "brand": "agappe",
+      "kit_title": "SGPT (S.L)",
+      "patch": {
+        "method": "Kinetic, IFCC recommended",
+        "specimen": "Serum / plasma (free of haemolysis)",
+        "wavelength": "340 nm",
+        "temperature": "37 °C",
+        "sample_volume": "100 µL",
+        "reagent_volume": "1000 µL",
+        "incubation": "Delay 60 s, 3 readings every 60 s",
+        "linearity": "350 U/L normal procedure; up to 1000 U/L with the high linearity procedure",
+        "storage": "2 – 8 °C, protected from light",
+        "ref": "11409005, 11409003, 11409006",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.agappe.com/media/catalog/product/file/11409003.pdf"
+      }
+    },
+    {
+      "test_name": "SGPT (ALT)",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "وظائف الكبد",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "SGPT (ALT)",
+      "brand": "bioscien",
+      "kit_title": "Bioscien ALT (GPT)",
+      "patch": {
+        "method": "Kinetic",
+        "specimen": "Serum or plasma",
+        "wavelength": "340 nm (334 – 365 nm)",
+        "temperature": "37 °C to 30 °C",
+        "ratio": "1 : 10",
+        "sample_volume": "100 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "Equilibration 60 s, read 1 – 3 min",
+        "linearity": "400 U/L",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label; working solution (4 R1 + 1 R2) stable 4 weeks at the specified temperature",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/alanine-aminotransferase-alt-gpt-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "SGPT (ALT)",
+      "brand": "spectrum",
+      "kit_title": "Alanine Aminotransferase ALT Colorimetric",
+      "patch": {
+        "method": "ALT – (colorimetric method)",
+        "specimen": "serum",
+        "wavelength": "546 nm (530-550 nm)",
+        "temperature": "37 °C",
+        "ratio": "1 : 60",
+        "linearity": "94 U/L",
+        "storage": "2 – 8 °C",
+        "ref": "264 001 ( 2 x 50 ml )",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Alanine-Aminotransferase-ALT-Colorimetric.pdf"
+      }
+    },
+    {
+      "test_name": "SGPT (ALT)",
+      "brand": "spectrum",
+      "kit_title": "Alanine Aminotransferase ALT GPT Ultimate Single Reagent",
+      "patch": {
+        "method": "Kinetic, UV — NADH oxidation",
+        "specimen": "serum, plasma",
+        "wavelength": "340 nm (334 – 365 nm)",
+        "temperature": "37 °C or 30 °C",
+        "ratio": "1 : 10",
+        "sample_volume": "100 µL",
+        "reagent_volume": "1.0 ml",
+        "incubation": "equilibrate 60 s, read at 60, 120 and 180 s",
+        "linearity": "400 U/L",
+        "ref": "265 001 ( 2 x 20 ml)",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Alanine-Aminotransferase-ALT-GPT-Ultimate-Single-Reagent.pdf"
+      }
+    },
+    {
+      "test_name": "SGPT (ALT)",
+      "brand": "spinreact",
+      "kit_title": "",
+      "patch": {
+        "specimen": "Serum or plasma",
+        "wavelength": "340 nm",
+        "temperature": "25°C",
+        "linearity": "up to 400 U/L",
+        "storage": "Store at 2-8°C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/beis45_gptalt-lq-2022-noves-precaucions.pdf"
+      }
+    },
+    {
+      "test_name": "SGPT (ALT)",
+      "brand": "spinreact",
+      "kit_title": "GPT (ALT)",
+      "patch": {
+        "method": "NADH. Kinetic UV. IFCC rec.",
+        "specimen": "Serum or plasma",
+        "wavelength": "340 nm",
+        "temperature": "25°C",
+        "linearity": "up to 400 U/L",
+        "storage": "Store at 2-8°C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/BEIS11_GPT_ALT-2016.pdf"
+      }
+    },
+    {
+      "test_name": "SGPT (ALT)",
+      "brand": "vitro",
+      "kit_title": "GPT Kin 41",
+      "patch": {
+        "method": "Kinetic UV method according to IFCC specifications. — vitroscient.com",
+        "specimen": "serum, plasma",
+        "wavelength": "340,334,365 nm",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/GPT-Kin-41.pdf"
+      }
+    },
+    {
+      "test_name": "Sodium",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "وظائف الكلى",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "Sodium",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Sodium",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Serum or heparinized plasma, CSF and urine",
+        "wavelength": "630 nm",
+        "temperature": "15 – 25 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "5 min at 15 – 25 °C",
+        "linearity": "175 mEq/L",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/sodium-single-reagent-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Sodium",
+      "brand": "spectrum",
+      "kit_title": "Sodium Single reagent 1",
+      "patch": {
+        "method": "Colorimetric method",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "630 nm",
+        "ratio": "1:100",
+        "reagent_volume": "1 ml",
+        "incubation": "5 min",
+        "linearity": "180 mEq/l",
+        "storage": "2-8°C",
+        "ref": "303 001 (2 x 25 ml)",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Sodium-Single-reagent-1.pdf"
+      }
+    },
+    {
+      "test_name": "Sodium",
+      "brand": "spinreact",
+      "kit_title": "SODIUM-LQ",
+      "patch": {
+        "wavelength": "405 nm",
+        "temperature": "37°C",
+        "storage": "Store at 2-8°C",
+        "ref": "136 - 146 mmol/L (313 - 336 mg/dL)",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/BSIS94_Na-LQ_2019.pdf"
+      }
+    },
+    {
+      "test_name": "Sodium",
+      "brand": "vitro",
+      "kit_title": "Sodium Single",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "630 nm",
+        "temperature": "20 - 25 °C",
+        "incubation": "5 minutes",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Sodium-Single.pdf"
+      }
+    },
+    {
+      "test_name": "Sodium",
+      "brand": "vitro",
+      "kit_title": "Sodium Uranyl acetate",
+      "patch": {
+        "method": "Colorimetric endpoint method",
+        "specimen": "serum, plasma",
+        "wavelength": "550 nm",
+        "temperature": "20 - 25 °C",
+        "incubation": "5 minutes",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Sodium-Uranyl-acetate.pdf"
+      }
+    },
+    {
+      "test_name": "TIBC",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "TIBC",
+      "brand": "bioscien",
+      "kit_title": "Bioscien TIBC",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Serum (recommended)",
+        "wavelength": "578 nm",
+        "sample_volume": "250 µL",
+        "reagent_volume": "R1 500 µL",
+        "incubation": "5 – 30 min at 25 °C, then R2 for 30 – 60 min, centrifuge, measure iron in the supernatant with an iron kit",
+        "linearity": "1000 µg/dL",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label",
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/total-iron-binding-capacity-tibc-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "TIBC",
+      "brand": "spectrum",
+      "kit_title": "Direct Serum Total Iron Binding Capacity TIBC",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "630 nm",
+        "temperature": "37 °C",
+        "incubation": "5 min",
+        "storage": "2 – 8 °C",
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Direct-Serum-Total-Iron-Binding-Capacity-TIBC.pdf"
+      }
+    },
+    {
+      "test_name": "TIBC",
+      "brand": "spinreact",
+      "kit_title": "TIBC — saturation / precipitation",
+      "patch": {
+        "method": "Saturation – precipitation (TIBC); iron measured in the supernatant",
+        "specimen": "Serum or heparinized plasma",
+        "temperature": "15 – 25 °C",
+        "sample_volume": "0.5 mL",
+        "reagent_volume": "1.0 mL saturating solution + 1 spoonful (≈70 mg) precipitating agent",
+        "incubation": "10 minutes at 15 – 25 °C twice, then centrifuge 15 minutes at 3000 rpm",
+        "storage": "Store at 2-8°C",
+        "ref": "Serum or plasma: 200 – 400 µg/dL  36-72 µmol/L",
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/BSIS25-TIBC-2018.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "biomed",
+      "kit_title": "Total & Direct Bilirubin Test Kit | Blood Plasma | Acid",
+      "patch": {
+        "specimen": "serum, plasma",
+        "temperature": "20-25°C",
+        "incubation": "10 minutes",
+        "storage": "+2/8o C",
+        "ref": "BIL102160 (160 ml)",
+        "category_ar": "وظائف الكبد",
+        "source_type": "third_party_copy",
+        "url": "https://www.scribd.com/document/946877328/BioMed-Bilirubin-total-direct"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Bilirubin DMSO (total and direct)",
+      "patch": {
+        "method": "DMSO",
+        "specimen": "Serum or plasma (heparin or oxalate anticoagulant)",
+        "wavelength": "546 nm (530 – 580 nm)",
+        "temperature": "37 °C or 15 – 25 °C",
+        "sample_volume": "100 µL",
+        "incubation": "3 min at 37 °C or 5 min at 15 – 25 °C",
+        "linearity": "18 mg/dL (308 µmol/L)",
+        "storage": "Store upright at 2 – 8 °C until the expiry date on the label, do not freeze",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/bilirubin-dmso-total-direct-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Bilirubin Jendrassik (total and direct)",
+      "patch": {
+        "method": "Jendrassik",
+        "specimen": "Serum or plasma (heparin or oxalate anticoagulant)",
+        "wavelength": "578 nm (560 – 600 nm)",
+        "temperature": "20 – 25 °C",
+        "sample_volume": "200 µL",
+        "incubation": "Total: 10 min then 5 min at 20 – 25 °C",
+        "linearity": "30 mg/dL (513 µmol/L)",
+        "storage": "Store upright at 15 – 25 °C until the expiry date on the label",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/bilirubin-jendrassik-total-direct-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "spectrum",
+      "kit_title": "Bilirubin TD",
+      "patch": {
+        "method": "Colorimetric Diazo method",
+        "specimen": "serum, plasma",
+        "wavelength": "578 nm (560 – 600 nm)",
+        "temperature": "20 – 25 °C",
+        "sample_volume": "200 µL",
+        "reagent_volume": "total: 200 µL R1 + 1.0 mL R3 + 1.0 mL R4 — direct: 200 µL R1 + 2.0 mL saline",
+        "incubation": "10 minutes at 20 – 25 °C",
+        "linearity": "total 30 mg/dL, direct 10 mg/dL",
+        "storage": "room temperature",
+        "ref": "222 001 (255ml)",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Bilirubin-TD.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "spectrum",
+      "kit_title": "Bilirubin Total Direct DMSO insert",
+      "patch": {
+        "method": "DMSO. Colorimetric method",
+        "specimen": "serum, plasma",
+        "wavelength": "546 nm (530 – 580 nm)",
+        "temperature": "20 – 25 °C",
+        "sample_volume": "100 µL",
+        "reagent_volume": "1.5 mL R1 (direct) or R2 (total) + 50 µL R3",
+        "incubation": "5 minutes at 20 – 25 °C",
+        "linearity": "18 mg/dL (308 µmol/L)",
+        "storage": "2 - 8 °C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Bilirubin-Total-Direct-DMSO-insert.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "spinreact",
+      "kit_title": "",
+      "patch": {
+        "method": "Jendrassik – Grof. Colorimetric",
+        "specimen": "Serum or plasma, free of hemolysis",
+        "wavelength": "540 nm",
+        "storage": "Store at 2-8°C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/bsis03_bili_t-d-j-2022-noves-precaucions-en-espera.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "spinreact",
+      "kit_title": "BILIRUBIN T- DPD",
+      "patch": {
+        "method": "DPD. Colorimetric",
+        "specimen": "serum, plasma",
+        "wavelength": "546 nm (530 – 580 nm)",
+        "temperature": "37 °C",
+        "sample_volume": "40 µL",
+        "reagent_volume": "800 µL R1 + 200 µL R2",
+        "incubation": "5 minutes then 5 minutes at 37 °C",
+        "linearity": "30 mg/dL",
+        "storage": "Store at 2-8°C",
+        "ref": "Total bilirubin 0,2-1,2 mg/dL (3,4 – 20,5 µmol/L)",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/bsis92_bili-t-dpd-2025.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "vitro",
+      "kit_title": "Bilirubin",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "578 nm",
+        "temperature": "20-25 °C",
+        "incubation": "5 minutes",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Bilirubin.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "vitro",
+      "kit_title": "Bilirubin Total Direct DCA",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "546 nm",
+        "temperature": "37 °C",
+        "storage": "2-8 °C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Bilirubin-Total-_-Direct-DCA.pdf"
+      }
+    },
+    {
+      "test_name": "Total Bilirubin",
+      "brand": "vitro",
+      "kit_title": "Bilirubin Total Direct DMSO",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "546 nm",
+        "temperature": "20-25 °C",
+        "storage": "2-8 °C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Bilirubin-Total-_-Direct-DMSO.pdf"
+      }
+    },
+    {
+      "test_name": "Total Cholesterol",
+      "brand": "agappe",
+      "kit_title": "Cholesterol (S.L)",
+      "patch": {
+        "method": "CHOD-PAP, end point",
+        "specimen": "Fresh serum / plasma (free of haemolysis)",
+        "wavelength": "505 nm (492 – 550 nm), second wavelength 630 nm",
+        "temperature": "37 °C",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1000 µL",
+        "linearity": "600 mg/dL",
+        "storage": "2 – 8 °C, protected from light",
+        "ref": "11403002, 11403003, 11403007",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://www.agappe.com/media/catalog/product/file/11403002.pdf"
+      }
+    },
+    {
+      "test_name": "Total Cholesterol",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "دهون وقلب",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "Total Cholesterol",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Cholesterol CHOD-PAP",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Non-haemolysed serum or heparinized plasma, fasting or non-fasting",
+        "wavelength": "546 nm (492 – 550 nm)",
+        "temperature": "15 – 25 °C or 37 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "10 min at 15 – 25 °C or 5 min at 37 °C",
+        "linearity": "750 mg/dL (19.5 mmol/L)",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label; opened vial stable 4 months at 2 – 8 °C",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/cholesterol-chod-pap-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Total Cholesterol",
+      "brand": "spectrum",
+      "kit_title": "Cholesterol Liquizyme",
+      "patch": {
+        "method": "CHOD-PAP enzymatic colorimetric (end-point)",
+        "specimen": "serum, plasma",
+        "wavelength": "546 nm (500 – 550 nm)",
+        "temperature": "15 – 25 °C or 37 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1.0 ml",
+        "incubation": "5 minutes at 37 °C or 10 minutes at 15 – 25 °C",
+        "linearity": "750 mg/dL (19.5 mmol/L)",
+        "storage": "2- 8 °C",
+        "ref": "230 001 ( 2 x 25 ml)",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Cholesterol-Liquizyme.pdf"
+      }
+    },
+    {
+      "test_name": "Total Cholesterol",
+      "brand": "spinreact",
+      "kit_title": "",
+      "patch": {
+        "wavelength": "505 nm",
+        "temperature": "37°C",
+        "storage": "Store at 2-8°C",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/bsis48_chol-lq-2025.pdf"
+      }
+    },
+    {
+      "test_name": "Total Cholesterol",
+      "brand": "spinreact",
+      "kit_title": "membranes and to make certain hormones.",
+      "patch": {
+        "wavelength": "505 nm",
+        "temperature": "37°C",
+        "storage": "Store at 2-8°C",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/bsis11_colesterol-2025.pdf"
+      }
+    },
+    {
+      "test_name": "Total Cholesterol",
+      "brand": "vitro",
+      "kit_title": "Cholesterol",
+      "patch": {
+        "method": "Enzymatic, colorimetric method (CHOD/PAP) with cholesterol esterase, cholesterol oxidase,",
+        "specimen": "serum, plasma",
+        "wavelength": "500 - 550 nm",
+        "temperature": "20-25 or 37 °C",
+        "incubation": "incubate for 5 minutes at 37 °C or 10 minutes at 20-25 °C",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Cholesterol.pdf"
+      }
+    },
+    {
+      "test_name": "Total Protein",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "وظائف الكبد",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "Total Protein",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Total Protein Biuret",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Serum or plasma (heparin or EDTA) (separate from the cells within 4 hours)",
+        "wavelength": "545 nm (530 – 570 nm)",
+        "temperature": "15 – 25 °C",
+        "ratio": "1 : 50",
+        "sample_volume": "20 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "10 min at 15 – 25 °C",
+        "linearity": "12 g/dL",
+        "storage": "Store at 15 – 25 °C until the expiry date on the label; the standard at 2 – 8 °C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/total-protein-biuret-reagent-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Total Protein",
+      "brand": "spectrum",
+      "kit_title": "Total Protein",
+      "patch": {
+        "method": "Colorimetric method (Biuret reagent)",
+        "specimen": "serum, plasma",
+        "wavelength": "546 nm (530 – 570 nm)",
+        "temperature": "15 – 25 °C",
+        "ratio": "1 : 50",
+        "sample_volume": "20 µl",
+        "reagent_volume": "1 ml",
+        "incubation": "10 minutes at 15 – 25 °C",
+        "linearity": "12 g/dL",
+        "storage": "2 - 8 °C",
+        "ref": "310 001 (2 x 100ml)",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Total-Protein.pdf"
+      }
+    },
+    {
+      "test_name": "Total Protein",
+      "brand": "spinreact",
+      "kit_title": "Total Protein (Biuret)",
+      "patch": {
+        "method": "Biuret colorimetric (end-point)",
+        "specimen": "Serum or heparinized plasma",
+        "wavelength": "540 nm (530 – 550 nm)",
+        "temperature": "37°C",
+        "ratio": "1 : 40",
+        "sample_volume": "25 µL",
+        "reagent_volume": "1.0 mL",
+        "incubation": "5 minutes at 37 °C or 10 minutes at room temperature",
+        "linearity": "14 g/dL",
+        "storage": "Store at 2-8°C",
+        "ref": "Adults: 6,6 – 8,3 g/dL Newborn: 5,2 – 9,1 g/dL",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/bsis30_prot-tot-2022-noves-precaucions.pdf"
+      }
+    },
+    {
+      "test_name": "Total Protein",
+      "brand": "vitro",
+      "kit_title": "Total Protein",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "530 - 570 nm",
+        "temperature": "20-25 or 37 °C",
+        "incubation": "incubate for 5 minutes at 20-25 °C",
+        "category_ar": "وظائف الكبد",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Total-Protein.pdf"
+      }
+    },
+    {
+      "test_name": "Transferrin",
+      "brand": "spinreact",
+      "kit_title": "TRF",
+      "patch": {
+        "method": "Turbidimetry",
+        "specimen": "Fresh serum or plasma",
+        "wavelength": "340 nm",
+        "temperature": "37 °C",
+        "ref": "Between 200 - 360 mg/dL",
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Immunoturbidimetria/ITIS35_TRF_4+1_03-2019.pdf"
+      }
+    },
+    {
+      "test_name": "Triglycerides",
+      "brand": "agappe",
+      "kit_title": "Triglycerides (S.L)",
+      "patch": {
+        "method": "GPO-TOPS, end point",
+        "specimen": "Serum / plasma (free of haemolysis)",
+        "wavelength": "546 nm (540 – 560 nm), second wavelength 630 nm",
+        "temperature": "37 °C",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1000 µL",
+        "linearity": "1000 mg/dL",
+        "storage": "2 – 8 °C, protected from light",
+        "ref": "11410002, 11410004, 11410007, 11410008",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://www.agappe.com/media/catalog/product/file/11410002.pdf"
+      }
+    },
+    {
+      "test_name": "Triglycerides",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "دهون وقلب",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "Triglycerides",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Triglycerides GPO-PAP",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Serum (patient fasting 10–14 hours)",
+        "wavelength": "546 nm (500 – 550 nm)",
+        "temperature": "15 – 25 °C or 37 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "10 min at 15 – 25 °C or 5 min at 37 °C",
+        "linearity": "1000 mg/dL (11.45 mmol/L)",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label; opened vial stable 3 months at 2 – 8 °C",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/triglycerides-gpo-pap-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Triglycerides",
+      "brand": "spectrum",
+      "kit_title": "Triglycerides Liquizyme GPO PAP Single Reagent",
+      "patch": {
+        "method": "GPO-PAP enzymatic colorimetric (end-point)",
+        "specimen": "serum, plasma, whole blood",
+        "wavelength": "546 nm (500 – 550 nm)",
+        "temperature": "15 – 25 °C or 37 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µl",
+        "reagent_volume": "1 ml",
+        "incubation": "10 minutes at 15 – 25 °C or 5 minutes at 37 °C",
+        "linearity": "1000 mg/dL (11.45 mmol/L)",
+        "storage": "2 – 8 °C",
+        "ref": "314 001 ( 2 x 25 ml )",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Triglycerides-Liquizyme-GPO-PAP-Single-Reagent.pdf"
+      }
+    },
+    {
+      "test_name": "Triglycerides",
+      "brand": "spinreact",
+      "kit_title": "GPO-POD. Liquid",
+      "patch": {
+        "specimen": "Serum or plasma",
+        "wavelength": "505 nm",
+        "temperature": "37°C",
+        "storage": "Store at 2-8°C",
+        "ref": "Men 40 – 160 mg/dL Women 35 – 135 mg/dL",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/bsis49_tg-lq-2020.pdf"
+      }
+    },
+    {
+      "test_name": "Triglycerides",
+      "brand": "vitro",
+      "kit_title": "Triglycerides",
+      "patch": {
+        "method": "Enzymatic colorimetric method (GPO/PAP) with glycerol phosphate oxidase and 4-aminoantipyr",
+        "specimen": "serum, plasma",
+        "wavelength": "500 - 550 nm",
+        "temperature": "20-25 or 37 °C",
+        "incubation": "incubate for 5 minutes at 37 °C or 10 minutes at 20-25 °C",
+        "category_ar": "دهون وقلب",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Triglycerides.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "وظائف الكلى",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Urea / BUN colorimetric",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Serum, plasma or urine",
+        "wavelength": "578 nm (578 – 632 nm)",
+        "temperature": "37 °C or 20 – 25 °C",
+        "ratio": "1 : 125",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1250 µL",
+        "incubation": "3 min at 37 °C or 5 min at 20 – 25 °C",
+        "linearity": "200 mg/dL (33.3 mmol/L)",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/urea-bun-colorimetric-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Urea / BUN UV",
+      "patch": {
+        "method": "Fixed rate",
+        "specimen": "Non-haemolysed serum or plasma (heparin, EDTA or fluoride; not ammonium heparin) and urine (diluted 1:50 with ammonium-free water)",
+        "wavelength": "340 nm",
+        "temperature": "37 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "Read A1 after 30 s, A2 1 min later",
+        "linearity": "200 mg/dL (33.2 mmol/L)",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label; working solution 1 month at 2 – 8 °C or 8 days at 15 – 25 °C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/urea-bun-uv-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "spectrum",
+      "kit_title": "Urea Bun Colorimetric",
+      "patch": {
+        "method": "Urease-colorimetric method",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "578 nm (578-623 nm)",
+        "temperature": "15-25 °C or 37 °C",
+        "incubation": "5 minutes at 37 °C or 10 minutes at 20-25 °C",
+        "linearity": "200 mg/dL (33.3 mmol/l)",
+        "storage": "2 – 8 °C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Urea-Bun-Colorimetric.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "spectrum",
+      "kit_title": "Urea BUN Liquizyme UV",
+      "patch": {
+        "specimen": "serum, plasma, urine",
+        "wavelength": "340 nm",
+        "temperature": "37 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µl",
+        "reagent_volume": "1 ml",
+        "linearity": "200 mg/dL (33.2 mmol/L)",
+        "storage": "2 – 8 °C",
+        "ref": "319 001 (3 x 50 ml)",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Urea-BUN-%E2%80%93-Liquizyme-UV.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "spectrum",
+      "kit_title": "Urea BUN UV Ultimate single reagent",
+      "patch": {
+        "method": "Urease-UV fixed rate (enzymatic method)",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "340 nm",
+        "temperature": "37 °C",
+        "ratio": "1 : 100",
+        "sample_volume": "10 µl",
+        "reagent_volume": "1 ml",
+        "linearity": "200 mg/dL (33.2 mmol/L)",
+        "storage": "2-8 °C",
+        "ref": "320 001 ( 2 x 20 ml)",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Urea-BUN-%E2%80%93-UV-Ultimate-single-reagent.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "spectrum",
+      "kit_title": "Urea LS Modified Urease Berthlot Method",
+      "patch": {
+        "method": "Urease-colorimetric method",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "578 nm (578-623 nm)",
+        "temperature": "15-25 °C or 37 °C",
+        "incubation": "5 minutes at 37 °C or 10 minutes at 20-25 °C",
+        "linearity": "200 mg/dL (33.3 mmol/l)",
+        "storage": "2 – 8 °C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Urea-LS-Modified-Urease-Berthlot-Method.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "spinreact",
+      "kit_title": "",
+      "patch": {
+        "wavelength": "340 nm",
+        "temperature": "37°C",
+        "storage": "Store at 2-8°C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/BSIS32_UREA-UV_2016.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "spinreact",
+      "kit_title": "Standard(Note 1, 3)",
+      "patch": {
+        "wavelength": "340 nm",
+        "temperature": "37°C",
+        "linearity": "400 mg/dL",
+        "storage": "Store at 2-8°C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/bsis47_urea-lq-2022-noves-precaucions.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "vitro",
+      "kit_title": "Urea dropper",
+      "patch": {
+        "method": "Enzymatic, colorimetric method (urease) modified Berthelot reaction",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "578 - 630 nm",
+        "temperature": "20-25 or 37 °C",
+        "incubation": "incubate for 3 minutes | at 37 | 0C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Urea-dropper.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "vitro",
+      "kit_title": "Urea LS",
+      "patch": {
+        "method": "Enzymatic, colorimetric method (urease) modified Berthelot reaction",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "578 - 630 nm",
+        "temperature": "20-25 or 37 °C",
+        "incubation": "incubate for 3 minutes | | at 37 | 0C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Urea-LS.pdf"
+      }
+    },
+    {
+      "test_name": "Urea",
+      "brand": "vitro",
+      "kit_title": "Urea Urease GLDH",
+      "patch": {
+        "method": "Enzymatic, UV UREASE-GLDH Fixed rate method",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "340 nm",
+        "temperature": "37 °C",
+        "incubation": "30 seconds",
+        "storage": "2-8 o C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Urea-Urease-GLDH.pdf"
+      }
+    },
+    {
+      "test_name": "Uric Acid",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "وظائف الكلى",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "Uric Acid",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Uric Acid PAP",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Serum, EDTA or heparinized plasma, or urine (diluted 1:10 with physiological saline",
+        "wavelength": "546 nm (500 – 550 nm)",
+        "temperature": "37 °C or 15 – 25 °C",
+        "ratio": "1 : 50",
+        "sample_volume": "20 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "5 min at 37 °C or 10 min at 15 – 25 °C",
+        "linearity": "20 mg/dL (1.19 mmol/L)",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label; opened vial stable 3 months at the specified temperature",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/uric-acid-pap-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Uric Acid",
+      "brand": "spectrum",
+      "kit_title": "Uric Acid Uricase PAP Single Reagent",
+      "patch": {
+        "method": "Uricase-POD enzymatic colorimetric method with 4-amino-antipyrine",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "546 nm (500 – 550 nm)",
+        "temperature": "37 °C or 15 – 25 °C",
+        "ratio": "1 : 50",
+        "sample_volume": "20 µL",
+        "reagent_volume": "1.0 ml",
+        "incubation": "5 minutes at 37 °C or 10 minutes at 15 - 25 °C",
+        "linearity": "20 mg/dl (1.19 mmol/L)",
+        "storage": "2 – 8 °C",
+        "ref": "323 000 ( 4 x 25 ml)",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Uric-Acid-Uricase-PAP-Single-Reagent.pdf"
+      }
+    },
+    {
+      "test_name": "Uric Acid",
+      "brand": "spinreact",
+      "kit_title": "BSIS45-I",
+      "patch": {
+        "wavelength": "520 nm",
+        "temperature": "37°C",
+        "storage": "Store at 2-8°C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/BSIS45_URIC-LQ_2016.pdf"
+      }
+    },
+    {
+      "test_name": "Uric Acid",
+      "brand": "vitro",
+      "kit_title": "Uric acid",
+      "patch": {
+        "method": "Enzymatic, colorimetric method (Uricase/PAP) with uricase and 4-aminoantipyrine. Liquid st",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "500 - 550 nm",
+        "temperature": "20-25 or 37 °C",
+        "incubation": "incubate for 5 minutes at 37 °C or 10 minutes at 20-25 °C",
+        "category_ar": "وظائف الكلى",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/Uric-acid.pdf"
+      }
+    },
+    {
+      "test_name": "VDRL",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "أمراض معدية",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "VDRL",
+      "brand": "spectrum",
+      "kit_title": "RPR Syphilis Test",
+      "patch": {
+        "method": "RPR card test — carbon antigen agglutination",
+        "specimen": "serum, plasma",
+        "temperature": "room temperature",
+        "sample_volume": "50 µL",
+        "reagent_volume": "1 free-fall drop (16 µL/drop, 20 G needle)",
+        "incubation": "8 minutes on rotator at 100 rpm",
+        "storage": "2 – 8 °C",
+        "category_ar": "أمراض معدية",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/RPR-Syphilis-Test.pdf"
+      }
+    },
+    {
+      "test_name": "VDRL",
+      "brand": "vitro",
+      "kit_title": "VDRL",
+      "patch": {
+        "method": "Slide & tube flocculation (VDRL)",
+        "specimen": "serum, plasma, CSF",
+        "temperature": "room temperature",
+        "sample_volume": "50 µL (CSF 10 µL)",
+        "reagent_volume": "20 µL",
+        "incubation": "4 minutes on rotator at 180 rpm",
+        "storage": "2-8 °C",
+        "category_ar": "أمراض معدية",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/VDRL.pdf"
+      }
+    },
+    {
+      "test_name": "Vitamin D",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "Vitamin D",
+      "brand": "spectrum",
+      "kit_title": "Vit D turbi kit new",
+      "patch": {
+        "specimen": "serum, plasma",
+        "wavelength": "680 - 700 nm",
+        "temperature": "37°C",
+        "incubation": "4 minutes",
+        "storage": "2-8°C",
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Vit-D-turbi-kit-new.pdf"
+      }
+    },
+    {
+      "test_name": "Widal Test",
+      "brand": "biomed",
+      "kit_title": "",
+      "patch": {
+        "category_ar": "أمراض معدية",
+        "source_type": "distributor_list",
+        "url": "https://shop.ultrateb.com/en/pricelist/biomed"
+      }
+    },
+    {
+      "test_name": "Widal Test",
+      "brand": "vitro",
+      "kit_title": "WIDAL",
+      "patch": {
+        "method": "Slide agglutination (Widal)",
+        "specimen": "serum, urine",
+        "temperature": "room temperature",
+        "sample_volume": "one drop (50 µL)",
+        "reagent_volume": "1 drop (50 µL) antigen suspension",
+        "incubation": "1 minute on rotator at 80 – 100 rpm",
+        "storage": "2-8°C",
+        "category_ar": "أمراض معدية",
+        "source_type": "manufacturer",
+        "url": "https://vitroscient.com/wp-content/uploads/2021/09/WIDAL.pdf"
+      }
+    },
+    {
+      "test_name": "Zinc",
+      "brand": "bioscien",
+      "kit_title": "Bioscien Zinc",
+      "patch": {
+        "method": "End-point",
+        "specimen": "Serum, heparinized plasma or urine",
+        "wavelength": "560 nm",
+        "temperature": "25 – 37 °C",
+        "ratio": "1 : 20",
+        "sample_volume": "50 µL",
+        "reagent_volume": "1 mL",
+        "incubation": "8 min at 25 °C or 5 min at 37 °C",
+        "linearity": "500 µg/dL",
+        "storage": "Store at 2 – 8 °C until the expiry date on the label, protect from light",
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "manufacturer",
+        "url": "https://arenabioscien.com/documents/ifu/zinc-single-reagent-ifu.pdf"
+      }
+    },
+    {
+      "test_name": "Zinc",
+      "brand": "spectrum",
+      "kit_title": "Zinc",
+      "patch": {
+        "method": "Colorimetric Method with 5-Bromo-PAPS",
+        "specimen": "serum, plasma, urine",
+        "wavelength": "546 nm",
+        "temperature": "25 °C or 37 °C",
+        "ratio": "1 : 20",
+        "sample_volume": "50 µl",
+        "reagent_volume": "1 ml",
+        "incubation": "10 min at 25 °C or 5 min at 37 °C",
+        "storage": "2 - 8 °C",
+        "ref": "330 001 ( 2 x 25 ml)",
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "manufacturer",
+        "url": "https://spectrum-diagnostics.com/wp-content/uploads/2022/10/Zinc.pdf"
+      }
+    },
+    {
+      "test_name": "Zinc",
+      "brand": "spinreact",
+      "kit_title": "ZINC",
+      "patch": {
+        "method": "Color 5 Br-PAPS",
+        "wavelength": "560 nm",
+        "temperature": "25°C / 30°C / 37°C",
+        "storage": "Store at 2-8°C",
+        "category_ar": "فيتامينات ومعادن",
+        "source_type": "manufacturer",
+        "url": "https://www.spinreact.com/assets/files/Inserts/Bioquimica/BSIS40_Zn_2016.pdf"
+      }
+    }
+  ],
+  "new": []
+}
