@@ -19712,7 +19712,7 @@ html,body{overscroll-behavior:none}
 
 /* ===== الشكل الكحلي الجديد (الوضع الغامق) ===== */
 html[data-theme=dark]:root{--paper:#06152e;--paper2:#081b3a;--surface:#0c2c58;--surface2:#0a2650;--elev:#103566;--line:#24528f;--line2:#3268ad;--brand:#35c8f5;--brand2:#8adcff;--onbrand:#04152c;--accent:#22c8ee}
-html[data-theme=dark] body{background:linear-gradient(180deg,#0a2a55,#06152e 320px) fixed,#06152e}
+html[data-theme=dark] body{background:linear-gradient(180deg,#0a2a55,#06152e 320px) no-repeat,#06152e}
 html[data-theme=dark] .hsrch input{background:#e8f0fa;color:#0b2240;border-radius:26px}
 html[data-theme=dark] .hsrch svg{color:#0b2240}
 html[data-theme=dark] :is(.hx,.spg button,.ws>*,.idx>*,.homebar button){background:linear-gradient(150deg,#11396d,#0a2650);border:1px solid #24528f;border-radius:16px;box-shadow:0 8px 18px -12px #000}
@@ -19765,16 +19765,7 @@ button:not(:disabled):active,summary:active{transform:scale(.97)}
 @keyframes khfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<script>
-/* ظهور ناعم عند تغيير الشاشة بس (مش مع الكتابة في البحث). شفافية فقط عشان العناصر الثابتة ما تتحركش. */
-(function () {
-  var el = document.getElementById("app");
-  if (!el || !el.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  new MutationObserver(function () {
-    el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
-  }).observe(el, { childList: true });
-})();
-</script>
+
 
 
 <!-- KHOTWA_PRO_START -->
@@ -23267,9 +23258,20 @@ const i=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)%1
 const src=s=>'<small style="display:block;opacity:.65;direction:ltr;text-align:start">'+s+'</small>';
 const c=document.createElement("section");c.id="stcard";c.style.cssText="margin:14px 0;padding:16px;border-radius:18px;border:1px solid rgba(100,140,200,.35);line-height:1.8";
 c.innerHTML='<h3 style="margin:0 0 8px">خطوة اليوم</h3><p><b>معلومة:</b> '+f[0]+src(f[1])+'</p><p><b>مصطلح:</b> <bdi>'+w[0]+'</bdi><br>'+w[1]+src(w[2])+'</p><details><summary><b>صح أم خطأ؟</b> '+q[0]+'</summary><p>'+q[1]+src(q[2])+'</p></details>';
-h.parentNode.insertBefore(c,h);}
+a.insertBefore(c,a.querySelector(':scope>.nav'));}
 new MutationObserver(add).observe(document.getElementById("app"),{childList:true});add();})();
 </script>
 <style>/* منع رعشة التنقل بين الشاشات */
 #app>*,#app>section:first-child,#app>header:first-child,#app>div:first-child{animation:none!important}</style>
+<style>/* أداء: من غير blur */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<style id="lighter-navy">
+html[data-theme=dark]:root{--paper:#122f55;--paper2:#163760;--surface:#1c4473;--surface2:#193d69;--elev:#235083;--line:#3a6aa6;--line2:#4c81c2;--mut:#b7cdea}
+html[data-theme=dark] body{background:linear-gradient(180deg,#1a447a,#122f55 320px) no-repeat,#122f55}
+html[data-theme=dark] :is(.hx,.spg button,.ws>*,.idx>*,.homebar button){background:linear-gradient(150deg,#235086,#1b4271);border-color:#3a6aa6;box-shadow:0 8px 18px -14px #000}
+html[data-theme=dark] .homebar #hbadd{background:linear-gradient(135deg,#0a8cff,#0062d6)}
+html[data-theme=dark] body .nav{background:#1c4473}
+html[data-theme=dark] #app .spg .spi,html[data-theme=dark] #app .spg .spi svg{color:#7fd8ff;stroke:#7fd8ff}
+html[data-theme=dark] #stcard{background:#1c4473}
+</style>
 </body></html>
