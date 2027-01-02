@@ -5615,16 +5615,16 @@ const D = [
     kit_title: "Urea LS",
     method:
       "Enzymatic, colorimetric method (urease) modified Berthelot reaction",
-    specimen: "serum, plasma, urine",
+    specimen: "serum, plasma, urine (diluted 1:100) — not ammonium heparin",
     wavelength: "578 - 630 nm",
     temperature: "20-25 or 37 °C",
-    ratio: null,
-    sample_volume: null,
-    reagent_volume: null,
-    incubation: "incubate for 3 minutes | | at 37 | 0C",
-    linearity: null,
-    storage: null,
-    ref: null,
+    ratio: "1 : 120",
+    sample_volume: "10 µL",
+    reagent_volume: "1.0 mL working reagent + 200 µL R3",
+    incubation: "3 min at 37 °C (or 5 min at 20–25 °C), add R3, then 5 min at 37 °C (or 10 min at 20–25 °C)",
+    linearity: "up to 200 mg/dL urea",
+    storage: "2 – 8 °C",
+    ref: "14101, 14102",
     source_type: "manufacturer",
     url: "https://vitroscient.com/wp-content/uploads/2021/09/Urea-LS.pdf",
   },
@@ -6308,7 +6308,7 @@ const D = [
     brand: "vitro",
     kit_title: "Phosphorous",
     method: "Phosphomolybdate, colorimetric end-point",
-    specimen: "serum, plasma, urine",
+    specimen: "serum, heparin plasma only (no EDTA, citrate or oxalate), diluted urine",
     wavelength: "600 - 675 nm",
     temperature: "20-25 °C",
     ratio: "1 : 20",
@@ -6498,17 +6498,17 @@ const D = [
     category_ar: "وظائف الكلى",
     brand: "vitro",
     kit_title: "Sodium Single",
-    method: null,
-    specimen: "serum, plasma",
+    method: "Colorimetric, single reagent (end-point)",
+    specimen: "serum, or plasma with a sodium-free anticoagulant (e.g. lithium heparin) — not sodium heparin",
     wavelength: "630 nm",
     temperature: "20 - 25 °C",
-    ratio: null,
-    sample_volume: null,
-    reagent_volume: null,
+    ratio: "1 : 100",
+    sample_volume: "10 µL",
+    reagent_volume: "1.0 mL",
     incubation: "5 minutes",
-    linearity: null,
-    storage: null,
-    ref: null,
+    linearity: "up to 200 mmol/L",
+    storage: "2 – 30 °C",
+    ref: "16001, 16002, 16003",
     source_type: "manufacturer",
     url: "https://vitroscient.com/wp-content/uploads/2021/09/Sodium-Single.pdf",
   },
@@ -6711,16 +6711,16 @@ const D = [
     kit_title: "Urea LS",
     method:
       "Enzymatic, colorimetric method (urease) modified Berthelot reaction",
-    specimen: "serum, plasma, urine",
+    specimen: "serum, plasma, urine (diluted 1:100) — not ammonium heparin",
     wavelength: "578 - 630 nm",
     temperature: "20-25 or 37 °C",
-    ratio: null,
-    sample_volume: null,
-    reagent_volume: null,
-    incubation: "incubate for 3 minutes | | at 37 | 0C",
-    linearity: null,
-    storage: null,
-    ref: null,
+    ratio: "1 : 120",
+    sample_volume: "10 µL",
+    reagent_volume: "1.0 mL working reagent + 200 µL R3",
+    incubation: "3 min at 37 °C (or 5 min at 20–25 °C), add R3, then 5 min at 37 °C (or 10 min at 20–25 °C)",
+    linearity: "up to 200 mg/dL urea",
+    storage: "2 – 8 °C",
+    ref: "14101, 14102",
     source_type: "manufacturer",
     url: "https://vitroscient.com/wp-content/uploads/2021/09/Urea-LS.pdf",
   },
@@ -12738,7 +12738,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.26.9";
+const APP_VER = "1.26.11";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -23116,5 +23116,22 @@ document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest('.chip[data-cat], .setseg button[data-v], .dtabs button, .khp-tab');
   if (b && b.getAttribute("aria-pressed") === "true") { e.stopPropagation(); e.preventDefault(); }
 }, true);
+</script>
+<script>
+/* الضغط على تبويب الشريط السفلي وانت في أول صفحته ما يعيدش رسمها */
+(function () {
+  var seen = {};
+  function sig() {
+    var a = document.getElementById("app"), h = a && a.querySelector("h1,h2");
+    return a && a.firstElementChild ? a.firstElementChild.className + "|" + (h ? h.textContent : "") : "";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".nav button[data-go]");
+    if (!b) return;
+    var go = b.dataset.go;
+    if (b.getAttribute("aria-current") === "page" && seen[go] === sig()) { e.stopPropagation(); e.preventDefault(); return; }
+    setTimeout(function () { seen[go] = sig(); }, 0);
+  }, true);
+})();
 </script>
 </body></html>
