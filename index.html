@@ -1369,8 +1369,18 @@ function sampling(){
 function contact(){
  const d=document.createElement('div');d.id='ct';
  d.innerHTML='<div role="dialog" aria-modal="true"><h3>تواصل معنا</h3><span class="av" aria-hidden="true">MR</span><b>Muhammad Rajab</b><small>الدعم الفني والمالك للبرنامج</small><small class="num" dir="ltr">+20 112 066 0398</small><a class="wa" href="https://wa.me/201120660398" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 20.500l1.600-5.200A8.500 8.500 0 1 1 21 11.500z"/></svg> واتساب</a><a class="tel" href="tel:+201120660398">'+ic('phone')+'<span>اتصال</span></a><button type="button">إغلاق</button></div>';
- d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove()};
+ d.onclick=e=>{if(e.target===d||(e.target.tagName==='BUTTON'&&!e.target.closest('#ctx')))d.remove()};
  document.body.appendChild(d);
+ const x=document.createElement('div');x.id='ctx';
+ const st='min-height:44px;padding:8px;border-radius:14px;border:1px solid rgba(100,140,200,.4);background:transparent;color:inherit;font:inherit;font-weight:700';
+ const M=[['بلّغ عن خطأ','لقيت خطأ في: '],['اقترح تحليل','أقترح إضافة تحليل: '],['اقتراح للتطبيق','عندي اقتراح: ']];
+ x.innerHTML='<small style="display:block;margin:10px 0 6px">ابعت رسالة جاهزة على واتساب</small><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+M.map((m,i)=>'<button type="button" data-m="'+i+'" style="'+st+'">'+m[0]+'</button>').join('')+'</div><button type="button" id="ctcopy" style="'+st+';width:100%;margin-top:8px">انسخ الرقم</button>';
+ x.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='ctcopy'){try{await navigator.clipboard.writeText('+201120660398');b.textContent='اتنسخ ✓';}catch(_){b.textContent='معرفتش أنسخ، اكتب الرقم بإيدك';}return;}
+  window.open('https://wa.me/201120660398?text='+encodeURIComponent('خطوة '+APP_VER+'\n'+M[b.dataset.m][1]),'_blank');};
+ const p=d.firstElementChild,c=p.querySelector(':scope>button:last-of-type');
+ if(c)p.insertBefore(x,c);else p.appendChild(x);
+ p.style.maxHeight='90dvh';p.style.overflowY='auto';
 }
 document.addEventListener('click',e=>{if(e.target.closest('.ctb'))contact()});
 
@@ -12798,7 +12808,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.26.18";
+const APP_VER = "1.26.20";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -23258,6 +23268,8 @@ const src=s=>'<small style="display:block;opacity:.65;direction:ltr;text-align:s
 const c=document.createElement("section");c.id="stcard";c.style.cssText="margin:14px 0;padding:16px;border-radius:18px;border:1px solid rgba(100,140,200,.35);line-height:1.8";
 c.innerHTML='<h3 style="margin:0 0 8px">خطوة اليوم</h3><p><b>معلومة:</b> '+f[0]+src(f[1])+'</p><p><b>مصطلح:</b> <bdi>'+w[0]+'</bdi><br>'+w[1]+src(w[2])+'</p><details><summary><b>صح أم خطأ؟</b> '+q[0]+'</summary><p>'+q[1]+src(q[2])+'</p></details>';
 h.parentNode.insertBefore(c,h);}
-new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();})();
+new MutationObserver(add).observe(document.getElementById("app"),{childList:true});add();})();
 </script>
+<style>/* منع رعشة التنقل بين الشاشات */
+#app>*,#app>section:first-child,#app>header:first-child,#app>div:first-child{animation:none!important}</style>
 </body></html>
