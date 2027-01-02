@@ -12808,7 +12808,7 @@ function dataScreen(msg) {
 }
 
 /* ================= 1.5.0 — حاسبة ================= */
-const APP_VER = "1.26.28";
+const APP_VER = "1.26.30";
 /* تحديث الكود تلقائيًا (web_version و web_url من حزمة المحتوى) — بيتطبق المرة الجاية */
 let OTA_BUSY = false;
 let OTA_INFO = null;
@@ -23549,4 +23549,37 @@ setTimeout(khHello,2300);
   new MutationObserver(run).observe(app,{childList:true,subtree:true});run();
 })();
 </script>
+<style id="light-top">
+html[data-theme=light] #app .hp{background:#fff}
+html[data-theme=light] #app .hp .hp-nm{color:#0a3573}
+html[data-theme=light] #app .hp .hp-en{color:#4a6a96}
+html[data-theme=light] #app .hp svg{color:#0b55b8}
+html[data-theme=light] #app .hsrch{background:#fff}
+html[data-theme=light] #app .hsrch input{border:1px solid #cfdcf0}
+html[data-theme=light] #app header.ih{background:#fff;color:#0b2348;border-bottom:1px solid #dbe6f6}
+html[data-theme=light] #app header.ih .ih-mid b,html[data-theme=light] #app header.ih .ih-mid small,html[data-theme=light] #app header.ih .ih-btn,html[data-theme=light] #app header.ih #back{color:#0b2348}
+html[data-theme=light] #app .sbar{background:#fff;border-bottom:1px solid #dbe6f6}
+html[data-theme=light] #app .chips .chip,html[data-theme=light] #app .sbar .ih-btn,html[data-theme=light] #app .sfield{border:1px solid #cfdcf0}
+@media (prefers-color-scheme:light){
+html:not([data-theme]) #app .hp{background:#fff}
+html:not([data-theme]) #app .hp .hp-nm{color:#0a3573}
+html:not([data-theme]) #app .hp .hp-en{color:#4a6a96}
+html:not([data-theme]) #app .hp svg{color:#0b55b8}
+html:not([data-theme]) #app .hsrch{background:#fff}
+html:not([data-theme]) #app .hsrch input{border:1px solid #cfdcf0}
+html:not([data-theme]) #app header.ih{background:#fff;color:#0b2348;border-bottom:1px solid #dbe6f6}
+html:not([data-theme]) #app header.ih .ih-mid b,html:not([data-theme]) #app header.ih .ih-mid small,html:not([data-theme]) #app header.ih .ih-btn,html:not([data-theme]) #app header.ih #back{color:#0b2348}
+html:not([data-theme]) #app .sbar{background:#fff;border-bottom:1px solid #dbe6f6}
+html:not([data-theme]) #app .chips .chip,html:not([data-theme]) #app .sbar .ih-btn,html:not([data-theme]) #app .sfield{border:1px solid #cfdcf0}
+}
+</style>
+<style id="nice-title">
+#app header.ih{border-radius:0 0 22px 22px!important;box-shadow:0 10px 22px -16px rgba(10,53,115,.55);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px}
+#app header.ih .ih-mid b{font-size:20px;font-weight:800;line-height:1.5}
+#app header.ih .ih-mid b::after{content:"";display:block;width:34px;height:4px;margin:2px auto 4px;border-radius:99px;background:linear-gradient(90deg,#19b5c8,#2f6fed)}
+#app header.ih .ih-mid small{display:inline-block;max-width:100%;padding:1px 12px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(47,111,237,.13);vertical-align:top}
+html[data-theme=light] #app header.ih .ih-mid b{color:#0a3573}
+html[data-theme=light] #app header.ih .ih-mid small{color:#1d5fd1}
+@media (prefers-color-scheme:light){html:not([data-theme]) #app header.ih .ih-mid b{color:#0a3573}html:not([data-theme]) #app header.ih .ih-mid small{color:#1d5fd1}}
+</style>
 </body></html>
